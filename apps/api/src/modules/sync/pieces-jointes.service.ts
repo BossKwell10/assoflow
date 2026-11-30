@@ -21,11 +21,13 @@ import { AuditService } from '../audit/audit.service.js';
 type Entite = PieceJointeCreation['entiteType'];
 
 /** Droit d'écriture et de lecture d'une pièce jointe selon l'entité (docs/07, `POST /pieces-jointes`). */
-const DROITS: Record<Entite, { table: string; ecriture: Permission; lecture: Permission }> = {
+const DROITS: Record<Entite, { table: string | null; ecriture: Permission; lecture: Permission }> = {
   membre: { table: 'membres', ecriture: 'membre.modifier', lecture: 'membre.lire' },
   paiement: { table: 'paiements', ecriture: 'paiement.enregistrer', lecture: 'cotisation.lire' },
   depense: { table: 'depenses', ecriture: 'depense.creer', lecture: 'depense.lire' },
   projet: { table: 'projets', ecriture: 'projet.gerer', lecture: 'projet.lire' },
+  // Pièce d'un ajustement (RG-TRE-004) : déclarée avant l'ajustement, qui la référence ensuite.
+  ajustement: { table: null, ecriture: 'tresorerie.ajuster', lecture: 'tresorerie.lire' },
 };
 
 interface LignePiece {
@@ -115,8 +117,10 @@ export class PiecesJointesService {
         if (!identique) throw conflitIdempotence();
         return { dto: versDto(e), cree: false };
       }
-      const entite = await tx.query(`SELECT 1 FROM ${droits.table} WHERE id = $1`, [p.entiteId]);
-      if (!entite.rows[0]) throw referenceInvalide('entiteId', 'Élément rattaché introuvable');
+      if (droits.table) {
+        const entite = await tx.query(`SELECT 1 FROM ${droits.table} WHERE id = $1`, [p.entiteId]);
+        if (!entite.rows[0]) throw referenceInvalide('entiteId', 'Élément rattaché introuvable');
+      }
       try {
         await tx.query(
           `INSERT INTO pieces_jointes (id, association_id, entite_type, entite_id, cle_stockage, mime, taille_octets,

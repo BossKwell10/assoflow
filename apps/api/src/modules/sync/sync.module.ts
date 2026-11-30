@@ -14,6 +14,7 @@ import { decoderCurseur, encoderCurseur, lireBooleen, lireLimite } from '../../c
 import { valider } from '../../common/validation.js';
 import { DatabaseService } from '../../infra/database.js';
 import { AuthModule } from '../auth/auth.module.js';
+import { DepensesModule } from '../depenses/depenses.module.js';
 import { MembresModule } from '../membres/membres.module.js';
 import { PaiementsModule } from '../paiements/paiements.module.js';
 import { idPipe } from '../utilisateurs/acces.controller.js';
@@ -202,7 +203,7 @@ export class PiecesJointesController {
 
 /** Synchronisation mobile, appareils, rejets et pièces jointes (E5). */
 @Module({
-  imports: [AuthModule, MembresModule, PaiementsModule],
+  imports: [AuthModule, MembresModule, PaiementsModule, DepensesModule],
   controllers: [
     EnregistrementAppareilController,
     SyncController,

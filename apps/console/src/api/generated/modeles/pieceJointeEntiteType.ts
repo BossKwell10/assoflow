@@ -14,4 +14,5 @@ export const PieceJointeEntiteType = {
   projet: 'projet',
   paiement: 'paiement',
   membre: 'membre',
+  ajustement: 'ajustement',
 } as const;

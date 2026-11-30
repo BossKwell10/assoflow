@@ -8,6 +8,8 @@
 import type { AjustementCreationSens } from './ajustementCreationSens';
 
 export interface AjustementCreation {
+  /** Identifiant choisi par le client ; la pièce justificative est déclarée avant, avec `entiteType = ajustement` et `entiteId = id`, puis reçue (`statutUpload = recu`) */
+  id: string;
   compteId: string;
   sens: AjustementCreationSens;
   /**

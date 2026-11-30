@@ -25,6 +25,7 @@ import {
 import { EXERCICE_OUVERT_ID, handlersSprint3, reinitialiserS3 } from './serveurSprint3';
 import { handlersSprint4, reinitialiserS4 } from './serveurSprint4';
 import { handlersSprint5, reinitialiserS5 } from './serveurSprint5';
+import { handlersSprint6, reinitialiserS6 } from './serveurSprint6';
 
 /** Réponse Problem Details conforme à docs/07 §4. */
 export function probleme(
@@ -84,6 +85,7 @@ export function reinitialiserServeur() {
   reinitialiserS3();
   reinitialiserS4();
   reinitialiserS5();
+  reinitialiserS6();
   etatServeur.sessionCookie = undefined;
   etatServeur.requetes = [];
   etatServeur.membres = membresParDefaut();
@@ -97,8 +99,18 @@ export function reinitialiserServeur() {
   etatServeur.familles = FAMILLES.map((f) => ({ ...f }));
   etatServeur.categoriesMembres = CATEGORIES_MEMBRES.map((c) => ({ ...c }));
   etatServeur.categoriesDepense = [
-    { id: 'cd-1', nature: 'fonctionnement', libelle: 'Fonctionnement', actif: true },
-    { id: 'cd-2', nature: 'aide_sociale', libelle: 'Aide sociale', actif: true },
+    {
+      id: '0190a1b2-0000-7000-8000-0000000cd001',
+      nature: 'fonctionnement',
+      libelle: 'Fonctionnement',
+      actif: true,
+    },
+    {
+      id: '0190a1b2-0000-7000-8000-0000000cd002',
+      nature: 'aide_sociale',
+      libelle: 'Aide sociale',
+      actif: true,
+    },
   ];
   etatServeur.exercices = [
     {
@@ -225,6 +237,7 @@ export const handlers = [
   ...handlersSprint3(),
   ...handlersSprint4(),
   ...handlersSprint5(),
+  ...handlersSprint6(),
   ...handlersSprint2(),
 ];
 

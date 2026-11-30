@@ -117,7 +117,7 @@ export type SyncPush = z.infer<typeof syncPushSchema>;
 
 // --- Pièces jointes (docs/05 §7) -------------------------------------------------------------------------
 
-export const ENTITES_PIECE_JOINTE = ['depense', 'projet', 'paiement', 'membre'] as const;
+export const ENTITES_PIECE_JOINTE = ['depense', 'projet', 'paiement', 'membre', 'ajustement'] as const;
 export const MIMES_PIECE_JOINTE = [
   'image/jpeg',
   'image/png',

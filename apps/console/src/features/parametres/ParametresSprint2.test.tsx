@@ -119,7 +119,9 @@ describe('A29 — Catégories', () => {
     await u.click(within(boite).getByRole('button', { name: 'Enregistrer' }));
     const ligne = (await screen.findAllByText('Aide sociale', { selector: 'td' }))[0]!.closest('tr')!;
     expect(await within(ligne).findByText('Inactive')).toBeInTheDocument();
-    expect(requetesVers('PATCH', '/v1/categories-depense/cd-2')[0]?.corps).toMatchObject({ actif: false });
+    expect(
+      requetesVers('PATCH', '/v1/categories-depense/0190a1b2-0000-7000-8000-0000000cd002')[0]?.corps,
+    ).toMatchObject({ actif: false });
   });
 });
 

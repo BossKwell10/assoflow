@@ -16,6 +16,7 @@ import { Coquille } from './layout/Coquille';
 import { validerRechercheCampagnes, validerRechercheEcheances } from './features/cotisations/recherche';
 import { validerRechercheFamilles, validerRechercheMembres } from './features/membres/recherche';
 import { validerRechercheCommunication } from './features/communication/recherche';
+import { validerRechercheDepenses, validerRechercheJournal } from './features/tresorerie/recherche';
 import { validerRechercheAppareils } from './features/parametres/rechercheAppareils';
 import { validerRecherchePaiements, validerRechercheSaisie } from './features/paiements/recherche';
 import { APlusTard } from './routes/APlusTard';
@@ -104,13 +105,6 @@ const espace = createRoute({
 });
 
 const ecrans: { path: string; titre: string; sprint: string; permission: Permission | Permission[] }[] = [
-  {
-    path: '/tresorerie',
-    titre: t('menu.tresorerie'),
-    sprint: 'sprint 6',
-    permission: ['tresorerie.lire', 'depense.lire'],
-  },
-  { path: '/depenses', titre: t('menu.depenses'), sprint: 'sprint 6', permission: 'depense.lire' },
   { path: '/projets', titre: t('menu.projets'), sprint: 'phase 2', permission: 'projet.lire' },
   { path: '/rapports', titre: t('menu.rapports'), sprint: 'sprint 7', permission: 'rapport.lire' },
 ];
@@ -206,6 +200,33 @@ const appareils = createRoute({
   ),
 });
 
+// --- Trésorerie et dépenses (A13 à A16), délégations (A31) : sprint 6
+const tresorerie = createRoute({
+  getParentRoute: () => espace,
+  path: '/tresorerie',
+  validateSearch: validerRechercheJournal,
+  component: protege(
+    'tresorerie.lire',
+    lazyRouteComponent(() => import('./features/tresorerie/Tresorerie'), 'Tresorerie'),
+  ),
+});
+const depenses = createRoute({
+  getParentRoute: () => espace,
+  path: '/tresorerie/depenses',
+  validateSearch: validerRechercheDepenses,
+  component: protege(
+    'depense.lire',
+    lazyRouteComponent(() => import('./features/tresorerie/Depenses'), 'Depenses'),
+  ),
+});
+const anciennesDepenses = createRoute({
+  getParentRoute: () => espace,
+  path: '/depenses',
+  beforeLoad: () => {
+    throw redirect({ to: '/tresorerie/depenses' });
+  },
+});
+
 export const routeTree = racine.addChildren([
   connexion,
   motDePasseOublie,
@@ -244,6 +265,24 @@ export const routeTree = racine.addChildren([
     saisiePaiements,
     communication,
     appareils,
+    tresorerie,
+    depenses,
+    anciennesDepenses,
+    ecran(
+      '/tresorerie/depenses/$id',
+      'depense.lire',
+      lazyRouteComponent(() => import('./features/tresorerie/DetailDepense'), 'DetailDepense'),
+    ),
+    ecran(
+      '/tresorerie/a-valider',
+      'depense.valider',
+      lazyRouteComponent(() => import('./features/tresorerie/AValider'), 'AValider'),
+    ),
+    ecran(
+      '/parametres/delegations',
+      ['utilisateur.lire', 'delegation.gerer'],
+      lazyRouteComponent(() => import('./features/parametres/Delegations'), 'Delegations'),
+    ),
     ecran(
       '/reunions',
       'reunion.gerer',

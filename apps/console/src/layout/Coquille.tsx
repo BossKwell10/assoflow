@@ -29,8 +29,9 @@ export const MENU: { lien: string; cle: CleTexte; permissions: readonly Permissi
     cle: 'menu.saisiePaiements',
     permissions: ['paiement.enregistrer'],
   },
-  { lien: '/tresorerie', cle: 'menu.tresorerie', permissions: ['tresorerie.lire', 'depense.lire'] },
-  { lien: '/depenses', cle: 'menu.depenses', permissions: ['depense.lire'] },
+  { lien: '/tresorerie', cle: 'menu.tresorerie', permissions: ['tresorerie.lire'] },
+  { lien: '/tresorerie/depenses', cle: 'menu.depenses', permissions: ['depense.lire'] },
+  { lien: '/tresorerie/a-valider', cle: 'menu.aValider', permissions: ['depense.valider'] },
   { lien: '/projets', cle: 'menu.projets', permissions: ['projet.lire'] },
   { lien: '/reunions', cle: 'menu.reunions', permissions: ['reunion.gerer'] },
   {

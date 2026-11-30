@@ -135,6 +135,25 @@ charges ; elles sont à confirmer avec les associations pilotes.
 | RG-DEP-010 | Montant, compte, demandeur et numéro sont figés après création (trigger). Libellé, catégorie, bénéficiaire et projet restent modifiables tant que le statut est `soumise`, avec trace d'audit. |
 | RG-DEP-011 | Alerte (RF-045) quand un paiement de dépense ferait passer le compte sous `seuil_alerte_solde` : avertissement non bloquant + notification au président. |
 
+### Précisions d'implémentation (sprint 6)
+
+| Règle | Implémentation |
+| --- | --- |
+| RG-DEP-001 | `id` client (UUIDv7) : même id et même corps → la dépense existante (200), corps différent → `409`. Numéro `DEP-AAAA-NNNNNN` (année GMT de réception, sans trou). Exercice ouvert couvrant `dateDepense`, catégorie active, compte actif. Push mobile : création seulement (`OPERATION_INTERDITE` pour une modification). |
+| RG-DEP-002 | `validationsRequises = 2` si `montant > seuil_double_validation` (strictement), figé à la création. |
+| RG-DEP-003 | Contrôlé avant le droit de validation : `422 AUTO_VALIDATION_INTERDITE`, même par délégation. `peutValider` (DTO) l'intègre. |
+| RG-DEP-004 | Valideur = `depense.valider` par son rôle **ou** par une délégation active (la délégation utilisée est enregistrée, `parDelegation`). « Président » = rôle système `president` actif ; « délégataire du président » = délégation active de `depense.valider` dont le délégant est président. La règle est appliquée à l'approbation qui atteindrait le nombre requis : si ni elle ni la précédente n'est présidentielle → `422 PRESIDENT_REQUIS`. |
+| RG-DEP-005 / 006 | Rejet : motif d'au moins 3 caractères. Chaque décision notifie le demandeur (`depense_decision`) ; la création notifie les valideurs possibles hors demandeur (`depense_a_valider`). |
+| RG-DEP-008 | Statut `validee`, au moins une pièce jointe `recu` de l'entité `depense`, permission `depense.payer`. Mouvement `sortie` **daté du jour** (exercice du jour ouvert), avec catégorie et projet de la dépense. |
+| RG-DEP-009 | Depuis `soumise` ou `validee` ; sinon `409` (une dépense payée se corrige par un ajustement). |
+| RG-DEP-010 | `PATCH` sur une dépense `soumise`, `If-Match` obligatoire depuis la console (ETag = `sync_version`). |
+| RG-DEP-011 | Après le paiement, solde < `seuil_alerte_solde` (si > 0) → `alerteSolde = true` dans la réponse et SMS `alerte_solde` aux présidents. |
+| RG-PRJ-001 | Projet `cloture` ou `abandonne` refusé à la création et à la modification d'une dépense (`PROJET_FERME`). |
+| RG-TRE-002 | Transfert : comptes verrouillés dans un ordre stable, exercice ouvert à la date, `Idempotency-Key` accepté ; renvoie les deux mouvements. |
+| RG-TRE-003 | Toute sortie (paiement de dépense, transfert, ajustement, annulation de paiement) vérifie le solde dans la transaction, compte verrouillé. |
+| RG-TRE-004 | Ajustement : la pièce est déclarée d'abord (`entiteType = ajustement`, `entiteId` = id de l'ajustement choisi par le client), reçue, puis `POST /ajustements` (`JUSTIFICATIF_REQUIS` sinon). Table `ajustements` (ajout seul). SMS `ajustement_tresorerie` aux commissaires aux comptes. |
+| RF-ADM-032 | Délégation : le délégant détient la permission **par son rôle** ; permissions réservées au président non délégables ; 90 jours au plus ; délégataire avec accès actif. Effet immédiat (cache des permissions invalidé) ; l'échéance est prise en compte au calcul des permissions (pas de tâche `delegations.expirer` nécessaire). |
+
 ## 7. Trésorerie
 
 | ID | Règle |
