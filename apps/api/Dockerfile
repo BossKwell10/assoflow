@@ -15,7 +15,11 @@ RUN pnpm --filter @assoflow/api deploy --legacy --prod /out
 FROM node:24-alpine AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
-RUN apk add --no-cache tini
+# Correctifs Alpine publiés après l'image de base (le scan Trivy bloque sur HIGH/CRITICAL corrigeables) ;
+# npm et corepack, inutiles à l'exécution (node lancé directement), sont retirés avec leurs dépendances.
+RUN apk upgrade --no-cache && apk add --no-cache tini \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+           /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 COPY --from=build --chown=node:node /out ./
 COPY --from=build --chown=node:node /repo/packages/db/migrations ./migrations
 USER node

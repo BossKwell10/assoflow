@@ -10,6 +10,10 @@ RUN pnpm turbo run build --filter=@assoflow/console...
 
 # Fichiers statiques servis par nginx non privilégié (port 8080)
 FROM nginxinc/nginx-unprivileged:1.31-alpine
+# Correctifs Alpine publiés après l'image de base (le scan Trivy bloque sur HIGH/CRITICAL corrigeables).
+USER root
+RUN apk upgrade --no-cache
+USER 101
 COPY apps/console/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /repo/apps/console/dist /usr/share/nginx/html
 EXPOSE 8080
