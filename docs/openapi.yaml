@@ -512,6 +512,8 @@ paths:
           $ref: '#/components/responses/Invalide'
         '412':
           $ref: '#/components/responses/PreconditionEchouee'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         '428':
           $ref: '#/components/responses/PreconditionRequise'
         default:
@@ -551,6 +553,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /exercices:
@@ -600,6 +604,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /exercices/{id}/cloturer:
@@ -633,6 +639,8 @@ paths:
           $ref: '#/components/responses/Invalide'
         '409':
           $ref: '#/components/responses/Conflit'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /acces:
@@ -700,6 +708,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /acces/{id}:
@@ -737,6 +747,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /acces/{id}/revoquer:
@@ -774,6 +786,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /acces/{id}/deverrouiller:
@@ -801,6 +815,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /acces/{id}/connexions:
@@ -881,6 +897,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /roles/{id}:
@@ -918,6 +936,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
     delete:
@@ -942,6 +962,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '404':
           $ref: '#/components/responses/NonTrouve'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /permissions:
@@ -1016,6 +1038,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /delegations/{id}/annuler:
@@ -1043,6 +1067,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /membres:
@@ -1159,6 +1185,8 @@ paths:
           $ref: '#/components/responses/Invalide'
         '409':
           $ref: '#/components/responses/Conflit'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /membres/doublons:
@@ -1236,6 +1264,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /membres/import/{tacheId}:
@@ -1315,6 +1345,8 @@ paths:
           $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /membres/{id}/doublon:
@@ -1361,6 +1393,8 @@ paths:
           $ref: '#/components/responses/Invalide'
         '409':
           $ref: '#/components/responses/Conflit'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /membres/{id}:
@@ -1435,6 +1469,8 @@ paths:
           $ref: '#/components/responses/Invalide'
         '412':
           $ref: '#/components/responses/PreconditionEchouee'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         '428':
           $ref: '#/components/responses/PreconditionRequise'
         '409':
@@ -1478,6 +1514,8 @@ paths:
           $ref: '#/components/responses/Invalide'
         '409':
           $ref: '#/components/responses/Conflit'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /membres/{id}/reactiver:
@@ -1511,6 +1549,8 @@ paths:
           $ref: '#/components/responses/Invalide'
         '409':
           $ref: '#/components/responses/Conflit'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /membres/{id}/desactiver:
@@ -1550,6 +1590,8 @@ paths:
           $ref: '#/components/responses/Invalide'
         '409':
           $ref: '#/components/responses/Conflit'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /membres/{id}/anonymiser:
@@ -1589,6 +1631,8 @@ paths:
           $ref: '#/components/responses/Invalide'
         '409':
           $ref: '#/components/responses/Conflit'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /membres/{id}/acces-app:
@@ -1622,6 +1666,8 @@ paths:
           $ref: '#/components/responses/Invalide'
         '409':
           $ref: '#/components/responses/Conflit'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /membres/{id}/photo:
@@ -1667,6 +1713,8 @@ paths:
           $ref: '#/components/responses/Invalide'
         '409':
           $ref: '#/components/responses/Conflit'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /membres/{id}/situation:
@@ -1834,6 +1882,8 @@ paths:
           $ref: '#/components/responses/Invalide'
         '409':
           $ref: '#/components/responses/Conflit'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /membres/{id}/ayants-droit/{ayantDroitId}:
@@ -1879,6 +1929,8 @@ paths:
           $ref: '#/components/responses/Invalide'
         '409':
           $ref: '#/components/responses/Conflit'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
     delete:
@@ -1911,6 +1963,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '409':
           $ref: '#/components/responses/Conflit'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /familles:
@@ -1974,6 +2028,8 @@ paths:
           $ref: '#/components/responses/Invalide'
         '409':
           $ref: '#/components/responses/Conflit'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /familles/{id}:
@@ -2011,6 +2067,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /familles/{id}/membres:
@@ -2091,6 +2149,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /categories-membres/{id}:
@@ -2128,6 +2188,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /campagnes:
@@ -2208,6 +2270,8 @@ paths:
           $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /campagnes/{id}:
@@ -2282,6 +2346,8 @@ paths:
           $ref: '#/components/responses/PreconditionEchouee'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         '428':
           $ref: '#/components/responses/PreconditionRequise'
         default:
@@ -2346,6 +2412,8 @@ paths:
           $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /campagnes/{id}/cloturer:
@@ -2377,6 +2445,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '409':
           $ref: '#/components/responses/Conflit'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /campagnes/{id}/membres:
@@ -2433,6 +2503,8 @@ paths:
           $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /campagnes/{id}/statistiques:
@@ -2597,6 +2669,8 @@ paths:
           $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /echeances/{id}/exonerer:
@@ -2636,6 +2710,8 @@ paths:
           $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /echeances/relancer:
@@ -2677,6 +2753,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /paiements:
@@ -2785,6 +2863,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /paiements/{id}:
@@ -2855,6 +2935,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /paiements/{id}/recu:
@@ -2919,6 +3001,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /comptes:
@@ -2968,6 +3052,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /comptes/{id}:
@@ -3005,6 +3091,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /mouvements:
@@ -3092,6 +3180,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /ajustements:
@@ -3124,6 +3214,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /depenses:
@@ -3210,6 +3302,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /depenses/a-valider:
@@ -3299,6 +3393,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /depenses/{id}/decision:
@@ -3340,6 +3436,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /depenses/{id}/payer:
@@ -3384,6 +3482,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /depenses/{id}/annuler:
@@ -3422,6 +3522,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /categories-depense:
@@ -3471,6 +3573,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /categories-depense/{id}:
@@ -3508,6 +3612,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /pieces-jointes:
@@ -3539,6 +3645,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /pieces-jointes/{id}/url-upload:
@@ -3571,6 +3679,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /pieces-jointes/{id}/confirmer:
@@ -3604,6 +3714,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /pieces-jointes/{id}/url-telechargement:
@@ -3642,7 +3754,8 @@ paths:
       - Fichiers
       summary: Lister les documents
       operationId: get_documents
-      description: 'Permission : `document.lire`. Exigences : RF-ADM-050, RF-ADM-051.'
+      description: 'Permission : `document.lire`. Exigences : RF-ADM-050, RF-ADM-051. Sans `document.gerer`, seuls les documents
+        reçus sont listés.'
       parameters:
       - name: categorie
         in: query
@@ -3655,6 +3768,13 @@ paths:
         schema:
           type: string
           format: uuid
+      - name: toutesVersions
+        in: query
+        required: false
+        description: true = toutes les versions ; par défaut une ligne par document (dernière version reçue, sinon
+          dernière déclarée)
+        schema:
+          type: boolean
       - $ref: '#/components/parameters/Limite'
       - $ref: '#/components/parameters/Curseur'
       responses:
@@ -3675,13 +3795,15 @@ paths:
       - Fichiers
       summary: Déclarer un document (puis upload présigné)
       operationId: post_documents
-      description: 'Permission : `document.gerer`. Exigences : RF-ADM-050, RF-ADM-052.'
+      description: 'Permission : `document.gerer`. Exigences : RF-ADM-050, RF-ADM-052. PDF, JPEG, PNG ou WebP de 10 Mo au plus.
+        Réponse : le document (`statutUpload = en_attente`) et l''URL d''envoi (`PUT`, 10 min) ; exercice inconnu →
+        422 `REFERENCE_INVALIDE`.'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Document'
+              $ref: '#/components/schemas/DocumentCreation'
       responses:
         '201':
           description: Succès
@@ -3700,6 +3822,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /documents/{id}/confirmer:
@@ -3708,7 +3832,10 @@ paths:
       - Fichiers
       summary: Confirmer l'upload d'un document
       operationId: post_documents_id_confirmer
-      description: 'Permission : `document.gerer`.'
+      description: 'Permission : `document.gerer`. Le serveur vérifie le fichier reçu (taille, SHA-256, type réel). Aucun fichier
+        → 422 `VALIDATION` `FICHIER_ABSENT` (le document reste en attente) ; taille, empreinte ou type différents →
+        422 `VALIDATION` (`TAILLE_DIFFERENTE`, `EMPREINTE_DIFFERENTE`, `TYPE_FICHIER_INVALIDE`), document `rejete` et
+        fichier supprimé. Document déjà rejeté → 409 `ETAT_INCOMPATIBLE` ; déjà reçu → 200 (idempotent).'
       parameters:
       - name: id
         in: path
@@ -3729,8 +3856,12 @@ paths:
           $ref: '#/components/responses/Interdit'
         '404':
           $ref: '#/components/responses/NonTrouve'
+        '409':
+          $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /documents/{id}/versions:
@@ -3739,7 +3870,8 @@ paths:
       - Fichiers
       summary: Nouvelle version d'un document
       operationId: post_documents_id_versions
-      description: 'Permission : `document.gerer`. Exigences : RF-ADM-052.'
+      description: 'Permission : `document.gerer`. Exigences : RF-ADM-052. Nouvelle version rattachée à la première version du
+        document (`documentParentId`), numéro suivant la dernière version.'
       parameters:
       - name: id
         in: path
@@ -3752,7 +3884,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Document'
+              $ref: '#/components/schemas/DocumentVersion'
       responses:
         '201':
           description: Succès
@@ -3773,57 +3905,19 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
-  /documents/{id}:
-    patch:
+  /documents/{id}/url-upload:
+    post:
       tags:
       - Fichiers
-      summary: Partager / renommer
-      operationId: patch_documents_id
-      description: 'Permission : `document.gerer`. Exigences : RF-ADM-053.'
-      parameters:
-      - name: id
-        in: path
-        required: true
-        schema:
-          type: string
-          format: uuid
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                titre:
-                  type: string
-                partageMembres:
-                  type: boolean
-      responses:
-        '200':
-          description: Succès
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Document'
-        '401':
-          $ref: '#/components/responses/NonAuthentifie'
-        '403':
-          $ref: '#/components/responses/Interdit'
-        '404':
-          $ref: '#/components/responses/NonTrouve'
-        '422':
-          $ref: '#/components/responses/Invalide'
-        default:
-          $ref: '#/components/responses/Erreur'
-  /documents/{id}/url-telechargement:
-    get:
-      tags:
-      - Fichiers
-      summary: URL présignée de lecture
-      operationId: get_documents_id_url_telechargement
-      description: 'Permission : `document.lire`.'
+      summary: Nouvelle URL d'envoi d'un document
+      operationId: post_documents_id_url_upload
+      description: 'Permission : `document.gerer`. Exigences : RF-ADM-050. L''URL de la déclaration expire après 10 min :
+        en obtenir une nouvelle tant que le fichier n''est pas reçu. Fichier déjà reçu ou rejeté → 409
+        `ETAT_INCOMPATIBLE` (déclarer une nouvelle version).'
       parameters:
       - name: id
         in: path
@@ -3844,6 +3938,89 @@ paths:
           $ref: '#/components/responses/Interdit'
         '404':
           $ref: '#/components/responses/NonTrouve'
+        '409':
+          $ref: '#/components/responses/Conflit'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
+        default:
+          $ref: '#/components/responses/Erreur'
+  /documents/{id}:
+    patch:
+      tags:
+      - Fichiers
+      summary: Partager / renommer
+      operationId: patch_documents_id
+      description: 'Permission : `document.gerer`. Exigences : RF-ADM-053. S''applique à toutes les versions du document. Ni
+        `titre` ni `partageMembres` → 422 `VALIDATION`.'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titre:
+                  type: string
+                  minLength: 1
+                  maxLength: 200
+                partageMembres:
+                  type: boolean
+      responses:
+        '200':
+          description: Succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+        '401':
+          $ref: '#/components/responses/NonAuthentifie'
+        '403':
+          $ref: '#/components/responses/Interdit'
+        '404':
+          $ref: '#/components/responses/NonTrouve'
+        '422':
+          $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
+        default:
+          $ref: '#/components/responses/Erreur'
+  /documents/{id}/url-telechargement:
+    get:
+      tags:
+      - Fichiers
+      summary: URL présignée de lecture
+      operationId: get_documents_id_url_telechargement
+      description: 'Permission : `document.lire`. URL de lecture de 5 min. Fichier pas encore reçu → 409 `ETAT_INCOMPATIBLE` ;
+        sans `document.gerer`, un document non reçu est introuvable.'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Succès
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UrlPresignee'
+        '401':
+          $ref: '#/components/responses/NonAuthentifie'
+        '403':
+          $ref: '#/components/responses/Interdit'
+        '404':
+          $ref: '#/components/responses/NonTrouve'
+        '409':
+          $ref: '#/components/responses/Conflit'
         default:
           $ref: '#/components/responses/Erreur'
   /projets:
@@ -3899,6 +4076,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /projets/{id}:
@@ -3964,6 +4143,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /projets/{id}/finances:
@@ -4041,6 +4222,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /reunions:
@@ -4093,6 +4276,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /reunions/{id}:
@@ -4130,6 +4315,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /reunions/{id}/convoquer:
@@ -4197,6 +4384,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /reunions/{id}/presences:
@@ -4232,6 +4421,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /annonces:
@@ -4282,6 +4473,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /annonces/{id}:
@@ -4319,6 +4512,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /annonces/{id}/publier:
@@ -4350,6 +4545,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /modeles-notification:
@@ -4416,6 +4613,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
     delete:
@@ -4444,6 +4643,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '404':
           $ref: '#/components/responses/NonTrouve'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /notifications:
@@ -4530,7 +4731,9 @@ paths:
       - Rapports
       summary: Tableau de bord
       operationId: get_tableau_de_bord
-      description: 'Permission : `rapport.lire`. Exigences : RF-070, RF-ADM-001, RF-ADM-002, RF-ADM-004.'
+      description: 'Permission : `rapport.lire`. Exigences : RF-070, RF-ADM-001, RF-ADM-002, RF-ADM-004. RG-RAP-001. Sans
+        `exerciceId` : l''exercice ouvert couvrant aujourd''hui, sinon le dernier ouvert, sinon le dernier.
+        `exerciceId` inconnu → 422 `REFERENCE_INVALIDE` ; aucun exercice → 404.'
       parameters:
       - name: exerciceId
         in: query
@@ -4549,6 +4752,10 @@ paths:
           $ref: '#/components/responses/NonAuthentifie'
         '403':
           $ref: '#/components/responses/Interdit'
+        '404':
+          $ref: '#/components/responses/NonTrouve'
+        '422':
+          $ref: '#/components/responses/Invalide'
         default:
           $ref: '#/components/responses/Erreur'
   /rapports/recouvrement:
@@ -4557,7 +4764,8 @@ paths:
       - Rapports
       summary: Statistiques de recouvrement
       operationId: get_rapports_recouvrement
-      description: 'Permission : `rapport.lire`. Exigences : RF-075.'
+      description: 'Permission : `rapport.lire`. Exigences : RF-075. RG-RAP-002. Période par défaut (bornes absentes) : celle de
+        l''exercice courant. `du` postérieur à `au` → 422 `VALIDATION` (`erreurs[0].code = PERIODE_INVALIDE`).'
       parameters:
       - name: du
         in: query
@@ -4582,6 +4790,10 @@ paths:
           $ref: '#/components/responses/NonAuthentifie'
         '403':
           $ref: '#/components/responses/Interdit'
+        '404':
+          $ref: '#/components/responses/NonTrouve'
+        '422':
+          $ref: '#/components/responses/Invalide'
         default:
           $ref: '#/components/responses/Erreur'
   /rapports:
@@ -4590,11 +4802,16 @@ paths:
       - Rapports
       summary: Demander un rapport ou un export
       operationId: post_rapports
-      description: 'Permission : `rapport.exporter`. Exigences : RF-039, RF-071, RF-072, RF-073, RF-ADM-042. Sprint 4 :
-        `export_cotisants` (format `xlsx`, paramètres `campagneId` ou `exerciceId`, sinon toutes les échéances) ; les
-        autres types répondent 422 `VALIDATION` (`NON_DISPONIBLE`) jusqu''aux sprints suivants. Une fois la tâche
-        `terminee`, `resultat.url` (lecture présignée de 5 min) et `resultat.nomFichier` sont fournis par `GET
-        /taches/{id}`.'
+      description: 'Exigences : RF-039, RF-071, RF-072, RF-073, RF-ADM-042. Types disponibles, formats et permissions :
+        `export_cotisants` (xlsx ; `rapport.exporter` ; paramètres `campagneId` ou `exerciceId`, sinon toutes les
+        échéances), `rapport_financier` (pdf ou xlsx ; `rapport.exporter` ; `exerciceId` ou `debut` + `fin`
+        obligatoires, sinon 422 `VALIDATION` `PERIODE_REQUISE`), `export_membres` (xlsx ou csv ; `rapport.exporter` et
+        `membre.lire`), `export_audit` (csv ou jsonl ; `audit.exporter` ; `debut`/`fin` facultatifs). Autres types ou
+        formats → 422 `VALIDATION` (`NON_DISPONIBLE`) ; `debut` postérieur à `fin` → 422 (`PERIODE_INVALIDE`) ;
+        campagne ou exercice inconnu → 422 `REFERENCE_INVALIDE`. Une fois la tâche `terminee`, `GET /taches/{id}`
+        fournit `resultat` : `nomFichier`, `url` (lecture présignée de 5 min), `lignes` (exports), et pour le rapport
+        financier `debut`, `fin`, `totaux` {ouverture, entrees, sorties, cloture}, `depenses` et `annulations`
+        (nombres de lignes). Après la purge (7 jours), `resultat.expire = true` et plus d''`url`.'
       requestBody:
         required: true
         content:
@@ -4614,6 +4831,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /projets/{id}/rapport:
@@ -4645,6 +4864,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /taches:
@@ -4739,7 +4960,9 @@ paths:
       - Rapports
       summary: Journal d'audit
       operationId: get_audit
-      description: 'Permission : `audit.lire`. Exigences : RF-ADM-040, RF-ADM-041, RF-ADM-044.'
+      description: 'Permission : `audit.lire`. Exigences : RF-ADM-040, RF-ADM-041, RF-ADM-044. Chaîne de l''association active,
+        du plus récent au plus ancien. `action` avec un point (`depense.payee`) = action exacte ; sans point
+        (`depense`) = préfixe (toutes les actions `depense.*`). Filtre ou curseur invalide → 422 `VALIDATION`.'
       parameters:
       - name: acteurId
         in: query
@@ -4752,6 +4975,7 @@ paths:
         required: false
         schema:
           type: string
+          pattern: ^[a-z_]+(\.[a-z_]+)?$
       - name: entiteType
         in: query
         required: false
@@ -4787,6 +5011,8 @@ paths:
           $ref: '#/components/responses/NonAuthentifie'
         '403':
           $ref: '#/components/responses/Interdit'
+        '422':
+          $ref: '#/components/responses/Invalide'
         default:
           $ref: '#/components/responses/Erreur'
   /moi/situation:
@@ -4965,6 +5191,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /appareils:
@@ -5030,6 +5258,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /tickets:
@@ -5060,7 +5290,7 @@ paths:
       - Support
       summary: Ouvrir un ticket
       operationId: post_tickets
-      description: 'Permission : `association.lire`.'
+      description: 'Permission : `association.lire`. Exigences : RF-SUP-020. Permis à une association suspendue (RG-ASS-004).'
       requestBody:
         required: true
         content:
@@ -5136,7 +5366,8 @@ paths:
       - Support
       summary: Répondre
       operationId: post_tickets_id_messages
-      description: 'Permission : `association.lire`.'
+      description: 'Permission : `association.lire`. Permis à une association suspendue (RG-ASS-004). Ticket fermé → 409
+        `ETAT_INCOMPATIBLE`.'
       parameters:
       - name: id
         in: path
@@ -5163,6 +5394,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '404':
           $ref: '#/components/responses/NonTrouve'
+        '409':
+          $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
         default:
@@ -5218,6 +5451,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /acces-support/{id}/refuser:
@@ -5249,6 +5484,8 @@ paths:
           $ref: '#/components/responses/NonTrouve'
         '422':
           $ref: '#/components/responses/Invalide'
+        '423':
+          $ref: '#/components/responses/TenantSuspendu'
         default:
           $ref: '#/components/responses/Erreur'
   /public/demandes-association:
@@ -5257,8 +5494,9 @@ paths:
       - Public
       summary: Demander la création d'une association
       operationId: post_public_demandes_association
-      description: 'Exigences : RF-SUP-013. Protégé par OTP sur le téléphone du demandeur (en-tête X-Jeton-Otp) et limité
-        en débit.'
+      description: 'Exigences : RF-SUP-013. Sans authentification ; limité à 5 demandes par adresse IP et par heure et à 3 par
+        téléphone et par jour (429 `TROP_DE_REQUETES`, `Retry-After`). Une demande déjà en attente pour ce téléphone →
+        409 `ETAT_INCOMPATIBLE`. Les champs en lecture seule sont ignorés.'
       requestBody:
         required: true
         content:
@@ -5272,8 +5510,21 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DemandeAssociation'
+        '409':
+          $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
+        '429':
+          description: Trop de demandes depuis cette adresse IP ou pour ce téléphone (TROP_DE_REQUETES)
+          headers:
+            Retry-After:
+              description: Secondes avant de pouvoir déposer une nouvelle demande
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Erreur'
         default:
           $ref: '#/components/responses/Erreur'
       security: []
@@ -5377,7 +5628,9 @@ paths:
       - Plateforme
       summary: Créer une association et son président
       operationId: post_plateforme_associations
-      description: 'Permission : `pf.associations.gerer`. Exigences : RF-SUP-001, RF-SUP-010. RG-ASS-001.'
+      description: 'Permission : `pf.associations.gerer`. Exigences : RF-SUP-001, RF-SUP-010. RG-ASS-001. `Idempotency-Key`
+        facultative (128 caractères au plus) : rejouée avec le même contenu → même réponse ; avec un autre contenu →
+        409 `CONFLIT_IDEMPOTENCE`.'
       parameters:
       - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -5397,6 +5650,8 @@ paths:
           $ref: '#/components/responses/NonAuthentifie'
         '403':
           $ref: '#/components/responses/Interdit'
+        '409':
+          $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
         default:
@@ -5472,7 +5727,8 @@ paths:
       - Plateforme
       summary: Suspendre une association
       operationId: post_plateforme_associations_id_suspendre
-      description: 'Permission : `pf.associations.gerer`. Exigences : RF-SUP-002.'
+      description: 'Permission : `pf.associations.gerer`. Exigences : RF-SUP-002. RG-ASS-004 : l''association passe en lecture
+        seule (écritures → 423 `TENANT_SUSPENDU`). Association non active → 409 `ETAT_INCOMPATIBLE`.'
       parameters:
       - name: id
         in: path
@@ -5499,6 +5755,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '404':
           $ref: '#/components/responses/NonTrouve'
+        '409':
+          $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
         default:
@@ -5509,7 +5767,8 @@ paths:
       - Plateforme
       summary: Reactiver une association
       operationId: post_plateforme_associations_id_reactiver
-      description: 'Permission : `pf.associations.gerer`. Exigences : RF-SUP-002.'
+      description: 'Permission : `pf.associations.gerer`. Exigences : RF-SUP-002. Association non suspendue → 409
+        `ETAT_INCOMPATIBLE`.'
       parameters:
       - name: id
         in: path
@@ -5536,6 +5795,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '404':
           $ref: '#/components/responses/NonTrouve'
+        '409':
+          $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
         default:
@@ -5546,7 +5807,8 @@ paths:
       - Plateforme
       summary: Archiver une association
       operationId: post_plateforme_associations_id_archiver
-      description: 'Permission : `pf.associations.gerer`. Exigences : RF-SUP-002, RF-015.'
+      description: 'Permission : `pf.associations.gerer`. Exigences : RF-SUP-002, RF-015. Association déjà archivée → 409
+        `ETAT_INCOMPATIBLE`.'
       parameters:
       - name: id
         in: path
@@ -5573,6 +5835,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '404':
           $ref: '#/components/responses/NonTrouve'
+        '409':
+          $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
         default:
@@ -5644,7 +5908,8 @@ paths:
       - Plateforme
       summary: Nommer un administrateur
       operationId: post_plateforme_associations_id_administrateurs
-      description: 'Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-010.'
+      description: 'Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-010. Association archivée → 409 `ETAT_INCOMPATIBLE`
+        ; même `Idempotency-Key` avec un autre contenu → 409 `CONFLIT_IDEMPOTENCE`.'
       parameters:
       - name: id
         in: path
@@ -5671,6 +5936,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '404':
           $ref: '#/components/responses/NonTrouve'
+        '409':
+          $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
         default:
@@ -5709,7 +5976,9 @@ paths:
       - Plateforme
       summary: Valider une demande (crée le tenant)
       operationId: post_plateforme_demandes_id_valider
-      description: 'Permission : `pf.demandes.traiter`. Exigences : RF-SUP-014.'
+      description: 'Permission : `pf.demandes.traiter`. Exigences : RF-SUP-014. Crée l''association et son président ;
+        `associationId` de la demande est alors renseigné. Demande déjà traitée ou en cours de validation → 409
+        `ETAT_INCOMPATIBLE`.'
       parameters:
       - name: id
         in: path
@@ -5730,6 +5999,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '404':
           $ref: '#/components/responses/NonTrouve'
+        '409':
+          $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
         default:
@@ -5740,7 +6011,7 @@ paths:
       - Plateforme
       summary: Rejeter une demande
       operationId: post_plateforme_demandes_id_rejeter
-      description: 'Permission : `pf.demandes.traiter`. Exigences : RF-SUP-014.'
+      description: 'Permission : `pf.demandes.traiter`. Exigences : RF-SUP-014. Demande déjà traitée → 409 `ETAT_INCOMPATIBLE`.'
       parameters:
       - name: id
         in: path
@@ -5767,6 +6038,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '404':
           $ref: '#/components/responses/NonTrouve'
+        '409':
+          $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
         default:
@@ -5805,7 +6078,7 @@ paths:
       - Plateforme
       summary: Forcer la réinitialisation
       operationId: post_plateforme_utilisateurs_id_reinitialiser_mot_de_passe
-      description: 'Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-011.'
+      description: 'Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-011. Compte désactivé → 409 `ETAT_INCOMPATIBLE`.'
       parameters:
       - name: id
         in: path
@@ -5828,6 +6101,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '404':
           $ref: '#/components/responses/NonTrouve'
+        '409':
+          $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
         default:
@@ -5865,7 +6140,8 @@ paths:
       - Plateforme
       summary: Désactiver un compte
       operationId: post_plateforme_utilisateurs_id_desactiver
-      description: 'Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-010.'
+      description: 'Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-010. Compte déjà désactivé ou son propre compte →
+        409 `ETAT_INCOMPATIBLE`.'
       parameters:
       - name: id
         in: path
@@ -5888,6 +6164,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '404':
           $ref: '#/components/responses/NonTrouve'
+        '409':
+          $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
         default:
@@ -5958,7 +6236,12 @@ paths:
                     unites:
                       type: integer
                     tauxRemise:
-                      type: number
+                      type:
+                      - number
+                      - 'null'
+                      minimum: 0
+                      maximum: 1
+                      description: SMS remis ÷ SMS envoyés du mois (ratio de 0 à 1) ; null sans envoi
         '401':
           $ref: '#/components/responses/NonAuthentifie'
         '403':
@@ -5971,7 +6254,14 @@ paths:
       - Plateforme
       summary: Paramètres globaux
       operationId: get_plateforme_parametres
-      description: 'Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040, RF-SUP-043, RF-SUP-044.'
+      description: 'Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040, RF-SUP-043, RF-SUP-044. Liste blanche des clés,
+        valeur par défaut tant qu''aucune n''est enregistrée : `app.version_minimale` (x.y.z, défaut 1.0.0),
+        `sms.expediteur` (11 caractères alphanumériques, défaut AssoFlow), `sms.ordre_fournisseurs` (liste sans
+        doublon parmi agregateur_a, agregateur_b, simulateur, simulateur_b, journal), `langues.disponibles` (codes à 2
+        lettres, fr obligatoire), `conservation.notifications_jours` (30 à 3650, défaut 365),
+        `conservation.sessions_jours` (7 à 3650, défaut 90), `conservation.exports_jours` (1 à 90, défaut 7),
+        `conservation.demandes_rejetees_jours` (30 à 3650, défaut 365), `supervision.url` (adresse https:// du lien de
+        supervision du tableau de bord, chaîne vide = aucun lien ; défaut vide).'
       responses:
         '200':
           description: Succès
@@ -5993,7 +6283,8 @@ paths:
       - Plateforme
       summary: Modifier un paramètre global
       operationId: put_plateforme_parametres_cle
-      description: 'Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040.'
+      description: 'Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040. Clé hors de la liste blanche (voir `GET
+        /plateforme/parametres`) → 404 ; valeur non conforme au format de la clé → 422 `VALIDATION`.'
       parameters:
       - name: cle
         in: path
@@ -6029,7 +6320,8 @@ paths:
       - Plateforme
       summary: Modèles globaux
       operationId: get_plateforme_modeles_notification
-      description: 'Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042.'
+      description: 'Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042. Modèles globaux du canal `sms` en langue `fr`
+        (seuls disponibles au MVP).'
       responses:
         '200':
           description: Succès
@@ -6051,7 +6343,9 @@ paths:
       - Plateforme
       summary: Modifier un modèle global
       operationId: put_plateforme_modeles_notification_code_canal
-      description: 'Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042.'
+      description: 'Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042. Canal `sms` seulement (autre canal ou code
+        inconnu → 404) ; `langue` facultative, `fr` seulement (sinon 422 `LANGUE_NON_DISPONIBLE`) ; variable inconnue
+        → 422 `VARIABLE_INCONNUE`.'
       parameters:
       - name: code
         in: path
@@ -6131,7 +6425,8 @@ paths:
       - Plateforme
       summary: Assigner, prioriser, changer le statut
       operationId: patch_plateforme_tickets_id
-      description: 'Permission : `pf.support.acceder`. Exigences : RF-SUP-021.'
+      description: 'Permission : `pf.support.acceder`. Exigences : RF-SUP-021. Champs envoyés seulement. Assigné sans rôle
+        plateforme actif → 422 `REFERENCE_INVALIDE` (champ `assigneA`).'
       parameters:
       - name: id
         in: path
@@ -6154,7 +6449,6 @@ paths:
                   - en_attente_client
                   - resolu
                   - ferme
-                  readOnly: true
                 priorite:
                   type: string
                   enum:
@@ -6163,8 +6457,11 @@ paths:
                   - haute
                   - urgente
                 assigneA:
-                  type: string
+                  type:
+                  - string
+                  - 'null'
                   format: uuid
+                  description: Agent ayant un rôle plateforme actif ; null retire l'assignation
       responses:
         '200':
           description: Succès
@@ -6218,7 +6515,8 @@ paths:
       - Plateforme
       summary: Répondre (ou note interne)
       operationId: post_plateforme_tickets_id_messages
-      description: 'Permission : `pf.support.acceder`. Exigences : RF-SUP-021.'
+      description: 'Permission : `pf.support.acceder`. Exigences : RF-SUP-021. `interne: true` = note invisible de
+        l''association. Ticket fermé → 409 `ETAT_INCOMPATIBLE`.'
       parameters:
       - name: id
         in: path
@@ -6245,6 +6543,8 @@ paths:
           $ref: '#/components/responses/Interdit'
         '404':
           $ref: '#/components/responses/NonTrouve'
+        '409':
+          $ref: '#/components/responses/Conflit'
         '422':
           $ref: '#/components/responses/Invalide'
         default:
@@ -6502,6 +6802,14 @@ components:
           description: Secondes avant la fin du verrouillage
           schema:
             type: integer
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Erreur'
+    TenantSuspendu:
+      description: 'Association suspendue (TENANT_SUSPENDU, RG-ASS-004) : la consultation reste possible ; toute écriture
+        d''un jeton de cette association est refusée, sauf /auth/*, POST /sync/pull, POST /tickets et POST
+        /tickets/{id}/messages (07-contrat-api.md §4)'
       content:
         application/problem+json:
           schema:
@@ -7605,6 +7913,8 @@ components:
           - presence
           - statut
           - modification
+          - depense
+          - validation
         libelle:
           type: string
         montant:
@@ -8867,6 +9177,78 @@ components:
       - mime
       - tailleOctets
       - sha256
+    DocumentCreation:
+      type: object
+      description: Déclaration d'un document (RF-ADM-050) ; le fichier est ensuite envoyé par l'URL présignée.
+      properties:
+        categorie:
+          type: string
+          enum:
+          - statuts
+          - reglement_interieur
+          - pv
+          - rapport
+          - justificatif
+          - autre
+        titre:
+          type: string
+          minLength: 1
+          maxLength: 200
+        exerciceId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        partageMembres:
+          type: boolean
+          default: false
+        mime:
+          type: string
+          enum:
+          - application/pdf
+          - image/jpeg
+          - image/png
+          - image/webp
+        tailleOctets:
+          type: integer
+          minimum: 1
+          maximum: 10485760
+        sha256:
+          type: string
+          pattern: ^[0-9a-fA-F]{64}$
+      required:
+      - categorie
+      - titre
+      - mime
+      - tailleOctets
+      - sha256
+    DocumentVersion:
+      type: object
+      description: Nouvelle version (RF-ADM-052) ; catégorie, exercice et partage sont ceux du document.
+      properties:
+        titre:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: Nouveau titre, sinon celui de la dernière version
+        mime:
+          type: string
+          enum:
+          - application/pdf
+          - image/jpeg
+          - image/png
+          - image/webp
+        tailleOctets:
+          type: integer
+          minimum: 1
+          maximum: 10485760
+        sha256:
+          type: string
+          pattern: ^[0-9a-fA-F]{64}$
+      required:
+      - mime
+      - tailleOctets
+      - sha256
     Annonce:
       type: object
       properties:
@@ -9103,6 +9485,7 @@ components:
       - parModele
     TableauDeBord:
       type: object
+      description: Indicateurs de l'exercice (RG-RAP-001), calculés depuis le journal des mouvements.
       properties:
         exercice:
           $ref: '#/components/schemas/Exercice'
@@ -9116,6 +9499,10 @@ components:
           format: int64
           minimum: 0
           description: Montant en FCFA (XOF), entier
+        soldeTotal:
+          type: integer
+          format: int64
+          description: Somme des soldes des comptes listés, en FCFA (peut être négative)
         soldes:
           type: array
           items:
@@ -9131,16 +9518,80 @@ components:
               solde:
                 type: integer
                 format: int64
+              sousSeuil:
+                type: boolean
+                description: Compte actif dont le solde est sous le seuil d'alerte de l'association
+            required:
+            - compteId
+            - libelle
+            - type
+            - solde
+            - sousSeuil
         membresActifs:
           type: integer
         membresEnRetard:
           type: integer
         tauxRecouvrement:
-          type: number
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 1
+          description: Ratio de 0 à 1 (montantRecouvre ÷ montantExigible, RG-RAP-002) sur les échéances échues des
+            campagnes de l'exercice ; null si rien n'est exigible
+        montantExigible:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Montant en FCFA (XOF), entier
+        montantRecouvre:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Montant en FCFA (XOF), entier
         depensesAValider:
           type: integer
+        depensesAValiderMontant:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Montant en FCFA (XOF), entier
+        depensesAPayer:
+          type: integer
+          description: Dépenses validées non encore payées
+        depensesAPayerMontant:
+          type: integer
+          format: int64
+          minimum: 0
+          description: Montant en FCFA (XOF), entier
         projetsEnDepassement:
           type: integer
+        projetsDepassement:
+          type: array
+          description: Projets en cours dont les dépenses payées dépassent le budget
+          items:
+            type: object
+            properties:
+              projetId:
+                type: string
+                format: uuid
+              nom:
+                type: string
+              budget:
+                type: integer
+                format: int64
+                minimum: 0
+                description: Montant en FCFA (XOF), entier
+              depense:
+                type: integer
+                format: int64
+                minimum: 0
+                description: Montant en FCFA (XOF), entier
+            required:
+            - projetId
+            - nom
+            - budget
+            - depense
         alertes:
           type: array
           items:
@@ -9148,13 +9599,31 @@ components:
             properties:
               code:
                 type: string
+                enum:
+                - cotisations_en_retard
+                - depenses_a_valider
+                - projets_en_depassement
+                - solde_sous_seuil
+                - quota_sms
+                - rejets_synchronisation
               message:
                 type: string
               lien:
                 type: string
+                description: Chemin indicatif de l'écran concerné
+            required:
+            - code
+            - message
+            - lien
         comparaison:
           type: object
+          description: Mois civil courant et précédent ; même période de l'année précédente
           properties:
+            recettesMoisCourant:
+              type: integer
+              format: int64
+              minimum: 0
+              description: Montant en FCFA (XOF), entier
             recettesMoisPrecedent:
               type: integer
               format: int64
@@ -9165,12 +9634,80 @@ components:
               format: int64
               minimum: 0
               description: Montant en FCFA (XOF), entier
+            depensesMoisCourant:
+              type: integer
+              format: int64
+              minimum: 0
+              description: Montant en FCFA (XOF), entier
+            depensesMoisPrecedent:
+              type: integer
+              format: int64
+              minimum: 0
+              description: Montant en FCFA (XOF), entier
+            depensesAnneePrecedente:
+              type: integer
+              format: int64
+              minimum: 0
+              description: Montant en FCFA (XOF), entier
+          required:
+          - recettesMoisCourant
+          - recettesMoisPrecedent
+          - recettesAnneePrecedente
+          - depensesMoisCourant
+          - depensesMoisPrecedent
+          - depensesAnneePrecedente
+        parMois:
+          type: array
+          description: Recettes nettes et dépenses payées par mois de l'exercice (mois sans mouvement absents)
+          items:
+            type: object
+            properties:
+              mois:
+                type: string
+                pattern: ^\d{4}-\d{2}$
+                description: AAAA-MM
+              recettes:
+                type: integer
+                format: int64
+                minimum: 0
+                description: Montant en FCFA (XOF), entier
+              depenses:
+                type: integer
+                format: int64
+                minimum: 0
+                description: Montant en FCFA (XOF), entier
+            required:
+            - mois
+            - recettes
+            - depenses
         activiteRecente:
           type: array
           items:
             $ref: '#/components/schemas/EvenementHistorique'
+      required:
+      - exercice
+      - recettes
+      - depenses
+      - soldeTotal
+      - soldes
+      - membresActifs
+      - membresEnRetard
+      - tauxRecouvrement
+      - montantExigible
+      - montantRecouvre
+      - depensesAValider
+      - depensesAValiderMontant
+      - depensesAPayer
+      - depensesAPayerMontant
+      - projetsEnDepassement
+      - projetsDepassement
+      - alertes
+      - comparaison
+      - parMois
+      - activiteRecente
     Recouvrement:
       type: object
+      description: RG-RAP-002 sur les échéances échues (date ≤ aujourd'hui) de la période, exonérées exclues.
       properties:
         debut:
           type: string
@@ -9189,7 +9726,12 @@ components:
           minimum: 0
           description: Montant en FCFA (XOF), entier
         taux:
-          type: number
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 1
+          description: Ratio de 0 à 1 (recouvré ÷ exigible) ; null si rien n'est exigible
         parCampagne:
           type: array
           items:
@@ -9210,6 +9752,23 @@ components:
                 format: int64
                 minimum: 0
                 description: Montant en FCFA (XOF), entier
+              taux:
+                type:
+                - number
+                - 'null'
+                minimum: 0
+                maximum: 1
+                description: Ratio de 0 à 1 (recouvré ÷ exigible) ; null si rien n'est exigible
+              echeancesEnRetard:
+                type: integer
+                description: Échéances de la campagne en retard sur la période
+            required:
+            - campagneId
+            - libelle
+            - exigible
+            - recouvre
+            - taux
+            - echeancesEnRetard
         parMois:
           type: array
           items:
@@ -9217,6 +9776,8 @@ components:
             properties:
               mois:
                 type: string
+                pattern: ^\d{4}-\d{2}$
+                description: AAAA-MM (mois de l'échéance)
               exigible:
                 type: integer
                 format: int64
@@ -9227,6 +9788,26 @@ components:
                 format: int64
                 minimum: 0
                 description: Montant en FCFA (XOF), entier
+              taux:
+                type:
+                - number
+                - 'null'
+                minimum: 0
+                maximum: 1
+                description: Ratio de 0 à 1 (recouvré ÷ exigible) ; null si rien n'est exigible
+            required:
+            - mois
+            - exigible
+            - recouvre
+            - taux
+      required:
+      - debut
+      - fin
+      - montantExigible
+      - montantRecouvre
+      - taux
+      - parCampagne
+      - parMois
     DemandeRapport:
       type: object
       properties:
@@ -9246,6 +9827,7 @@ components:
           - xlsx
           - csv
           - zip
+          - jsonl
         parametres:
           type: object
           properties:
@@ -9291,6 +9873,8 @@ components:
           type:
           - object
           - 'null'
+          description: 'Selon le type (voir `POST /rapports`) : nomFichier, url (tâche terminée, 5 min), lignes,
+            debut, fin, totaux {ouverture, entrees, sorties, cloture}, depenses, annulations, expire (fichier purgé)'
         createdAt:
           type: string
           format: date-time
@@ -9441,12 +10025,36 @@ components:
           - 'null'
         hash:
           type: string
+          description: Empreinte SHA-256 chaînée de l'entrée (intégrité du journal)
+      required:
+      - id
+      - date
+      - acteur
+      - acteurType
+      - action
+      - entiteType
+      - entiteId
+      - avant
+      - apres
+      - ip
+      - hash
     Appareil:
       type: object
       properties:
         id:
           type: string
           format: uuid
+        associationId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          description: Association de l'appareil (renseigné par `GET /plateforme/appareils`)
+        associationNom:
+          type:
+          - string
+          - 'null'
+          description: Nom de l'association (renseigné par `GET /plateforme/appareils`)
         nom:
           type: string
         plateforme:
@@ -9719,6 +10327,12 @@ components:
           - 'null'
           format: uuid
           readOnly: true
+        associationNom:
+          type:
+          - string
+          - 'null'
+          readOnly: true
+          description: Nom de l'association du ticket
         sujet:
           type: string
         categorie:
@@ -9752,6 +10366,7 @@ components:
           - 'null'
           format: uuid
           readOnly: true
+          description: Agent de la plateforme assigné (identifiant ; aucun nom n'est renvoyé)
         createdAt:
           type: string
           format: date-time
@@ -9899,6 +10514,13 @@ components:
           - string
           - 'null'
           readOnly: true
+        associationId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          readOnly: true
+          description: Association créée à la validation de la demande
         createdAt:
           type: string
           format: date-time

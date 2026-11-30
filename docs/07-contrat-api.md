@@ -1,6 +1,6 @@
 # 07 — Contrat d'API
 
-Le contrat de référence est [`openapi.yaml`](openapi.yaml) (OpenAPI 3.1, 185 opérations, validé avec
+Le contrat de référence est [`openapi.yaml`](openapi.yaml) (OpenAPI 3.1, 189 opérations, validé avec
 `openapi-spec-validator`). Le client TypeScript de la console est **généré** à partir de ce fichier (orval) ;
 le backend vérifie en CI que ses routes correspondent au contrat (test de conformité, voir 09). Toute modification
 d'API commence par une modification de `openapi.yaml` dans la même merge request.
@@ -64,15 +64,21 @@ Format *Problem Details* (RFC 9457), `Content-Type: application/problem+json` :
 | 404 | `INTROUVABLE` | Ressource absente ou d'un autre tenant |
 | 409 | `CONFLIT_IDEMPOTENCE`, `ETAT_INCOMPATIBLE` | Même id/clé avec contenu différent ; transition de statut impossible |
 | 412 | `PRECONDITION_ECHOUEE` | `If-Match` ne correspond plus à la version courante (§5) |
-| 422 | `VALIDATION` | Champs invalides (détail dans `erreurs[]`) |
+| 422 | `VALIDATION` | Champs invalides (détail dans `erreurs[]`, dont `erreurs[].code` : `PERIODE_INVALIDE`, `PERIODE_REQUISE`, `NON_DISPONIBLE`, `FICHIER_ABSENT`, `TAILLE_DIFFERENTE`, `EMPREINTE_DIFFERENTE`, `TYPE_FICHIER_INVALIDE`, `VARIABLE_INCONNUE`, `LANGUE_NON_DISPONIBLE`…) |
 | 422 | `REFERENCE_INVALIDE`, `EXERCICE_FERME`, `SOLDE_INSUFFISANT`, `MONTANT_INVALIDE`, `CONFIRMATION_REQUISE`, `JUSTIFICATIF_REQUIS`, `AUTO_VALIDATION_INTERDITE`, `VALIDEUR_DEJA_DECIDE`, `PRESIDENT_REQUIS`, `ECHEANCE_DEJA_IMPUTEE`, `DEPENSES_EN_COURS`, `MOT_DE_PASSE_FAIBLE` | Règles de gestion (voir 03) |
-| 423 | `COMPTE_VERROUILLE`, `TENANT_SUSPENDU` | Verrouillages |
+| 423 | `COMPTE_VERROUILLE`, `TENANT_SUSPENDU` | Verrouillages ; `TENANT_SUSPENDU` : voir ci-dessous |
 | 426 | `APP_OBSOLETE`, `SCHEMA_OBSOLETE` | Versions mobiles |
 | 428 | `PRECONDITION_REQUISE` | `If-Match` absent sur un `PATCH` concurrentiel depuis la console (§5) |
 | 429 | `TROP_DE_REQUETES` | Limites de débit (en-tête `Retry-After`) |
 | 500 | `ERREUR_INTERNE` | Inattendu (jamais de pile d'appel dans la réponse) |
 
 La console affiche `detail` à l'utilisateur ; elle mappe `erreurs[].champ` sur les champs du formulaire.
+
+**Association suspendue (RG-ASS-004).** Une association suspendue reste consultable mais passe en lecture seule :
+avec un jeton de cette association, toute requête autre que `GET` répond `423 TENANT_SUSPENDU`, sauf
+l'authentification (`/auth/*`, dont l'enregistrement d'appareil), `POST /sync/pull` (lecture) et le contact du support
+(`POST /tickets`, `POST /tickets/{id}/messages`). Les routes d'écriture du contrat portent la réponse `423`
+(`components/responses/TenantSuspendu`). Une association archivée n'a plus d'accès actif (`403 ACCES_REVOQUE`).
 
 ## 5. Idempotence et concurrence
 
@@ -93,7 +99,8 @@ La console affiche `detail` à l'utilisateur ; elle mappe `erreurs[].champ` sur 
 
 ## 6. Fichiers
 
-- Pas d'upload de fichiers lourds via l'API : URL présignée S3 (`/pieces-jointes/{id}/url-upload`, `/documents`).
+- Pas d'upload de fichiers lourds via l'API : URL présignée S3 (`/pieces-jointes/{id}/url-upload`, `/documents`,
+  `/documents/{id}/url-upload`).
 - Exceptions multipart (petits fichiers, < 2 Mo) : logo, photo de membre, fichier d'import.
 - Téléchargements : URL présignée de 5 minutes ; PDF unitaires (reçu, carte) servis directement.
 
@@ -253,6 +260,7 @@ Généré depuis `openapi.yaml` ; la colonne « Exigences » renvoie au cahier d
 | `POST` | `/v1/documents` | `document.gerer` | Déclarer un document (puis upload présigné) | RF-ADM-050, RF-ADM-052 |
 | `POST` | `/v1/documents/{id}/confirmer` | `document.gerer` | Confirmer l'upload d'un document |  |
 | `POST` | `/v1/documents/{id}/versions` | `document.gerer` | Nouvelle version d'un document | RF-ADM-052 |
+| `POST` | `/v1/documents/{id}/url-upload` | `document.gerer` | Nouvelle URL d'envoi d'un document | RF-ADM-050 |
 | `PATCH` | `/v1/documents/{id}` | `document.gerer` | Partager / renommer | RF-ADM-053 |
 | `GET` | `/v1/documents/{id}/url-telechargement` | `document.lire` | URL présignée de lecture |  |
 
@@ -297,7 +305,7 @@ Généré depuis `openapi.yaml` ; la colonne « Exigences » renvoie au cahier d
 | --- | --- | --- | --- | --- |
 | `GET` | `/v1/tableau-de-bord` | `rapport.lire` | Tableau de bord | RF-070, RF-ADM-001, RF-ADM-002, RF-ADM-004 |
 | `GET` | `/v1/rapports/recouvrement` | `rapport.lire` | Statistiques de recouvrement | RF-075 |
-| `POST` | `/v1/rapports` | `rapport.exporter` | Demander un rapport ou un export | RF-039, RF-071, RF-072, RF-073, RF-ADM-042 |
+| `POST` | `/v1/rapports` | `rapport.exporter` (+ `membre.lire` pour `export_membres`) ; `audit.exporter` pour `export_audit` | Demander un rapport ou un export | RF-039, RF-071, RF-072, RF-073, RF-ADM-042 |
 | `POST` | `/v1/projets/{id}/rapport` | `projet.lire` | Rapport de projet PDF | RF-055 |
 | `GET` | `/v1/taches` | authentifié | Mes tâches récentes |  |
 | `GET` | `/v1/taches/{id}` | authentifié | État d'une tâche |  |
@@ -327,7 +335,7 @@ Généré depuis `openapi.yaml` ; la colonne « Exigences » renvoie au cahier d
 | Méthode | Chemin | Permission | Objet | Exigences |
 | --- | --- | --- | --- | --- |
 | `GET` | `/v1/tickets` | `association.lire` | Mes tickets de support | RF-SUP-020 |
-| `POST` | `/v1/tickets` | `association.lire` | Ouvrir un ticket |  |
+| `POST` | `/v1/tickets` | `association.lire` | Ouvrir un ticket | RF-SUP-020 |
 | `GET` | `/v1/tickets/{id}/messages` | `association.lire` | Messages d'un ticket |  |
 | `POST` | `/v1/tickets/{id}/messages` | `association.lire` | Répondre |  |
 | `GET` | `/v1/acces-support` | `support.consentir` | Demandes d'accès du support | RF-SUP-022 |

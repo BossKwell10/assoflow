@@ -84,6 +84,18 @@ describe('dictionnaire des statuts (docs/08 §2)', () => {
     for (const domaine of Object.values(STATUTS))
       for (const d of Object.values(domaine)) expect(d.libelle).not.toBe('');
   });
+  it('couvre les statuts du support et de la plateforme (migration 0001)', () => {
+    expect(Object.keys(STATUTS.ticket)).toEqual([
+      'ouvert',
+      'en_cours',
+      'en_attente_client',
+      'resolu',
+      'ferme',
+    ]);
+    expect(Object.keys(STATUTS.associationTenant)).toEqual(['active', 'suspendue', 'archivee']);
+    expect(Object.keys(STATUTS.demandeAssociation)).toEqual(['en_attente', 'validee', 'rejetee']);
+    expect(definirStatut('associationTenant', 'suspendue').ton).toBe('alerte');
+  });
   it('affiche une valeur inconnue en gris', () => {
     expect(definirStatut('membreEtat', 'inconnu')).toEqual({ libelle: 'inconnu', ton: 'neutre' });
   });

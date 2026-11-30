@@ -53,7 +53,9 @@ jobs:
           pnpm db:migrate
           pnpm db:migrate   # idempotence
           psql "$DATABASE_URL" -c "ALTER ROLE assoflow_app PASSWORD 'assoflow'"
-      - run: pnpm turbo run lint typecheck test build
+      # Une tâche à la fois : les tests d'intégration de l'API (PostgreSQL, argon2) et ceux de la console se
+      # disputaient la machine et dépassaient leurs délais.
+      - run: pnpm turbo run lint typecheck test build --concurrency=1
 
   images:
     name: Images Docker

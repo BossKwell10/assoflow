@@ -7,10 +7,19 @@ import { ErreurMetier } from '../erreur-metier.js';
 import { JetonsService } from '../../modules/auth/jetons.service.js';
 import { SessionsService } from '../../modules/auth/sessions.service.js';
 import type { AuthRequete } from './auth-requete.js';
-import { CLE_HORS_TENANT, CLE_INTERMEDIAIRE, CLE_PERMISSION, CLE_PUBLIC } from './decorateurs.js';
+import {
+  CLE_HORS_TENANT,
+  CLE_INTERMEDIAIRE,
+  CLE_PERMISE_SUSPENDU,
+  CLE_PERMISSION,
+  CLE_PUBLIC,
+} from './decorateurs.js';
 import { PermissionsService } from './permissions.service.js';
 
 type Requete = FastifyRequest & { auth?: AuthRequete };
+
+/** Méthodes sans effet : toujours permises à un tenant suspendu (RG-ASS-004). */
+const METHODES_LECTURE = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 /**
  * Guard global (E2-01) : authentification Bearer, vérification de la session, de l'accès au tenant
@@ -94,6 +103,7 @@ export class AuthGuard implements CanActivate {
       if (requise && !acces.permissions.includes(requise)) {
         throw new ErreurMetier('PERMISSION_REFUSEE', `Permission requise : ${requise}`);
       }
+      await this.verifierTenantEcrivable(req, c.aid, c.sub, base.requestId, cibles);
     } else if (requise) {
       throw new ErreurMetier('PERMISSION_REFUSEE', 'Aucune association active : choisissez un contexte');
     }
@@ -102,5 +112,30 @@ export class AuthGuard implements CanActivate {
     if (c.dev && c.aid) await this.sessions.verifierAppareil(c.dev, contexte);
     await this.sessions.verifierActive(c.sid, c.sub);
     return true;
+  }
+
+  /**
+   * RG-ASS-004 : une association suspendue est en lecture seule. Toute écriture d'un jeton tenant reçoit
+   * `423 TENANT_SUSPENDU`, sauf l'authentification (`/auth/*`, dont l'enregistrement d'appareil) et les routes
+   * marquées `@PermiseTenantSuspendu()` (`/sync/pull`, tickets de support). Une association archivée n'a plus
+   * d'accès actif (`PermissionsService.charger` → 403 ACCES_REVOQUE) : seul le super-admin y accède.
+   */
+  private async verifierTenantEcrivable(
+    req: Requete,
+    aid: string,
+    sub: string,
+    requestId: string,
+    cibles: Parameters<Reflector['getAllAndOverride']>[1],
+  ): Promise<void> {
+    if (METHODES_LECTURE.has(req.method)) return;
+    if (this.reflector.getAllAndOverride<boolean>(CLE_PERMISE_SUSPENDU, cibles)) return;
+    if (/^\/v1\/auth\//.test(req.url)) return;
+    const statut = await this.permissions.statutAssociation(aid, sub, requestId);
+    if (statut === 'suspendue') {
+      throw new ErreurMetier(
+        'TENANT_SUSPENDU',
+        'Association suspendue : la consultation reste possible, les modifications sont bloquées',
+      );
+    }
   }
 }
