@@ -411,15 +411,18 @@ describe.skipIf(!baseDisponible)('super-admin (intégration PostgreSQL)', () => 
     expect(creation?.acteur).not.toBeNull();
     expect(JSON.stringify(audit.json())).not.toContain(telPresident);
     expect(JSON.stringify(h.json())).not.toContain(telPresident);
+    // Pagination : la première page d'une entrée a toujours une suite (base neuve comprise, où la page de 200
+    // ci-dessus peut être complète et sans curseur).
+    const p1 = await appeler(b, 'GET', '/v1/plateforme/audit?limite=1', { jeton: sa });
+    expect(p1.json().page.curseurSuivant).toEqual(expect.any(String));
     const p2 = await appeler(
       b,
       'GET',
-      `/v1/plateforme/audit?limite=1&curseur=${audit.json().page.curseurSuivant}`,
-      {
-        jeton: sa,
-      },
+      `/v1/plateforme/audit?limite=1&curseur=${p1.json().page.curseurSuivant}`,
+      { jeton: sa },
     );
     expect(p2.statusCode).toBe(200);
+    expect(p2.json().donnees[0].id).not.toBe(p1.json().donnees[0].id);
     // Le support n'a pas pf.audit.lire.
     expect((await appeler(b, 'GET', '/v1/plateforme/audit', { jeton: support })).statusCode).toBe(403);
   });
