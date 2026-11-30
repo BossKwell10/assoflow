@@ -972,7 +972,7 @@ paths:
       - Accès et rôles
       summary: Lister les délégations
       operationId: get_delegations
-      description: 'Permission : `utilisateur.lire`.'
+      description: 'Permission : `utilisateur.lire`. Délégations de l''association, actives et passées.'
       responses:
         '200':
           description: Succès
@@ -993,7 +993,10 @@ paths:
       - Accès et rôles
       summary: Déléguer une permission
       operationId: post_delegations
-      description: 'Permission : `delegation.gerer`. Exigences : RF-ADM-032.'
+      description: 'Permission : `delegation.gerer`. Exigences : RF-ADM-032. Le délégant est l''utilisateur courant
+        et doit détenir la permission par son rôle ; le délégataire a un accès actif ; durée de 90 jours au plus ;
+        permissions réservées au président non délégables (422 `VALIDATION`). Prise en compte immédiate (cache des
+        permissions invalidé).'
       requestBody:
         required: true
         content:
@@ -3010,7 +3013,8 @@ paths:
       - Trésorerie
       summary: Journal chronologique des mouvements
       operationId: get_mouvements
-      description: 'Permission : `tresorerie.lire`. Exigences : RF-046.'
+      description: 'Permission : `tresorerie.lire`. Exigences : RF-046. Ordre chronologique inverse (date
+        d''opération puis saisie).'
       parameters:
       - name: compteId
         in: query
@@ -3062,7 +3066,9 @@ paths:
       - Trésorerie
       summary: Transférer entre comptes
       operationId: post_transferts
-      description: 'Permission : `tresorerie.transferer`. RG-TRE-002.'
+      description: 'Permission : `tresorerie.transferer`. RG-TRE-002. Sortie du compte source et entrée du compte
+        destination dans la même transaction, même date ; solde source suffisant (422 `SOLDE_INSUFFISANT`),
+        exercice ouvert. Renvoie les deux mouvements.'
       parameters:
       - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -3094,7 +3100,9 @@ paths:
       - Trésorerie
       summary: Ajustement de trésorerie
       operationId: post_ajustements
-      description: 'Permission : `tresorerie.ajuster`. RG-TRE-004.'
+      description: 'Permission : `tresorerie.ajuster` (président). RG-TRE-004. Motif et pièce reçue obligatoires
+        (422 `JUSTIFICATIF_REQUIS`) ; une sortie ne rend pas le solde négatif. Le commissaire aux comptes est
+        notifié.'
       parameters:
       - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -3124,7 +3132,8 @@ paths:
       - Dépenses
       summary: Lister les dépenses
       operationId: get_depenses
-      description: 'Permission : `depense.lire`. Exigences : RF-040, RF-044.'
+      description: 'Permission : `depense.lire`. Exigences : RF-040, RF-044. Plus récentes d''abord ; filtres
+        `du`/`au` sur la date de la dépense.'
       parameters:
       - name: statut
         in: query
@@ -3175,7 +3184,11 @@ paths:
       - Dépenses
       summary: Créer une dépense
       operationId: post_depenses
-      description: 'Permission : `depense.creer`. Exigences : RF-040, RF-044.'
+      description: 'Permission : `depense.creer`. Exigences : RF-040, RF-044. RG-DEP-001, 002, 010. `id` client
+        (UUIDv7, clé d''idempotence : même corps → 200, corps différent → 409). Statut `soumise`, numéro
+        `DEP-AAAA-NNNNNN`, `validationsRequises` figé (2 au-delà de `seuil_double_validation`), exercice de
+        `dateDepense` ouvert (422 `EXERCICE_FERME`), catégorie active, compte actif, projet ni clôturé ni abandonné
+        (RG-PRJ-001). Les valideurs possibles sont notifiés (`depense_a_valider`).'
       parameters:
       - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -3205,7 +3218,9 @@ paths:
       - Dépenses
       summary: File des dépenses à valider par l'utilisateur
       operationId: get_depenses_a_valider
-      description: 'Permission : `depense.valider`. Exigences : RF-ADM-030.'
+      description: 'Permission : `depense.valider` (rôle ou délégation active). Exigences : RF-ADM-030. Dépenses
+        `soumise` que l''utilisateur peut encore décider : ni les siennes (RG-DEP-003), ni celles sur lesquelles il
+        s''est déjà prononcé ; plus anciennes d''abord.'
       responses:
         '200':
           description: Succès
@@ -3292,7 +3307,11 @@ paths:
       - Dépenses
       summary: Approuver ou rejeter
       operationId: post_depenses_id_decision
-      description: 'Permission : `depense.valider`. Exigences : RF-042, RF-ADM-031, RF-ADM-033, RF-ADM-034. RG-DEP-003 à 007.'
+      description: 'Permission : `depense.valider`. Exigences : RF-042, RF-ADM-031, RF-ADM-033, RF-ADM-034. RG-DEP-003
+        à 007. 422 `AUTO_VALIDATION_INTERDITE` (demandeur), `VALIDEUR_DEJA_DECIDE`, `PRESIDENT_REQUIS` (la seconde
+        approbation d''une double validation doit venir du président ou de son délégataire si la première n''en
+        venait pas) ; 409 `ETAT_INCOMPATIBLE` hors statut `soumise`. Rejet : motif obligatoire, statut `rejetee`.
+        Le demandeur est notifié de chaque décision.'
       parameters:
       - name: id
         in: path
@@ -3329,7 +3348,10 @@ paths:
       - Dépenses
       summary: Enregistrer le décaissement
       operationId: post_depenses_id_payer
-      description: 'Permission : `depense.payer`. Exigences : RF-041, RF-045. RG-DEP-008, RG-DEP-011.'
+      description: 'Permission : `depense.payer`. Exigences : RF-041, RF-045. RG-DEP-008, RG-DEP-011. Statut
+        `validee` (409 sinon), au moins une pièce jointe reçue (422 `JUSTIFICATIF_REQUIS`), solde suffisant (422
+        `SOLDE_INSUFFISANT`). Mouvement `sortie` daté du jour dans la même transaction. `alerteSolde = true` si le
+        solde passe sous `seuil_alerte_solde` (avertissement non bloquant, président notifié).'
       parameters:
       - name: id
         in: path
@@ -3370,7 +3392,8 @@ paths:
       - Dépenses
       summary: Annuler une dépense non payée
       operationId: post_depenses_id_annuler
-      description: 'Permission : `depense.annuler`. RG-DEP-009.'
+      description: 'Permission : `depense.annuler`. RG-DEP-009. Depuis `soumise` ou `validee` seulement (409 sinon),
+        motif obligatoire.'
       parameters:
       - name: id
         in: path
@@ -6942,6 +6965,18 @@ components:
           format: uuid
         createdAt:
           type: string
+        compteLibelle:
+          type: string
+        categorieDepenseId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        creePar:
+          type:
+          - string
+          - 'null'
+          description: Nom de l'utilisateur à l'origine du mouvement
           format: date-time
     TransfertCreation:
       type: object
@@ -6971,6 +7006,11 @@ components:
     AjustementCreation:
       type: object
       properties:
+        id:
+          type: string
+          format: uuid
+          description: Identifiant choisi par le client ; la pièce justificative est déclarée avant, avec
+            `entiteType = ajustement` et `entiteId = id`, puis reçue (`statutUpload = recu`)
         compteId:
           type: string
           format: uuid
@@ -6999,6 +7039,7 @@ components:
       - dateOperation
       - motif
       - pieceJointeId
+      - id
     Role:
       type: object
       properties:
@@ -7167,6 +7208,24 @@ components:
           - string
           - 'null'
           format: date-time
+          readOnly: true
+        delegantId:
+          type: string
+          format: uuid
+          readOnly: true
+        delegantNom:
+          type: string
+          readOnly: true
+        delegataireNom:
+          type: string
+          readOnly: true
+        statut:
+          type: string
+          enum:
+          - a_venir
+          - active
+          - expiree
+          - annulee
           readOnly: true
       required:
       - delegataireId
@@ -8445,6 +8504,44 @@ components:
           type: boolean
           description: Calculé pour l'utilisateur courant
           readOnly: true
+        exerciceId:
+          type: string
+          format: uuid
+          readOnly: true
+        categorieLibelle:
+          type: string
+          readOnly: true
+        compteLibelle:
+          type: string
+          readOnly: true
+        projetNom:
+          type:
+          - string
+          - 'null'
+          readOnly: true
+        payeePar:
+          type:
+          - string
+          - 'null'
+          readOnly: true
+          description: Nom de l'utilisateur qui a enregistré le décaissement
+        peutPayer:
+          type: boolean
+          readOnly: true
+          description: Statut `validee`, permission `depense.payer` et au moins un justificatif reçu (RG-DEP-008)
+        peutAnnuler:
+          type: boolean
+          readOnly: true
+        alerteSolde:
+          type:
+          - boolean
+          - 'null'
+          readOnly: true
+          description: Renseigné par `POST /depenses/{id}/payer` seulement — le solde du compte est passé sous
+            `seuil_alerte_solde` (RG-DEP-011)
+        etag:
+          type: string
+          readOnly: true
       required:
       - id
       - libelle
@@ -8499,6 +8596,7 @@ components:
           - projet
           - paiement
           - membre
+          - ajustement
         entiteId:
           type: string
           format: uuid

@@ -60,6 +60,21 @@ export const STATUTS = {
     tenue: { libelle: 'Tenue', ton: 'succes' },
     annulee: { libelle: 'Annulée', ton: 'neutre' },
   },
+  /** Dépense (RG-DEP-001 à 009). */
+  depense: {
+    soumise: { libelle: 'Soumise', ton: 'attente' },
+    validee: { libelle: 'Validée', ton: 'succes' },
+    rejetee: { libelle: 'Rejetée', ton: 'alerte' },
+    payee: { libelle: 'Payée', ton: 'succes' },
+    annulee: { libelle: 'Annulée', ton: 'neutre' },
+  },
+  /** Délégation temporaire (RF-ADM-032). */
+  delegation: {
+    a_venir: { libelle: 'À venir', ton: 'attente' },
+    active: { libelle: 'Active', ton: 'succes' },
+    expiree: { libelle: 'Expirée', ton: 'neutre' },
+    annulee: { libelle: 'Annulée', ton: 'neutre' },
+  },
   /** Appareil mobile (E5-06). */
   appareil: {
     actif: { libelle: 'Actif', ton: 'succes' },

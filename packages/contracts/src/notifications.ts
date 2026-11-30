@@ -118,6 +118,24 @@ export const MODELES_NOTIFICATION = {
     priorite: PRIORITE.normale,
     personnalisable: true,
   },
+  alerte_solde: {
+    libelle: 'Alerte de solde',
+    canal: 'sms',
+    variables: ['association.sigle', 'compte.libelle', 'compte.solde'],
+    contenu:
+      '{{association.sigle}} : le solde du compte {{compte.libelle}} est descendu a {{compte.solde}} FCFA.',
+    priorite: PRIORITE.prioritaire,
+    personnalisable: true,
+  },
+  ajustement_tresorerie: {
+    libelle: 'Ajustement de trésorerie',
+    canal: 'sms',
+    variables: ['association.sigle', 'compte.libelle', 'montant', 'sens', 'motif'],
+    contenu:
+      '{{association.sigle}} : ajustement {{sens}} de {{montant}} FCFA sur {{compte.libelle}}. Motif : {{motif}}.',
+    priorite: PRIORITE.prioritaire,
+    personnalisable: true,
+  },
   quota_sms: {
     libelle: 'Alerte de quota SMS',
     canal: 'sms',
@@ -253,6 +271,9 @@ export const EXEMPLE_VARIABLES: Record<string, string> = {
   'depense.numero': 'DEP-2027-000012',
   'depense.montant': '150 000',
   decision: 'approuvee',
+  'compte.libelle': 'Caisse',
+  'compte.solde': '45 000',
+  sens: 'sortie',
   'reunion.titre': 'Assemblee generale',
   'reunion.date': '12/04/2027 a 10:00',
   'reunion.lieu': 'Foyer des jeunes',

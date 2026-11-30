@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import {
   ayantDroitMajSchema,
   ayantDroitSchema,
+  depenseCreationSchema,
   CODES_REJET,
   familleMajSchema,
   familleSchema,
@@ -24,6 +25,7 @@ import { DatabaseService } from '../../infra/database.js';
 import { AyantsDroitService } from '../membres/ayants-droit.service.js';
 import { FamillesService } from '../membres/familles.service.js';
 import { MembresService } from '../membres/membres.service.js';
+import { DepensesService } from '../depenses/depenses.service.js';
 import { PaiementsService } from '../paiements/paiements.service.js';
 import { AppareilsService, type LigneAppareil } from './appareils.service.js';
 import { PiecesJointesService } from './pieces-jointes.service.js';
@@ -75,7 +77,7 @@ const CHAMPS = {
 } as const;
 
 /** Colonnes de type `date` transmises en millisecondes epoch par WatermelonDB. */
-const DATES = new Set(['date_naissance', 'date_adhesion']);
+const DATES = new Set(['date_naissance', 'date_adhesion', 'date_depense']);
 
 /** Références à d'autres éléments du lot (dépendance rejetée, docs/05 §5.1). */
 const REFERENCES = ['famille_id', 'chef_famille_id', 'membre_id', 'entite_id', 'reunion_id'];
@@ -134,6 +136,7 @@ export class PushService {
     private readonly ayantsDroit: AyantsDroitService,
     private readonly paiements: PaiementsService,
     private readonly pieces: PiecesJointesService,
+    private readonly depenses: DepensesService,
   ) {}
 
   async pousser(auth: AuthRequete, p: SyncPush) {
@@ -341,11 +344,33 @@ export class PushService {
         });
         return { cree: r.cree, serveur: { numero_recu: r.dto.numeroRecu } };
       }
-      case 'depenses':
-        throw new Rejet(
-          'OPERATION_INTERDITE',
-          'Les dépenses se synchroniseront avec le module dépenses (sprint 6)',
+      case 'depenses': {
+        // docs/05 §5.2 : création seulement ; la dépense est `soumise` à sa réception, la validation exige le
+        // réseau (RG-DEP-007).
+        if (operation !== 'created') {
+          throw new Rejet('OPERATION_INTERDITE', 'Une dépense se modifie ou s’annule depuis la console');
+        }
+        this.exiger(auth, 'depense.creer');
+        const r = await this.depenses.creer(
+          auth,
+          valider(depenseCreationSchema, {
+            id,
+            libelle: ligne.libelle,
+            montant: ligne.montant,
+            dateDepense: valeur('date_depense', ligne.date_depense),
+            categorieId: ligne.categorie_id,
+            beneficiaire: ligne.beneficiaire,
+            beneficiaireMembreId: ligne.beneficiaire_membre_id ?? null,
+            compteId: ligne.compte_id,
+            projetId: ligne.projet_id ?? null,
+          }),
+          { synchronisation: true },
         );
+        return {
+          cree: r.cree,
+          serveur: { numero: r.dto.numero, validations_requises: r.dto.validationsRequises },
+        };
+      }
       case 'pieces_jointes': {
         if (operation !== 'created') {
           throw new Rejet(
