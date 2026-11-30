@@ -19,7 +19,10 @@ export interface Tache {
   progression: number;
   /** @nullable */
   erreur: string | null;
-  /** @nullable */
+  /**
+     * Selon le type (voir `POST /rapports`) : nomFichier, url (tâche terminée, 5 min), lignes, debut, fin, totaux {ouverture, entrees, sorties, cloture}, depenses, annulations, expire (fichier purgé)
+     * @nullable
+     */
   resultat: TacheResultat;
   createdAt: string;
   /** @nullable */

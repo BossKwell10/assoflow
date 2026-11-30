@@ -10,20 +10,21 @@ import type { EntreeAuditApres } from './entreeAuditApres';
 import type { EntreeAuditAvant } from './entreeAuditAvant';
 
 export interface EntreeAudit {
-  id?: number;
-  date?: string;
+  id: number;
+  date: string;
   /** @nullable */
-  acteur?: EntreeAuditActeur;
-  acteurType?: string;
-  action?: string;
-  entiteType?: string;
+  acteur: EntreeAuditActeur;
+  acteurType: string;
+  action: string;
+  entiteType: string;
   /** @nullable */
-  entiteId?: string | null;
+  entiteId: string | null;
   /** @nullable */
-  avant?: EntreeAuditAvant;
+  avant: EntreeAuditAvant;
   /** @nullable */
-  apres?: EntreeAuditApres;
+  apres: EntreeAuditApres;
   /** @nullable */
-  ip?: string | null;
-  hash?: string;
+  ip: string | null;
+  /** Empreinte SHA-256 chaînée de l'entrée (intégrité du journal) */
+  hash: string;
 }

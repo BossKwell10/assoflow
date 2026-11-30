@@ -55,7 +55,8 @@ import type {
   PostEcheancesRelancerBody,
   PreconditionEchoueeResponse,
   PreconditionRequiseResponse,
-  StatistiquesCampagne
+  StatistiquesCampagne,
+  TenantSuspenduResponse
 } from '../modeles';
 
 import { clientApi } from '../../client';
@@ -254,7 +255,7 @@ export const postCampagnes = async (campagneCreation: CampagneCreation, options?
 
 export const getPostCampagnesMutationKey = () => ['postCampagnes'] as const;
 
-export const getPostCampagnesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
+export const getPostCampagnesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCampagnes>>, TError,PostCampagnesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postCampagnes>>, TError,PostCampagnesMutationVariables, TContext> => {
 
@@ -283,14 +284,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostCampagnesMutationResult = NonNullable<Awaited<ReturnType<typeof postCampagnes>>>
     export type PostCampagnesMutationBody = CampagneCreation
-    export type PostCampagnesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | ConflitResponse | InvalideResponse | ErreurResponse>
+    export type PostCampagnesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostCampagnesMutationVariables = {data: CampagneCreation}
 
     /**
  * Permission : `cotisation.gerer`. Exigences : RF-030, RF-037. RG-COT-001 : brouillon, rien n'est généré. Dates dans l'exercice (`422 HORS_EXERCICE`), exercice ouvert (`422 EXERCICE_FERME`), motif obligatoire pour une campagne exceptionnelle.
  * @summary Créer une campagne (brouillon)
  */
-export const usePostCampagnes = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
+export const usePostCampagnes = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCampagnes>>, TError,PostCampagnesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postCampagnes>>,
@@ -443,7 +444,7 @@ export const patchCampagnesId = async (id: string,
 
 export const getPatchCampagnesIdMutationKey = () => ['patchCampagnesId'] as const;
 
-export const getPatchCampagnesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | PreconditionEchoueeResponse | InvalideResponse | PreconditionRequiseResponse | ErreurResponse>,
+export const getPatchCampagnesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | PreconditionEchoueeResponse | InvalideResponse | TenantSuspenduResponse | PreconditionRequiseResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchCampagnesId>>, TError,PatchCampagnesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof patchCampagnesId>>, TError,PatchCampagnesIdMutationVariables, TContext> => {
 
@@ -472,14 +473,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PatchCampagnesIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchCampagnesId>>>
     export type PatchCampagnesIdMutationBody = CampagneMaj
-    export type PatchCampagnesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | PreconditionEchoueeResponse | InvalideResponse | PreconditionRequiseResponse | ErreurResponse>
+    export type PatchCampagnesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | PreconditionEchoueeResponse | InvalideResponse | TenantSuspenduResponse | PreconditionRequiseResponse | ErreurResponse>
     export type PatchCampagnesIdMutationVariables = {id: string;data: CampagneMaj}
 
     /**
  * Permission : `cotisation.gerer`. Brouillon : tout (RG-COT-001). Active (RG-COT-013) : `libelle` ; `dateFin` (prolongation : nouvelles périodes pour les membres de la campagne ; réduction : échéances futures sans imputation supprimées, sinon `422 ECHEANCE_DEJA_IMPUTEE`) ; `montant` (échéances futures sans imputation ni ajustement individuel). Clôturée : `libelle`. Autre champ → `422 NON_MODIFIABLE`. `If-Match` obligatoire depuis la console.
  * @summary Modifier une campagne
  */
-export const usePatchCampagnesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | PreconditionEchoueeResponse | InvalideResponse | PreconditionRequiseResponse | ErreurResponse>,
+export const usePatchCampagnesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | PreconditionEchoueeResponse | InvalideResponse | TenantSuspenduResponse | PreconditionRequiseResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchCampagnesId>>, TError,PatchCampagnesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof patchCampagnesId>>,
@@ -631,7 +632,7 @@ export const postCampagnesIdActiver = async (id: string, options?: Parameters<ty
 
 export const getPostCampagnesIdActiverMutationKey = () => ['postCampagnesIdActiver'] as const;
 
-export const getPostCampagnesIdActiverMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
+export const getPostCampagnesIdActiverMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCampagnesIdActiver>>, TError,PostCampagnesIdActiverMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postCampagnesIdActiver>>, TError,PostCampagnesIdActiverMutationVariables, TContext> => {
 
@@ -660,14 +661,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostCampagnesIdActiverMutationResult = NonNullable<Awaited<ReturnType<typeof postCampagnesIdActiver>>>
 
-    export type PostCampagnesIdActiverMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>
+    export type PostCampagnesIdActiverMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostCampagnesIdActiverMutationVariables = {id: string}
 
     /**
  * Permission : `cotisation.gerer`. Exigences : RF-031. RG-COT-010, RG-COT-011 ; avances imputées (RG-COT-022). `409` si la campagne n'est pas en brouillon.
  * @summary Activer et générer l'échéancier
  */
-export const usePostCampagnesIdActiver = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
+export const usePostCampagnesIdActiver = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCampagnesIdActiver>>, TError,PostCampagnesIdActiverMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postCampagnesIdActiver>>,
@@ -706,7 +707,7 @@ export const postCampagnesIdCloturer = async (id: string, options?: Parameters<t
 
 export const getPostCampagnesIdCloturerMutationKey = () => ['postCampagnesIdCloturer'] as const;
 
-export const getPostCampagnesIdCloturerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | ErreurResponse>,
+export const getPostCampagnesIdCloturerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCampagnesIdCloturer>>, TError,PostCampagnesIdCloturerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postCampagnesIdCloturer>>, TError,PostCampagnesIdCloturerMutationVariables, TContext> => {
 
@@ -735,14 +736,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostCampagnesIdCloturerMutationResult = NonNullable<Awaited<ReturnType<typeof postCampagnesIdCloturer>>>
 
-    export type PostCampagnesIdCloturerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | ErreurResponse>
+    export type PostCampagnesIdCloturerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostCampagnesIdCloturerMutationVariables = {id: string}
 
     /**
  * Permission : `cotisation.gerer`. RG-COT-015 : plus de génération, les échéances restantes restent dues. `409` si la campagne n'est pas active.
  * @summary Clôturer la campagne
  */
-export const usePostCampagnesIdCloturer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | ErreurResponse>,
+export const usePostCampagnesIdCloturer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCampagnesIdCloturer>>, TError,PostCampagnesIdCloturerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postCampagnesIdCloturer>>,
@@ -782,7 +783,7 @@ export const postCampagnesIdMembres = async (id: string,
 
 export const getPostCampagnesIdMembresMutationKey = () => ['postCampagnesIdMembres'] as const;
 
-export const getPostCampagnesIdMembresMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
+export const getPostCampagnesIdMembresMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCampagnesIdMembres>>, TError,PostCampagnesIdMembresMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postCampagnesIdMembres>>, TError,PostCampagnesIdMembresMutationVariables, TContext> => {
 
@@ -811,14 +812,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostCampagnesIdMembresMutationResult = NonNullable<Awaited<ReturnType<typeof postCampagnesIdMembres>>>
     export type PostCampagnesIdMembresMutationBody = PostCampagnesIdMembresBody
-    export type PostCampagnesIdMembresMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>
+    export type PostCampagnesIdMembresMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostCampagnesIdMembresMutationVariables = {id: string;data: PostCampagnesIdMembresBody}
 
     /**
  * Permission : `cotisation.gerer`. RG-COT-012 : campagne active seulement (`409`). Sans rattrapage, périodes dont l'échéance n'est pas passée à la date d'ajout ni antérieure à l'adhésion ; avec rattrapage, toutes. Honoraires et bienfaiteurs acceptés. 500 membres par appel.
  * @summary Ajouter des membres à la campagne
  */
-export const usePostCampagnesIdMembres = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
+export const usePostCampagnesIdMembres = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCampagnesIdMembres>>, TError,PostCampagnesIdMembresMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postCampagnesIdMembres>>,
@@ -1219,7 +1220,7 @@ export const patchEcheancesId = async (id: string,
 
 export const getPatchEcheancesIdMutationKey = () => ['patchEcheancesId'] as const;
 
-export const getPatchEcheancesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
+export const getPatchEcheancesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchEcheancesId>>, TError,PatchEcheancesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof patchEcheancesId>>, TError,PatchEcheancesIdMutationVariables, TContext> => {
 
@@ -1248,14 +1249,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PatchEcheancesIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchEcheancesId>>>
     export type PatchEcheancesIdMutationBody = EcheanceMaj
-    export type PatchEcheancesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>
+    export type PatchEcheancesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PatchEcheancesIdMutationVariables = {id: string;data: EcheanceMaj}
 
     /**
  * Permission : `cotisation.gerer`. Exigences : RF-031. Campagne active (`409`), exercice ouvert, aucune imputation (`422 ECHEANCE_DEJA_IMPUTEE`), date dans l'exercice (`422 HORS_EXERCICE`).
  * @summary Ajuster une échéance sans imputation
  */
-export const usePatchEcheancesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
+export const usePatchEcheancesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchEcheancesId>>, TError,PatchEcheancesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof patchEcheancesId>>,
@@ -1295,7 +1296,7 @@ export const postEcheancesIdExonerer = async (id: string,
 
 export const getPostEcheancesIdExonererMutationKey = () => ['postEcheancesIdExonerer'] as const;
 
-export const getPostEcheancesIdExonererMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
+export const getPostEcheancesIdExonererMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postEcheancesIdExonerer>>, TError,PostEcheancesIdExonererMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postEcheancesIdExonerer>>, TError,PostEcheancesIdExonererMutationVariables, TContext> => {
 
@@ -1324,14 +1325,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostEcheancesIdExonererMutationResult = NonNullable<Awaited<ReturnType<typeof postEcheancesIdExonerer>>>
     export type PostEcheancesIdExonererMutationBody = Motif
-    export type PostEcheancesIdExonererMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>
+    export type PostEcheancesIdExonererMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostEcheancesIdExonererMutationVariables = {id: string;data: Motif}
 
     /**
  * Permission : `cotisation.exonerer`. RG-COT-014 : motif obligatoire, refusée si l'échéance a des imputations (`422 ECHEANCE_DEJA_IMPUTEE`) ou est déjà exonérée (`409`).
  * @summary Exonérer une échéance
  */
-export const usePostEcheancesIdExonerer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
+export const usePostEcheancesIdExonerer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postEcheancesIdExonerer>>, TError,PostEcheancesIdExonererMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postEcheancesIdExonerer>>,
@@ -1370,7 +1371,7 @@ export const postEcheancesRelancer = async (postEcheancesRelancerBody: PostEchea
 
 export const getPostEcheancesRelancerMutationKey = () => ['postEcheancesRelancer'] as const;
 
-export const getPostEcheancesRelancerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostEcheancesRelancerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postEcheancesRelancer>>, TError,PostEcheancesRelancerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postEcheancesRelancer>>, TError,PostEcheancesRelancerMutationVariables, TContext> => {
 
@@ -1399,14 +1400,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostEcheancesRelancerMutationResult = NonNullable<Awaited<ReturnType<typeof postEcheancesRelancer>>>
     export type PostEcheancesRelancerMutationBody = PostEcheancesRelancerBody
-    export type PostEcheancesRelancerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostEcheancesRelancerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostEcheancesRelancerMutationVariables = {data: PostEcheancesRelancerBody}
 
     /**
  * Permission : `cotisation.gerer`. Écran A10 (action de masse « Relancer »). Un SMS `rappel_retard` par membre (montants regroupés, RG-COT-050), au plus une relance manuelle par membre et par jour. Échéances non soldées et échues uniquement ; membres suspendus, désactivés ou `canal_prefere = aucun` exclus. Soumis au quota (docs/06 §4.3).
  * @summary Relancer les membres d'échéances en retard
  */
-export const usePostEcheancesRelancer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostEcheancesRelancer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postEcheancesRelancer>>, TError,PostEcheancesRelancerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postEcheancesRelancer>>,
@@ -1565,7 +1566,7 @@ export const postPaiements = async (paiementCreation: PaiementCreation, options?
 
 export const getPostPaiementsMutationKey = () => ['postPaiements'] as const;
 
-export const getPostPaiementsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostPaiementsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPaiements>>, TError,PostPaiementsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPaiements>>, TError,PostPaiementsMutationVariables, TContext> => {
 
@@ -1594,14 +1595,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPaiementsMutationResult = NonNullable<Awaited<ReturnType<typeof postPaiements>>>
     export type PostPaiementsMutationBody = PaiementCreation
-    export type PostPaiementsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostPaiementsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostPaiementsMutationVariables = {data: PaiementCreation}
 
     /**
  * Permission : `paiement.enregistrer`. Exigences : RF-032, RF-033, RF-034, RF-038. Même traitement que le push de sync : imputation (RG-COT-020, RG-COT-021), mouvement d'entrée (RG-COT-032), numéro de reçu (RG-NUM-001), retour dormant → actif (RG-MBR-005), SMS de reçu mis en file après commit (RF-034). Rejoué avec le même id et le même corps → 200 et le paiement existant ; corps différent → 409 CONFLIT_IDEMPOTENCE. Erreurs : 422 `CONFIRMATION_REQUISE` (montant > 500 000 sans `confirmationMontantEleve`), `EXERCICE_FERME`, `REFERENCE_INVALIDE` (membre, famille, compte ou campagne), `VALIDATION` ; 409 `ETAT_INCOMPATIBLE` (membre désactivé ou anonymisé, famille sans membre actif).
  * @summary Enregistrer un paiement (mode connecté)
  */
-export const usePostPaiements = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostPaiements = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPaiements>>, TError,PostPaiementsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPaiements>>,
@@ -1754,7 +1755,7 @@ export const postPaiementsIdAnnuler = async (id: string,
 
 export const getPostPaiementsIdAnnulerMutationKey = () => ['postPaiementsIdAnnuler'] as const;
 
-export const getPostPaiementsIdAnnulerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostPaiementsIdAnnulerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPaiementsIdAnnuler>>, TError,PostPaiementsIdAnnulerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPaiementsIdAnnuler>>, TError,PostPaiementsIdAnnulerMutationVariables, TContext> => {
 
@@ -1783,14 +1784,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPaiementsIdAnnulerMutationResult = NonNullable<Awaited<ReturnType<typeof postPaiementsIdAnnuler>>>
     export type PostPaiementsIdAnnulerMutationBody = Motif
-    export type PostPaiementsIdAnnulerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostPaiementsIdAnnulerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostPaiementsIdAnnulerMutationVariables = {id: string;data: Motif}
 
     /**
  * Permission : `paiement.annuler`. RG-COT-040, RG-COT-041. Renvoie la ligne d'annulation (nouveau numéro de reçu, contre-imputations, mouvement de sortie daté du jour, SMS d'information). Sans `paiement.annuler_tout`, seuls ses propres paiements de moins de 48 h (403 `PERMISSION_REFUSEE` sinon). 409 `ETAT_INCOMPATIBLE` si déjà annulé ou si la ligne est elle-même une annulation ; 422 `EXERCICE_FERME` si l'exercice du paiement ou celui du jour est clôturé ; 422 `SOLDE_INSUFFISANT` si le compte ne couvre pas la sortie (RG-TRE-003).
  * @summary Annuler un paiement (contre-écriture)
  */
-export const usePostPaiementsIdAnnuler = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostPaiementsIdAnnuler = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPaiementsIdAnnuler>>, TError,PostPaiementsIdAnnulerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPaiementsIdAnnuler>>,
@@ -1942,7 +1943,7 @@ export const postPaiementsIdRenvoyerRecu = async (id: string, options?: Paramete
 
 export const getPostPaiementsIdRenvoyerRecuMutationKey = () => ['postPaiementsIdRenvoyerRecu'] as const;
 
-export const getPostPaiementsIdRenvoyerRecuMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostPaiementsIdRenvoyerRecuMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPaiementsIdRenvoyerRecu>>, TError,PostPaiementsIdRenvoyerRecuMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPaiementsIdRenvoyerRecu>>, TError,PostPaiementsIdRenvoyerRecuMutationVariables, TContext> => {
 
@@ -1971,14 +1972,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPaiementsIdRenvoyerRecuMutationResult = NonNullable<Awaited<ReturnType<typeof postPaiementsIdRenvoyerRecu>>>
 
-    export type PostPaiementsIdRenvoyerRecuMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostPaiementsIdRenvoyerRecuMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostPaiementsIdRenvoyerRecuMutationVariables = {id: string}
 
     /**
  * Permission : `paiement.enregistrer`. Exigences : RF-034. Nouvelle notification prioritaire (reçu ou avis d'annulation selon la ligne), envoyée après commit ; jamais bloquée par le quota (docs/06 §4.3). `422 CONTACT_REQUIS` si ni le membre ni son chef de famille n'a de téléphone, ou si le membre refuse les messages (`canal_prefere = aucun`).
  * @summary Renvoyer le reçu par SMS/WhatsApp
  */
-export const usePostPaiementsIdRenvoyerRecu = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostPaiementsIdRenvoyerRecu = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPaiementsIdRenvoyerRecu>>, TError,PostPaiementsIdRenvoyerRecuMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPaiementsIdRenvoyerRecu>>,

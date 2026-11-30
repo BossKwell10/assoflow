@@ -21,8 +21,19 @@ import { ConfirmationAction } from '../../shared/ConfirmationAction';
 import { erreursDeChamps, messageErreur } from '../../shared/erreurs';
 import { Statut } from '../../shared/Statut';
 
-/** Édition d'un modèle : variables cliquables insérées au curseur, aperçu avec un membre fictif. */
-function EditionModele({ modele, onFermer }: { modele?: ModeleNotification; onFermer: () => void }) {
+/**
+ * Édition d'un modèle : variables cliquables insérées au curseur, aperçu avec un membre fictif.
+ * Par défaut, enregistre le modèle de l'association ; `enregistrer` permet de cibler les modèles globaux (P12).
+ */
+export function EditionModele({
+  modele,
+  onFermer,
+  enregistrer: enregistrerModele,
+}: {
+  modele?: ModeleNotification;
+  onFermer: () => void;
+  enregistrer?: (modele: ModeleNotification, contenu: string) => Promise<unknown>;
+}) {
   const client = useQueryClient();
   const [contenu, setContenu] = useState(modele?.contenu ?? '');
   const [erreur, setErreur] = useState<unknown>();
@@ -47,8 +58,11 @@ function EditionModele({ modele, onFermer }: { modele?: ModeleNotification; onFe
     setEnCours(true);
     setErreur(undefined);
     try {
-      await putModelesNotificationCodeCanal(modele.code!, modele.canal!, { contenu });
-      await client.invalidateQueries({ queryKey: getGetModelesNotificationQueryKey() });
+      if (enregistrerModele) await enregistrerModele(modele, contenu);
+      else {
+        await putModelesNotificationCodeCanal(modele.code!, modele.canal!, { contenu });
+        await client.invalidateQueries({ queryKey: getGetModelesNotificationQueryKey() });
+      }
       onFermer();
     } catch (e) {
       setErreur(e);

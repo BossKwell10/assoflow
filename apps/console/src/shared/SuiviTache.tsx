@@ -1,4 +1,4 @@
-import { Alert, Group, Progress, Stack, Text } from '@mantine/core';
+import { Alert, Button, Group, Progress, Stack, Text } from '@mantine/core';
 import { useGetTachesId } from '../api/generated/rapports/rapports';
 import type { Tache } from '../api/generated/modeles';
 import { t } from '../i18n';
@@ -21,9 +21,35 @@ export function useSuiviTache(id: string | undefined, intervalle = INTERVALLE_SU
   });
 }
 
+/** Fichier produit par une tâche terminée : `resultat.url` (lecture présignée de 5 min) et `resultat.nomFichier`. */
+export function fichierTache(tache?: Tache): { url: string; nomFichier: string } | undefined {
+  const r = tache?.statut === 'terminee' ? tache.resultat : null;
+  if (!r || typeof r.url !== 'string') return undefined;
+  return { url: r.url, nomFichier: typeof r.nomFichier === 'string' ? r.nomFichier : t('taches.fichier') };
+}
+
+/** Lien de téléchargement du fichier d'une tâche terminée (rien tant qu'il n'est pas prêt). */
+export function TelechargementTache({ tache }: { tache?: Tache }) {
+  const fichier = fichierTache(tache);
+  if (!fichier) return null;
+  return (
+    <Button
+      component="a"
+      href={fichier.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      download={fichier.nomFichier}
+      variant="light"
+      size="xs"
+    >
+      {t('taches.telecharger', { nom: fichier.nomFichier })}
+    </Button>
+  );
+}
+
 /**
  * Avancement d'une tâche (`SuiviTache`, docs/08 §7) : statut, barre de progression, message d'échec.
- * L'appelant lit le résultat quand `statut = terminee`.
+ * L'appelant lit le résultat quand `statut = terminee` ; un fichier produit est proposé au téléchargement.
  */
 export function SuiviTache({
   id,
@@ -62,6 +88,11 @@ export function SuiviTache({
         <Alert color="red" role="alert">
           {tache.erreur ?? t('taches.echec')}
         </Alert>
+      )}
+      {fichierTache(tache) && (
+        <Group>
+          <TelechargementTache tache={tache} />
+        </Group>
       )}
     </Stack>
   );

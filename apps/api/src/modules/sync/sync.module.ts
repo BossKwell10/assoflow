@@ -9,7 +9,7 @@ import {
 import type { FastifyReply } from 'fastify';
 import { z } from 'zod';
 import type { AuthRequete } from '../../common/auth/auth-requete.js';
-import { Auth, Permission } from '../../common/auth/decorateurs.js';
+import { Auth, Permission, PermiseTenantSuspendu } from '../../common/auth/decorateurs.js';
 import { decoderCurseur, encoderCurseur, lireBooleen, lireLimite } from '../../common/pagination.js';
 import { valider } from '../../common/validation.js';
 import { DatabaseService } from '../../infra/database.js';
@@ -118,6 +118,7 @@ export class SyncController {
 
   @Post('pull')
   @HttpCode(200)
+  @PermiseTenantSuspendu()
   tirer(@Auth() auth: AuthRequete, @Body() corps: unknown) {
     return this.pull.tirer(auth, valider(syncPullSchema, corps));
   }

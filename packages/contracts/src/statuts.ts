@@ -101,6 +101,33 @@ export const STATUTS = {
     revoque: { libelle: 'Révoqué', ton: 'alerte' },
     expire: { libelle: 'Expiré', ton: 'neutre' },
   },
+  /** Ticket de support (RF-SUP-020, RF-SUP-021). */
+  ticket: {
+    ouvert: { libelle: 'Ouvert', ton: 'attente' },
+    en_cours: { libelle: 'En cours', ton: 'attente' },
+    en_attente_client: { libelle: 'En attente du client', ton: 'attente' },
+    resolu: { libelle: 'Résolu', ton: 'succes' },
+    ferme: { libelle: 'Fermé', ton: 'neutre' },
+  },
+  /** Priorité d'un ticket de support. */
+  ticketPriorite: {
+    basse: { libelle: 'Basse', ton: 'neutre' },
+    normale: { libelle: 'Normale', ton: 'neutre' },
+    haute: { libelle: 'Haute', ton: 'attente' },
+    urgente: { libelle: 'Urgente', ton: 'alerte' },
+  },
+  /** Association (tenant) vue de la plateforme (RF-SUP-002, RG-ASS-004). */
+  associationTenant: {
+    active: { libelle: 'Active', ton: 'succes' },
+    suspendue: { libelle: 'Suspendue', ton: 'alerte' },
+    archivee: { libelle: 'Archivée', ton: 'neutre' },
+  },
+  /** Demande publique de création d'association (RF-SUP-013, RF-SUP-014). */
+  demandeAssociation: {
+    en_attente: { libelle: 'En attente', ton: 'attente' },
+    validee: { libelle: 'Validée', ton: 'succes' },
+    rejetee: { libelle: 'Rejetée', ton: 'alerte' },
+  },
   /** Catégories, paramètres activables. */
   activation: {
     actif: { libelle: 'Active', ton: 'succes' },

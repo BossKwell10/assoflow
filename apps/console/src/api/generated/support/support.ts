@@ -26,6 +26,7 @@ import type {
 
 import type {
   AccesSupport,
+  ConflitResponse,
   ErreurResponse,
   GetTicketsParams,
   InterditResponse,
@@ -35,6 +36,7 @@ import type {
   NonTrouveResponse,
   PageTicket,
   PostTicketsBody,
+  TenantSuspenduResponse,
   Ticket
 } from '../modeles';
 
@@ -241,7 +243,7 @@ export const getPostTicketsUrl = () => {
 }
 
 /**
- * Permission : `association.lire`.
+ * Permission : `association.lire`. Exigences : RF-SUP-020. Permis à une association suspendue (RG-ASS-004).
  * @summary Ouvrir un ticket
  */
 export const postTickets = async (postTicketsBody: PostTicketsBody, options?: Parameters<typeof clientApi>[1]): Promise<Ticket> => {
@@ -294,7 +296,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type PostTicketsMutationVariables = {data: PostTicketsBody}
 
     /**
- * Permission : `association.lire`.
+ * Permission : `association.lire`. Exigences : RF-SUP-020. Permis à une association suspendue (RG-ASS-004).
  * @summary Ouvrir un ticket
  */
 export const usePostTickets = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
@@ -429,7 +431,7 @@ export const getPostTicketsIdMessagesUrl = (id: string,) => {
 }
 
 /**
- * Permission : `association.lire`.
+ * Permission : `association.lire`. Permis à une association suspendue (RG-ASS-004). Ticket fermé → 409 `ETAT_INCOMPATIBLE`.
  * @summary Répondre
  */
 export const postTicketsIdMessages = async (id: string,
@@ -450,7 +452,7 @@ export const postTicketsIdMessages = async (id: string,
 
 export const getPostTicketsIdMessagesMutationKey = () => ['postTicketsIdMessages'] as const;
 
-export const getPostTicketsIdMessagesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostTicketsIdMessagesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postTicketsIdMessages>>, TError,PostTicketsIdMessagesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postTicketsIdMessages>>, TError,PostTicketsIdMessagesMutationVariables, TContext> => {
 
@@ -479,14 +481,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostTicketsIdMessagesMutationResult = NonNullable<Awaited<ReturnType<typeof postTicketsIdMessages>>>
     export type PostTicketsIdMessagesMutationBody = NonReadonly<MessageTicket>
-    export type PostTicketsIdMessagesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostTicketsIdMessagesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>
     export type PostTicketsIdMessagesMutationVariables = {id: string;data: NonReadonly<MessageTicket>}
 
     /**
- * Permission : `association.lire`.
+ * Permission : `association.lire`. Permis à une association suspendue (RG-ASS-004). Ticket fermé → 409 `ETAT_INCOMPATIBLE`.
  * @summary Répondre
  */
-export const usePostTicketsIdMessages = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostTicketsIdMessages = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postTicketsIdMessages>>, TError,PostTicketsIdMessagesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postTicketsIdMessages>>,
@@ -638,7 +640,7 @@ export const postAccesSupportIdAccepter = async (id: string, options?: Parameter
 
 export const getPostAccesSupportIdAccepterMutationKey = () => ['postAccesSupportIdAccepter'] as const;
 
-export const getPostAccesSupportIdAccepterMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostAccesSupportIdAccepterMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAccesSupportIdAccepter>>, TError,PostAccesSupportIdAccepterMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postAccesSupportIdAccepter>>, TError,PostAccesSupportIdAccepterMutationVariables, TContext> => {
 
@@ -667,14 +669,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostAccesSupportIdAccepterMutationResult = NonNullable<Awaited<ReturnType<typeof postAccesSupportIdAccepter>>>
 
-    export type PostAccesSupportIdAccepterMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostAccesSupportIdAccepterMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostAccesSupportIdAccepterMutationVariables = {id: string}
 
     /**
  * Permission : `support.consentir`. Exigences : RF-SUP-022, RF-SUP-023.
  * @summary Accepter un accès support
  */
-export const usePostAccesSupportIdAccepter = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostAccesSupportIdAccepter = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAccesSupportIdAccepter>>, TError,PostAccesSupportIdAccepterMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postAccesSupportIdAccepter>>,
@@ -713,7 +715,7 @@ export const postAccesSupportIdRefuser = async (id: string, options?: Parameters
 
 export const getPostAccesSupportIdRefuserMutationKey = () => ['postAccesSupportIdRefuser'] as const;
 
-export const getPostAccesSupportIdRefuserMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostAccesSupportIdRefuserMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAccesSupportIdRefuser>>, TError,PostAccesSupportIdRefuserMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postAccesSupportIdRefuser>>, TError,PostAccesSupportIdRefuserMutationVariables, TContext> => {
 
@@ -742,14 +744,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostAccesSupportIdRefuserMutationResult = NonNullable<Awaited<ReturnType<typeof postAccesSupportIdRefuser>>>
 
-    export type PostAccesSupportIdRefuserMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostAccesSupportIdRefuserMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostAccesSupportIdRefuserMutationVariables = {id: string}
 
     /**
  * Permission : `support.consentir`.
  * @summary Refuser un accès support
  */
-export const usePostAccesSupportIdRefuser = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostAccesSupportIdRefuser = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAccesSupportIdRefuser>>, TError,PostAccesSupportIdRefuserMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postAccesSupportIdRefuser>>,

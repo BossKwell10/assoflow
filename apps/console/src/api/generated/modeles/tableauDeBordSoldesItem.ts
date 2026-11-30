@@ -7,8 +7,10 @@
  */
 
 export type TableauDeBordSoldesItem = {
-  compteId?: string;
-  libelle?: string;
-  type?: string;
-  solde?: number;
+  compteId: string;
+  libelle: string;
+  type: string;
+  solde: number;
+  /** Compte actif dont le solde est sous le seuil d'alerte de l'association */
+  sousSeuil: boolean;
 };

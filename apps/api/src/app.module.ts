@@ -12,11 +12,14 @@ import { HealthController } from './modules/health/health.controller.js';
 import { MembresModule } from './modules/membres/membres.module.js';
 import { NotificationsModule } from './modules/notifications/notifications.module.js';
 import { PaiementsModule } from './modules/paiements/paiements.module.js';
+import { PlateformeModule } from './modules/plateforme/plateforme.module.js';
+import { RapportsModule } from './modules/rapports/rapports.module.js';
 import { ReunionsModule } from './modules/reunions/reunions.module.js';
 import { SyncModule } from './modules/sync/sync.module.js';
 import { DepensesModule } from './modules/depenses/depenses.module.js';
 import { TresorerieModule } from './modules/tresorerie/tresorerie.module.js';
 import { TachesModule } from './modules/taches/taches.module.js';
+import { TicketsModule } from './modules/tickets/tickets.module.js';
 import { UtilisateursModule } from './modules/utilisateurs/utilisateurs.module.js';
 
 @Module({
@@ -34,6 +37,9 @@ import { UtilisateursModule } from './modules/utilisateurs/utilisateurs.module.j
     ReunionsModule,
     DepensesModule,
     SyncModule,
+    RapportsModule,
+    PlateformeModule,
+    TicketsModule,
   ],
   controllers: [HealthController],
   providers: [

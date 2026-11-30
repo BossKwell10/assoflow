@@ -6,15 +6,38 @@
  * OpenAPI spec version: 1.0.0
  */
 
+/**
+ * Mois civil courant et précédent ; même période de l'année précédente
+ */
 export type TableauDeBordComparaison = {
   /**
      * Montant en FCFA (XOF), entier
      * @minimum 0
      */
-  recettesMoisPrecedent?: number;
+  recettesMoisCourant: number;
   /**
      * Montant en FCFA (XOF), entier
      * @minimum 0
      */
-  recettesAnneePrecedente?: number;
+  recettesMoisPrecedent: number;
+  /**
+     * Montant en FCFA (XOF), entier
+     * @minimum 0
+     */
+  recettesAnneePrecedente: number;
+  /**
+     * Montant en FCFA (XOF), entier
+     * @minimum 0
+     */
+  depensesMoisCourant: number;
+  /**
+     * Montant en FCFA (XOF), entier
+     * @minimum 0
+     */
+  depensesMoisPrecedent: number;
+  /**
+     * Montant en FCFA (XOF), entier
+     * @minimum 0
+     */
+  depensesAnneePrecedente: number;
 };

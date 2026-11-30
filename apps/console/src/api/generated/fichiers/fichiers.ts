@@ -25,7 +25,10 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  ConflitResponse,
   Document,
+  DocumentCreation,
+  DocumentVersion,
   ErreurResponse,
   GetDocumentsParams,
   InterditResponse,
@@ -37,6 +40,7 @@ import type {
   PieceJointe,
   PostDocuments201,
   PostDocumentsIdVersions201,
+  TenantSuspenduResponse,
   UrlPresignee
 } from '../modeles';
 
@@ -143,7 +147,7 @@ export const postPiecesJointes = async (pieceJointe: NonReadonly<PieceJointe>, o
 
 export const getPostPiecesJointesMutationKey = () => ['postPiecesJointes'] as const;
 
-export const getPostPiecesJointesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostPiecesJointesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPiecesJointes>>, TError,PostPiecesJointesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPiecesJointes>>, TError,PostPiecesJointesMutationVariables, TContext> => {
 
@@ -172,14 +176,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPiecesJointesMutationResult = NonNullable<Awaited<ReturnType<typeof postPiecesJointes>>>
     export type PostPiecesJointesMutationBody = NonReadonly<PieceJointe>
-    export type PostPiecesJointesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostPiecesJointesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostPiecesJointesMutationVariables = {data: NonReadonly<PieceJointe>}
 
     /**
  * Permission : `authentifié + droit d'écriture sur l'entité` (`membre` → `membre.modifier`, `paiement` → `paiement.enregistrer`, `depense` → `depense.creer`, `projet` → `projet.gerer`). Exigences : RF-041, RF-054. `id` client (idempotence : même corps → 200, corps différent → 409). Entité introuvable → 422 `REFERENCE_INVALIDE`. Même traitement que le push de `pieces_jointes` (docs/05 §7).
  * @summary Déclarer une pièce jointe
  */
-export const usePostPiecesJointes = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostPiecesJointes = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPiecesJointes>>, TError,PostPiecesJointesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPiecesJointes>>,
@@ -218,7 +222,7 @@ export const postPiecesJointesIdUrlUpload = async (id: string, options?: Paramet
 
 export const getPostPiecesJointesIdUrlUploadMutationKey = () => ['postPiecesJointesIdUrlUpload'] as const;
 
-export const getPostPiecesJointesIdUrlUploadMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostPiecesJointesIdUrlUploadMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPiecesJointesIdUrlUpload>>, TError,PostPiecesJointesIdUrlUploadMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPiecesJointesIdUrlUpload>>, TError,PostPiecesJointesIdUrlUploadMutationVariables, TContext> => {
 
@@ -247,14 +251,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPiecesJointesIdUrlUploadMutationResult = NonNullable<Awaited<ReturnType<typeof postPiecesJointesIdUrlUpload>>>
 
-    export type PostPiecesJointesIdUrlUploadMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostPiecesJointesIdUrlUploadMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostPiecesJointesIdUrlUploadMutationVariables = {id: string}
 
     /**
  * Déposant de la pièce ou titulaire du droit d'écriture sur l'entité. URL présignée `PUT` valable 10 min, à envoyer avec les `entetes` fournis (`content-type`). Pièce déjà reçue → 409 `ETAT_INCOMPATIBLE`.
  * @summary URL présignée d'envoi
  */
-export const usePostPiecesJointesIdUrlUpload = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostPiecesJointesIdUrlUpload = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPiecesJointesIdUrlUpload>>, TError,PostPiecesJointesIdUrlUploadMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPiecesJointesIdUrlUpload>>,
@@ -293,7 +297,7 @@ export const postPiecesJointesIdConfirmer = async (id: string, options?: Paramet
 
 export const getPostPiecesJointesIdConfirmerMutationKey = () => ['postPiecesJointesIdConfirmer'] as const;
 
-export const getPostPiecesJointesIdConfirmerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostPiecesJointesIdConfirmerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPiecesJointesIdConfirmer>>, TError,PostPiecesJointesIdConfirmerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPiecesJointesIdConfirmer>>, TError,PostPiecesJointesIdConfirmerMutationVariables, TContext> => {
 
@@ -322,14 +326,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPiecesJointesIdConfirmerMutationResult = NonNullable<Awaited<ReturnType<typeof postPiecesJointesIdConfirmer>>>
 
-    export type PostPiecesJointesIdConfirmerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostPiecesJointesIdConfirmerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostPiecesJointesIdConfirmerMutationVariables = {id: string}
 
     /**
  * Vérifie la présence du fichier, sa taille, son SHA-256 et son type réel (octets de signature) : `recu`, sinon `rejete` (422 `VALIDATION`, code `FICHIER_ABSENT`, `TAILLE_DIFFERENTE`, `EMPREINTE_DIFFERENTE` ou `TYPE_FICHIER_INVALIDE`). Idempotent pour une pièce déjà reçue.
  * @summary Confirmer la réception du fichier
  */
-export const usePostPiecesJointesIdConfirmer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostPiecesJointesIdConfirmer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPiecesJointesIdConfirmer>>, TError,PostPiecesJointesIdConfirmerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPiecesJointesIdConfirmer>>,
@@ -468,7 +472,7 @@ export const getGetDocumentsUrl = (params?: GetDocumentsParams,) => {
 }
 
 /**
- * Permission : `document.lire`. Exigences : RF-ADM-050, RF-ADM-051.
+ * Permission : `document.lire`. Exigences : RF-ADM-050, RF-ADM-051. Sans `document.gerer`, seuls les documents reçus sont listés.
  * @summary Lister les documents
  */
 export const getDocuments = async (params?: GetDocumentsParams, options?: Parameters<typeof clientApi>[1]): Promise<PageDocument> => {
@@ -516,7 +520,7 @@ export type GetDocumentsQueryError = ErrorType<NonAuthentifieResponse | Interdit
 
 
 /**
- * Permission : `document.lire`. Exigences : RF-ADM-050, RF-ADM-051.
+ * Permission : `document.lire`. Exigences : RF-ADM-050, RF-ADM-051. Sans `document.gerer`, seuls les documents reçus sont listés.
  * @summary Lister les documents
  */
 export function useGetDocuments<TData = Awaited<ReturnType<typeof getDocuments>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -530,7 +534,7 @@ export function useGetDocuments<TData = Awaited<ReturnType<typeof getDocuments>>
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `document.lire`. Exigences : RF-ADM-050, RF-ADM-051.
+ * Permission : `document.lire`. Exigences : RF-ADM-050, RF-ADM-051. Sans `document.gerer`, seuls les documents reçus sont listés.
  * @summary Lister les documents
  */
 export function useGetDocuments<TData = Awaited<ReturnType<typeof getDocuments>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -544,7 +548,7 @@ export function useGetDocuments<TData = Awaited<ReturnType<typeof getDocuments>>
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `document.lire`. Exigences : RF-ADM-050, RF-ADM-051.
+ * Permission : `document.lire`. Exigences : RF-ADM-050, RF-ADM-051. Sans `document.gerer`, seuls les documents reçus sont listés.
  * @summary Lister les documents
  */
 export function useGetDocuments<TData = Awaited<ReturnType<typeof getDocuments>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -552,7 +556,7 @@ export function useGetDocuments<TData = Awaited<ReturnType<typeof getDocuments>>
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `document.lire`. Exigences : RF-ADM-050, RF-ADM-051.
+ * Permission : `document.lire`. Exigences : RF-ADM-050, RF-ADM-051. Sans `document.gerer`, seuls les documents reçus sont listés.
  * @summary Lister les documents
  */
 export function useGetDocuments<TData = Awaited<ReturnType<typeof getDocuments>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -581,17 +585,17 @@ export const getPostDocumentsUrl = () => {
 }
 
 /**
- * Permission : `document.gerer`. Exigences : RF-ADM-050, RF-ADM-052.
+ * Permission : `document.gerer`. Exigences : RF-ADM-050, RF-ADM-052. PDF, JPEG, PNG ou WebP de 10 Mo au plus. Réponse : le document (`statutUpload = en_attente`) et l'URL d'envoi (`PUT`, 10 min) ; exercice inconnu → 422 `REFERENCE_INVALIDE`.
  * @summary Déclarer un document (puis upload présigné)
  */
-export const postDocuments = async (document: NonReadonly<Document>, options?: Parameters<typeof clientApi>[1]): Promise<PostDocuments201> => {
+export const postDocuments = async (documentCreation: DocumentCreation, options?: Parameters<typeof clientApi>[1]): Promise<PostDocuments201> => {
 
   return clientApi<PostDocuments201>(getPostDocumentsUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(document)
+    body: JSON.stringify(documentCreation)
   }
 );}
 
@@ -601,7 +605,7 @@ export const postDocuments = async (document: NonReadonly<Document>, options?: P
 
 export const getPostDocumentsMutationKey = () => ['postDocuments'] as const;
 
-export const getPostDocumentsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostDocumentsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDocuments>>, TError,PostDocumentsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postDocuments>>, TError,PostDocumentsMutationVariables, TContext> => {
 
@@ -629,15 +633,15 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type PostDocumentsMutationResult = NonNullable<Awaited<ReturnType<typeof postDocuments>>>
-    export type PostDocumentsMutationBody = NonReadonly<Document>
-    export type PostDocumentsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
-    export type PostDocumentsMutationVariables = {data: NonReadonly<Document>}
+    export type PostDocumentsMutationBody = DocumentCreation
+    export type PostDocumentsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
+    export type PostDocumentsMutationVariables = {data: DocumentCreation}
 
     /**
- * Permission : `document.gerer`. Exigences : RF-ADM-050, RF-ADM-052.
+ * Permission : `document.gerer`. Exigences : RF-ADM-050, RF-ADM-052. PDF, JPEG, PNG ou WebP de 10 Mo au plus. Réponse : le document (`statutUpload = en_attente`) et l'URL d'envoi (`PUT`, 10 min) ; exercice inconnu → 422 `REFERENCE_INVALIDE`.
  * @summary Déclarer un document (puis upload présigné)
  */
-export const usePostDocuments = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostDocuments = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDocuments>>, TError,PostDocumentsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postDocuments>>,
@@ -656,7 +660,7 @@ export const usePostDocuments = <TError = ErrorType<NonAuthentifieResponse | Int
 }
 
 /**
- * Permission : `document.gerer`.
+ * Permission : `document.gerer`. Le serveur vérifie le fichier reçu (taille, SHA-256, type réel). Aucun fichier → 422 `VALIDATION` `FICHIER_ABSENT` (le document reste en attente) ; taille, empreinte ou type différents → 422 `VALIDATION` (`TAILLE_DIFFERENTE`, `EMPREINTE_DIFFERENTE`, `TYPE_FICHIER_INVALIDE`), document `rejete` et fichier supprimé. Document déjà rejeté → 409 `ETAT_INCOMPATIBLE` ; déjà reçu → 200 (idempotent).
  * @summary Confirmer l'upload d'un document
  */
 export const postDocumentsIdConfirmer = async (id: string, options?: Parameters<typeof clientApi>[1]): Promise<Document> => {
@@ -676,7 +680,7 @@ export const postDocumentsIdConfirmer = async (id: string, options?: Parameters<
 
 export const getPostDocumentsIdConfirmerMutationKey = () => ['postDocumentsIdConfirmer'] as const;
 
-export const getPostDocumentsIdConfirmerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostDocumentsIdConfirmerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDocumentsIdConfirmer>>, TError,PostDocumentsIdConfirmerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postDocumentsIdConfirmer>>, TError,PostDocumentsIdConfirmerMutationVariables, TContext> => {
 
@@ -705,14 +709,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostDocumentsIdConfirmerMutationResult = NonNullable<Awaited<ReturnType<typeof postDocumentsIdConfirmer>>>
 
-    export type PostDocumentsIdConfirmerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostDocumentsIdConfirmerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostDocumentsIdConfirmerMutationVariables = {id: string}
 
     /**
- * Permission : `document.gerer`.
+ * Permission : `document.gerer`. Le serveur vérifie le fichier reçu (taille, SHA-256, type réel). Aucun fichier → 422 `VALIDATION` `FICHIER_ABSENT` (le document reste en attente) ; taille, empreinte ou type différents → 422 `VALIDATION` (`TAILLE_DIFFERENTE`, `EMPREINTE_DIFFERENTE`, `TYPE_FICHIER_INVALIDE`), document `rejete` et fichier supprimé. Document déjà rejeté → 409 `ETAT_INCOMPATIBLE` ; déjà reçu → 200 (idempotent).
  * @summary Confirmer l'upload d'un document
  */
-export const usePostDocumentsIdConfirmer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostDocumentsIdConfirmer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDocumentsIdConfirmer>>, TError,PostDocumentsIdConfirmerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postDocumentsIdConfirmer>>,
@@ -731,18 +735,18 @@ export const usePostDocumentsIdConfirmer = <TError = ErrorType<NonAuthentifieRes
 }
 
 /**
- * Permission : `document.gerer`. Exigences : RF-ADM-052.
+ * Permission : `document.gerer`. Exigences : RF-ADM-052. Nouvelle version rattachée à la première version du document (`documentParentId`), numéro suivant la dernière version.
  * @summary Nouvelle version d'un document
  */
 export const postDocumentsIdVersions = async (id: string,
-    document: NonReadonly<Document>, options?: Parameters<typeof clientApi>[1]): Promise<PostDocumentsIdVersions201> => {
+    documentVersion: DocumentVersion, options?: Parameters<typeof clientApi>[1]): Promise<PostDocumentsIdVersions201> => {
 
   return clientApi<PostDocumentsIdVersions201>(getPostDocumentsIdVersionsUrl(id),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
-    body: JSON.stringify(document)
+    body: JSON.stringify(documentVersion)
   }
 );}
 
@@ -752,7 +756,7 @@ export const postDocumentsIdVersions = async (id: string,
 
 export const getPostDocumentsIdVersionsMutationKey = () => ['postDocumentsIdVersions'] as const;
 
-export const getPostDocumentsIdVersionsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostDocumentsIdVersionsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDocumentsIdVersions>>, TError,PostDocumentsIdVersionsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postDocumentsIdVersions>>, TError,PostDocumentsIdVersionsMutationVariables, TContext> => {
 
@@ -780,15 +784,15 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type PostDocumentsIdVersionsMutationResult = NonNullable<Awaited<ReturnType<typeof postDocumentsIdVersions>>>
-    export type PostDocumentsIdVersionsMutationBody = NonReadonly<Document>
-    export type PostDocumentsIdVersionsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
-    export type PostDocumentsIdVersionsMutationVariables = {id: string;data: NonReadonly<Document>}
+    export type PostDocumentsIdVersionsMutationBody = DocumentVersion
+    export type PostDocumentsIdVersionsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
+    export type PostDocumentsIdVersionsMutationVariables = {id: string;data: DocumentVersion}
 
     /**
- * Permission : `document.gerer`. Exigences : RF-ADM-052.
+ * Permission : `document.gerer`. Exigences : RF-ADM-052. Nouvelle version rattachée à la première version du document (`documentParentId`), numéro suivant la dernière version.
  * @summary Nouvelle version d'un document
  */
-export const usePostDocumentsIdVersions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostDocumentsIdVersions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDocumentsIdVersions>>, TError,PostDocumentsIdVersionsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postDocumentsIdVersions>>,
@@ -797,6 +801,81 @@ export const usePostDocumentsIdVersions = <TError = ErrorType<NonAuthentifieResp
         TContext
       > => {
       return useMutation(getPostDocumentsIdVersionsMutationOptions(options), queryClient);
+    }
+    export const getPostDocumentsIdUrlUploadUrl = (id: string,) => {
+
+
+
+
+  return `/documents/${id}/url-upload`
+}
+
+/**
+ * Permission : `document.gerer`. Exigences : RF-ADM-050. L'URL de la déclaration expire après 10 min : en obtenir une nouvelle tant que le fichier n'est pas reçu. Fichier déjà reçu ou rejeté → 409 `ETAT_INCOMPATIBLE` (déclarer une nouvelle version).
+ * @summary Nouvelle URL d'envoi d'un document
+ */
+export const postDocumentsIdUrlUpload = async (id: string, options?: Parameters<typeof clientApi>[1]): Promise<UrlPresignee> => {
+
+  return clientApi<UrlPresignee>(getPostDocumentsIdUrlUploadUrl(id),
+  {
+    ...options,
+    method: 'POST'
+
+
+  }
+);}
+
+
+
+
+
+export const getPostDocumentsIdUrlUploadMutationKey = () => ['postDocumentsIdUrlUpload'] as const;
+
+export const getPostDocumentsIdUrlUploadMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | TenantSuspenduResponse | ErreurResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDocumentsIdUrlUpload>>, TError,PostDocumentsIdUrlUploadMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
+): UseMutationOptions<Awaited<ReturnType<typeof postDocumentsIdUrlUpload>>, TError,PostDocumentsIdUrlUploadMutationVariables, TContext> => {
+
+const mutationKey = getPostDocumentsIdUrlUploadMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postDocumentsIdUrlUpload>>, PostDocumentsIdUrlUploadMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  postDocumentsIdUrlUpload(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PostDocumentsIdUrlUploadMutationResult = NonNullable<Awaited<ReturnType<typeof postDocumentsIdUrlUpload>>>
+
+    export type PostDocumentsIdUrlUploadMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | TenantSuspenduResponse | ErreurResponse>
+    export type PostDocumentsIdUrlUploadMutationVariables = {id: string}
+
+    /**
+ * Permission : `document.gerer`. Exigences : RF-ADM-050. L'URL de la déclaration expire après 10 min : en obtenir une nouvelle tant que le fichier n'est pas reçu. Fichier déjà reçu ou rejeté → 409 `ETAT_INCOMPATIBLE` (déclarer une nouvelle version).
+ * @summary Nouvelle URL d'envoi d'un document
+ */
+export const usePostDocumentsIdUrlUpload = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | TenantSuspenduResponse | ErreurResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDocumentsIdUrlUpload>>, TError,PostDocumentsIdUrlUploadMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof postDocumentsIdUrlUpload>>,
+        TError,
+        PostDocumentsIdUrlUploadMutationVariables,
+        TContext
+      > => {
+      return useMutation(getPostDocumentsIdUrlUploadMutationOptions(options), queryClient);
     }
     export const getPatchDocumentsIdUrl = (id: string,) => {
 
@@ -807,7 +886,7 @@ export const usePostDocumentsIdVersions = <TError = ErrorType<NonAuthentifieResp
 }
 
 /**
- * Permission : `document.gerer`. Exigences : RF-ADM-053.
+ * Permission : `document.gerer`. Exigences : RF-ADM-053. S'applique à toutes les versions du document. Ni `titre` ni `partageMembres` → 422 `VALIDATION`.
  * @summary Partager / renommer
  */
 export const patchDocumentsId = async (id: string,
@@ -828,7 +907,7 @@ export const patchDocumentsId = async (id: string,
 
 export const getPatchDocumentsIdMutationKey = () => ['patchDocumentsId'] as const;
 
-export const getPatchDocumentsIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPatchDocumentsIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchDocumentsId>>, TError,PatchDocumentsIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof patchDocumentsId>>, TError,PatchDocumentsIdMutationVariables, TContext> => {
 
@@ -857,14 +936,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PatchDocumentsIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchDocumentsId>>>
     export type PatchDocumentsIdMutationBody = PatchDocumentsIdBody
-    export type PatchDocumentsIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PatchDocumentsIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PatchDocumentsIdMutationVariables = {id: string;data: PatchDocumentsIdBody}
 
     /**
- * Permission : `document.gerer`. Exigences : RF-ADM-053.
+ * Permission : `document.gerer`. Exigences : RF-ADM-053. S'applique à toutes les versions du document. Ni `titre` ni `partageMembres` → 422 `VALIDATION`.
  * @summary Partager / renommer
  */
-export const usePatchDocumentsId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePatchDocumentsId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchDocumentsId>>, TError,PatchDocumentsIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof patchDocumentsId>>,
@@ -883,7 +962,7 @@ export const usePatchDocumentsId = <TError = ErrorType<NonAuthentifieResponse | 
 }
 
 /**
- * Permission : `document.lire`.
+ * Permission : `document.lire`. URL de lecture de 5 min. Fichier pas encore reçu → 409 `ETAT_INCOMPATIBLE` ; sans `document.gerer`, un document non reçu est introuvable.
  * @summary URL présignée de lecture
  */
 export const getDocumentsIdUrlTelechargement = async (id: string, options?: Parameters<typeof clientApi>[1]): Promise<UrlPresignee> => {
@@ -908,7 +987,7 @@ export const getGetDocumentsIdUrlTelechargementQueryKey = (id: string,) => {
     }
 
 
-export const getGetDocumentsIdUrlTelechargementQueryOptions = <TData = Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ErreurResponse>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
+export const getGetDocumentsIdUrlTelechargementQueryOptions = <TData = Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | ErreurResponse>>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -927,14 +1006,14 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type GetDocumentsIdUrlTelechargementQueryResult = NonNullable<Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>>
-export type GetDocumentsIdUrlTelechargementQueryError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ErreurResponse>
+export type GetDocumentsIdUrlTelechargementQueryError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | ErreurResponse>
 
 
 /**
- * Permission : `document.lire`.
+ * Permission : `document.lire`. URL de lecture de 5 min. Fichier pas encore reçu → 409 `ETAT_INCOMPATIBLE` ; sans `document.gerer`, un document non reçu est introuvable.
  * @summary URL présignée de lecture
  */
-export function useGetDocumentsIdUrlTelechargement<TData = Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ErreurResponse>>(
+export function useGetDocumentsIdUrlTelechargement<TData = Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | ErreurResponse>>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>,
@@ -945,10 +1024,10 @@ export function useGetDocumentsIdUrlTelechargement<TData = Awaited<ReturnType<ty
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `document.lire`.
+ * Permission : `document.lire`. URL de lecture de 5 min. Fichier pas encore reçu → 409 `ETAT_INCOMPATIBLE` ; sans `document.gerer`, un document non reçu est introuvable.
  * @summary URL présignée de lecture
  */
-export function useGetDocumentsIdUrlTelechargement<TData = Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ErreurResponse>>(
+export function useGetDocumentsIdUrlTelechargement<TData = Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | ErreurResponse>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>,
@@ -959,18 +1038,18 @@ export function useGetDocumentsIdUrlTelechargement<TData = Awaited<ReturnType<ty
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `document.lire`.
+ * Permission : `document.lire`. URL de lecture de 5 min. Fichier pas encore reçu → 409 `ETAT_INCOMPATIBLE` ; sans `document.gerer`, un document non reçu est introuvable.
  * @summary URL présignée de lecture
  */
-export function useGetDocumentsIdUrlTelechargement<TData = Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ErreurResponse>>(
+export function useGetDocumentsIdUrlTelechargement<TData = Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | ErreurResponse>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `document.lire`.
+ * Permission : `document.lire`. URL de lecture de 5 min. Fichier pas encore reçu → 409 `ETAT_INCOMPATIBLE` ; sans `document.gerer`, un document non reçu est introuvable.
  * @summary URL présignée de lecture
  */
-export function useGetDocumentsIdUrlTelechargement<TData = Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ErreurResponse>>(
+export function useGetDocumentsIdUrlTelechargement<TData = Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | ErreurResponse>>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getDocumentsIdUrlTelechargement>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {

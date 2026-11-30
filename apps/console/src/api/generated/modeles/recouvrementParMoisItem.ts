@@ -7,15 +7,26 @@
  */
 
 export type RecouvrementParMoisItem = {
-  mois?: string;
+  /**
+     * AAAA-MM (mois de l'échéance)
+     * @pattern ^\d{4}-\d{2}$
+     */
+  mois: string;
   /**
      * Montant en FCFA (XOF), entier
      * @minimum 0
      */
-  exigible?: number;
+  exigible: number;
   /**
      * Montant en FCFA (XOF), entier
      * @minimum 0
      */
-  recouvre?: number;
+  recouvre: number;
+  /**
+     * Ratio de 0 à 1 (recouvré ÷ exigible) ; null si rien n'est exigible
+     * @minimum 0
+     * @maximum 1
+     * @nullable
+     */
+  taux: number | null;
 };

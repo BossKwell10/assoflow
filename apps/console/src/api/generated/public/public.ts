@@ -16,7 +16,9 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  ConflitResponse,
   DemandeAssociation,
+  Erreur,
   ErreurResponse,
   InvalideResponse,
   NonTrouveResponse,
@@ -91,7 +93,7 @@ export const getPostPublicDemandesAssociationUrl = () => {
 }
 
 /**
- * Exigences : RF-SUP-013. Protégé par OTP sur le téléphone du demandeur (en-tête X-Jeton-Otp) et limité en débit.
+ * Exigences : RF-SUP-013. Sans authentification ; limité à 5 demandes par adresse IP et par heure et à 3 par téléphone et par jour (429 `TROP_DE_REQUETES`, `Retry-After`). Une demande déjà en attente pour ce téléphone → 409 `ETAT_INCOMPATIBLE`. Les champs en lecture seule sont ignorés.
  * @summary Demander la création d'une association
  */
 export const postPublicDemandesAssociation = async (demandeAssociation: NonReadonly<DemandeAssociation>, options?: Parameters<typeof clientApi>[1]): Promise<DemandeAssociation> => {
@@ -111,7 +113,7 @@ export const postPublicDemandesAssociation = async (demandeAssociation: NonReado
 
 export const getPostPublicDemandesAssociationMutationKey = () => ['postPublicDemandesAssociation'] as const;
 
-export const getPostPublicDemandesAssociationMutationOptions = <TError = ErrorType<InvalideResponse | ErreurResponse>,
+export const getPostPublicDemandesAssociationMutationOptions = <TError = ErrorType<ConflitResponse | InvalideResponse | Erreur | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPublicDemandesAssociation>>, TError,PostPublicDemandesAssociationMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPublicDemandesAssociation>>, TError,PostPublicDemandesAssociationMutationVariables, TContext> => {
 
@@ -140,14 +142,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPublicDemandesAssociationMutationResult = NonNullable<Awaited<ReturnType<typeof postPublicDemandesAssociation>>>
     export type PostPublicDemandesAssociationMutationBody = NonReadonly<DemandeAssociation>
-    export type PostPublicDemandesAssociationMutationError = ErrorType<InvalideResponse | ErreurResponse>
+    export type PostPublicDemandesAssociationMutationError = ErrorType<ConflitResponse | InvalideResponse | Erreur | ErreurResponse>
     export type PostPublicDemandesAssociationMutationVariables = {data: NonReadonly<DemandeAssociation>}
 
     /**
- * Exigences : RF-SUP-013. Protégé par OTP sur le téléphone du demandeur (en-tête X-Jeton-Otp) et limité en débit.
+ * Exigences : RF-SUP-013. Sans authentification ; limité à 5 demandes par adresse IP et par heure et à 3 par téléphone et par jour (429 `TROP_DE_REQUETES`, `Retry-After`). Une demande déjà en attente pour ce téléphone → 409 `ETAT_INCOMPATIBLE`. Les champs en lecture seule sont ignorés.
  * @summary Demander la création d'une association
  */
-export const usePostPublicDemandesAssociation = <TError = ErrorType<InvalideResponse | ErreurResponse>,
+export const usePostPublicDemandesAssociation = <TError = ErrorType<ConflitResponse | InvalideResponse | Erreur | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPublicDemandesAssociation>>, TError,PostPublicDemandesAssociationMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPublicDemandesAssociation>>,

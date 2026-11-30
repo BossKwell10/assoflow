@@ -17,4 +17,6 @@ export const EvenementHistoriqueType = {
   presence: 'presence',
   statut: 'statut',
   modification: 'modification',
+  depense: 'depense',
+  validation: 'validation',
 } as const;

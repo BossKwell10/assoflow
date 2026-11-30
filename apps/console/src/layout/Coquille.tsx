@@ -16,6 +16,7 @@ import { Link, Outlet, useRouterState } from '@tanstack/react-router';
 import { useGetExercices } from '../api/generated/association/association';
 import { useSession } from '../auth/SessionProvider';
 import { useAuMoinsUnePermission } from '../auth/Si';
+import type { ReactNode } from 'react';
 import { t, type CleTexte } from '../i18n';
 
 /** Menu de l'espace association et permission minimale de chaque entrée (docs/08 §4.1). */
@@ -39,30 +40,43 @@ export const MENU: { lien: string; cle: CleTexte; permissions: readonly Permissi
     cle: 'menu.communication',
     permissions: ['communication.annoncer', 'communication.modeles'],
   },
+  { lien: '/documents', cle: 'menu.documents', permissions: ['document.lire'] },
   { lien: '/rapports', cle: 'menu.rapports', permissions: ['rapport.lire'] },
+  { lien: '/audit', cle: 'menu.audit', permissions: ['audit.lire'] },
   {
     lien: '/parametres',
     cle: 'menu.parametres',
     permissions: ['association.modifier', 'exercice.gerer', 'utilisateur.lire', 'delegation.gerer'],
   },
+  // Aide (A34) : ouverte à tous (docs/08 §4.1).
+  { lien: '/aide', cle: 'menu.aide', permissions: [] },
 ];
 
 /** Entrée de menu active : celle dont le lien est le plus long préfixe du chemin (Paiements ≠ Saisie). */
-export function lienActif(chemin: string): string | undefined {
-  return MENU.map((m) => m.lien)
+export function lienActif(
+  chemin: string,
+  liens: readonly string[] = MENU.map((m) => m.lien),
+): string | undefined {
+  return liens
     .filter((l) => (l === '/' ? chemin === '/' : chemin === l || chemin.startsWith(`${l}/`)))
     .sort((a, b) => b.length - a.length)[0];
 }
 
 function EntreeMenu({ entree, chemin }: { entree: (typeof MENU)[number]; chemin: string }) {
-  const visible = useAuMoinsUnePermission(entree.permissions);
-  if (!visible) return null;
-  const actif = entree.lien === lienActif(chemin);
+  const autorise = useAuMoinsUnePermission(entree.permissions);
+  if (!autorise && entree.permissions.length > 0) return null;
+  return (
+    <LienNavigation lien={entree.lien} libelle={t(entree.cle)} actif={entree.lien === lienActif(chemin)} />
+  );
+}
+
+/** Lien du menu latéral (cible tactile de 44 px, `aria-current` sur la page active). */
+export function LienNavigation({ lien, libelle, actif }: { lien: string; libelle: string; actif: boolean }) {
   return (
     <NavLink
       component={Link}
-      to={entree.lien}
-      label={t(entree.cle)}
+      to={lien}
+      label={libelle}
       active={actif}
       aria-current={actif ? 'page' : undefined}
       mih={44}
@@ -135,8 +149,9 @@ function SelecteurAssociation() {
   );
 }
 
-function MenuUtilisateur() {
-  const { utilisateur, associationActive, deconnecter } = useSession();
+/** Menu utilisateur : identité, rôle, liens entre espaces, déconnexion. */
+export function MenuUtilisateur({ role, liens }: { role?: string; liens?: ReactNode }) {
+  const { utilisateur, deconnecter } = useSession();
   if (!utilisateur) return null;
   const nom = `${utilisateur.prenoms} ${utilisateur.nom}`;
   const initiales = `${utilisateur.prenoms.charAt(0)}${utilisateur.nom.charAt(0)}`.toUpperCase();
@@ -159,8 +174,9 @@ function MenuUtilisateur() {
           <Text size="sm" fw={600} c="dark">
             {nom}
           </Text>
-          {associationActive?.role?.libelle && <Text size="xs">{associationActive.role.libelle}</Text>}
+          {role && <Text size="xs">{role}</Text>}
         </Menu.Label>
+        {liens}
         <Menu.Divider />
         <Menu.Item onClick={() => void deconnecter('volontaire')}>{t('entete.seDeconnecter')}</Menu.Item>
       </Menu.Dropdown>
@@ -170,8 +186,41 @@ function MenuUtilisateur() {
 
 /** Coquille de l'espace association (docs/08 §4.1). */
 export function Coquille() {
-  const [ouvert, { toggle }] = useDisclosure();
   const chemin = useRouterState({ select: (s) => s.location.pathname });
+  const { utilisateur, associationActive } = useSession();
+  return (
+    <CoquilleBase
+      identite={<SelecteurAssociation />}
+      menuUtilisateur={
+        <MenuUtilisateur
+          role={associationActive?.role?.libelle}
+          liens={
+            utilisateur?.rolePlateforme ? (
+              <Menu.Item component={Link} to="/plateforme">
+                {t('entete.espacePlateforme')}
+              </Menu.Item>
+            ) : undefined
+          }
+        />
+      }
+      navigation={MENU.map((m) => (
+        <EntreeMenu key={m.lien} entree={m} chemin={chemin} />
+      ))}
+    />
+  );
+}
+
+/** Structure commune aux deux espaces : en-tête, menu latéral repliable, contenu. */
+export function CoquilleBase({
+  identite,
+  menuUtilisateur,
+  navigation,
+}: {
+  identite: ReactNode;
+  menuUtilisateur: ReactNode;
+  navigation: ReactNode;
+}) {
+  const [ouvert, { toggle }] = useDisclosure();
 
   return (
     <AppShell
@@ -196,16 +245,14 @@ export function Coquille() {
             <Text ff="heading" fw={700} size="lg" visibleFrom="xs">
               {t('app.nom')}
             </Text>
-            <SelecteurAssociation />
+            {identite}
           </Group>
-          <MenuUtilisateur />
+          {menuUtilisateur}
         </Group>
       </AppShell.Header>
       <AppShell.Navbar p="sm">
         <Stack gap={2} component="nav" aria-label={t('menu.navigation')}>
-          {MENU.map((m) => (
-            <EntreeMenu key={m.lien} entree={m} chemin={chemin} />
-          ))}
+          {navigation}
         </Stack>
       </AppShell.Navbar>
       <AppShell.Main>

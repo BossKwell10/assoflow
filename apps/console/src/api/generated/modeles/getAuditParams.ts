@@ -10,6 +10,7 @@ import type { LimiteParameter } from './limiteParameter';
 
 export type GetAuditParams = {
   acteurId?: string;
+  /** @pattern ^[a-z_]+(\.[a-z_]+)?$ */
   action?: string;
   entiteType?: string;
   entiteId?: string;

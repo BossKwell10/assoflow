@@ -10,6 +10,16 @@ import type { AppareilUtilisateur } from './appareilUtilisateur';
 
 export interface Appareil {
   id: string;
+  /**
+     * Association de l'appareil (renseigné par `GET /plateforme/appareils`)
+     * @nullable
+     */
+  associationId?: string | null;
+  /**
+     * Nom de l'association (renseigné par `GET /plateforme/appareils`)
+     * @nullable
+     */
+  associationNom?: string | null;
   nom: string;
   plateforme: AppareilPlateforme;
   versionApp: string;

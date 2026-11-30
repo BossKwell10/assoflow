@@ -11,6 +11,8 @@ import type { LimiteParameter } from './limiteParameter';
 export type GetDocumentsParams = {
   categorie?: string;
   exerciceId?: string;
+  /** true = toutes les versions ; par défaut une ligne par document (dernière version reçue, sinon dernière déclarée) */
+  toutesVersions?: boolean;
   /**
    * @minimum 1
    * @maximum 200

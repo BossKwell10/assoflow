@@ -7,6 +7,7 @@ export const CLE_PUBLIC = 'assoflow:public';
 export const CLE_PERMISSION = 'assoflow:permission';
 export const CLE_HORS_TENANT = 'assoflow:hors-tenant';
 export const CLE_INTERMEDIAIRE = 'assoflow:intermediaire';
+export const CLE_PERMISE_SUSPENDU = 'assoflow:permise-suspendu';
 
 /** Route publique : aucun jeton exigé (docs/07 §7). */
 export const Public = () => SetMetadata(CLE_PUBLIC, true);
@@ -25,6 +26,12 @@ export const HorsTenant = () => SetMetadata(CLE_HORS_TENANT, true);
  * avant la première connexion console d'un membre du bureau, docs/04 §2.2).
  */
 export const AccepteJetonIntermediaire = () => SetMetadata(CLE_INTERMEDIAIRE, true);
+
+/**
+ * RG-ASS-004 : route non-GET permise à un tenant suspendu (lecture par POST comme `/sync/pull`, ou contact du
+ * support). Par défaut, toute écriture d'un tenant suspendu reçoit `423 TENANT_SUSPENDU`.
+ */
+export const PermiseTenantSuspendu = () => SetMetadata(CLE_PERMISE_SUSPENDU, true);
 
 /** Injecte l'identité authentifiée (posée par `AuthGuard`). */
 export const Auth = createParamDecorator((_: unknown, ctx: ExecutionContext): AuthRequete => {

@@ -7,6 +7,7 @@
  */
 
 /**
+ * Selon le type (voir `POST /rapports`) : nomFichier, url (tâche terminée, 5 min), lignes, debut, fin, totaux {ouverture, entrees, sorties, cloture}, depenses, annulations, expire (fichier purgé)
  * @nullable
  */
 export type TacheResultat = { [key: string]: unknown } | null;

@@ -47,6 +47,20 @@ export class PermissionsService {
     return acces;
   }
 
+  /**
+   * Statut du tenant (RG-ASS-004), relu à chaque écriture plutôt que mis en cache : une suspension ou une
+   * réactivation prend effet à la requête suivante, sans dépendre d'une invalidation.
+   */
+  async statutAssociation(aid: string, sub: string, requestId: string): Promise<string | null> {
+    return this.db.tx(
+      async (tx) => {
+        const r = await tx.query<{ statut: string }>(`SELECT statut FROM associations WHERE id = $1`, [aid]);
+        return r.rows[0]?.statut ?? null;
+      },
+      { requestId, associationId: aid, userId: sub },
+    );
+  }
+
   invalider(aid: string, sub?: string): Promise<void> {
     return this.cache.invalider(aid, sub);
   }

@@ -13,11 +13,19 @@ export interface Ticket {
   readonly id?: string;
   /** @nullable */
   readonly associationId?: string | null;
+  /**
+     * Nom de l'association du ticket
+     * @nullable
+     */
+  readonly associationNom?: string | null;
   sujet: string;
   categorie: TicketCategorie;
   priorite?: TicketPriorite;
   readonly statut?: TicketStatut;
-  /** @nullable */
+  /**
+     * Agent de la plateforme assigné (identifiant ; aucun nom n'est renvoyé)
+     * @nullable
+     */
   readonly assigneA?: string | null;
   readonly createdAt?: string;
   readonly updatedAt?: string;

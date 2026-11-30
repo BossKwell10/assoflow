@@ -114,7 +114,10 @@ export type CompteCreation = z.infer<typeof compteCreationSchema>;
 /** `POST /echeances/relancer` (écran A10). */
 export const relanceSchema = z.object({ echeanceIds: z.array(z.uuid()).min(1).max(500) });
 
-/** `POST /rapports` (DemandeRapport) : seul `export_cotisants` est disponible au sprint 4 (RF-039). */
+/**
+ * `POST /rapports` (DemandeRapport) : types disponibles `export_cotisants`, `rapport_financier`, `export_membres`,
+ * `export_audit` (formats et permissions par type : voir l'API, `ExportsService`).
+ */
 export const TYPES_RAPPORT = [
   'rapport_financier',
   'rapport_moral',
@@ -125,7 +128,7 @@ export const TYPES_RAPPORT = [
 ] as const;
 export const demandeRapportSchema = z.object({
   type: z.enum(TYPES_RAPPORT),
-  format: z.enum(['pdf', 'xlsx', 'csv', 'zip']),
+  format: z.enum(['pdf', 'xlsx', 'csv', 'zip', 'jsonl']),
   parametres: z
     .object({
       debut: z.iso.date().optional(),

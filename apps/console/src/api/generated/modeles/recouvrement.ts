@@ -8,20 +8,29 @@
 import type { RecouvrementParCampagneItem } from './recouvrementParCampagneItem';
 import type { RecouvrementParMoisItem } from './recouvrementParMoisItem';
 
+/**
+ * RG-RAP-002 sur les échéances échues (date ≤ aujourd'hui) de la période, exonérées exclues.
+ */
 export interface Recouvrement {
-  debut?: string;
-  fin?: string;
+  debut: string;
+  fin: string;
   /**
      * Montant en FCFA (XOF), entier
      * @minimum 0
      */
-  montantExigible?: number;
+  montantExigible: number;
   /**
      * Montant en FCFA (XOF), entier
      * @minimum 0
      */
-  montantRecouvre?: number;
-  taux?: number;
-  parCampagne?: RecouvrementParCampagneItem[];
-  parMois?: RecouvrementParMoisItem[];
+  montantRecouvre: number;
+  /**
+     * Ratio de 0 à 1 (recouvré ÷ exigible) ; null si rien n'est exigible
+     * @minimum 0
+     * @maximum 1
+     * @nullable
+     */
+  taux: number | null;
+  parCampagne: RecouvrementParCampagneItem[];
+  parMois: RecouvrementParMoisItem[];
 }
