@@ -35,6 +35,7 @@ import type {
   NonAuthentifieResponse,
   NonTrouveResponse,
   PageMouvement,
+  TenantSuspenduResponse,
   TransfertCreation
 } from '../modeles';
 
@@ -254,7 +255,7 @@ export const postComptes = async (compte: NonReadonly<Compte>, options?: Paramet
 
 export const getPostComptesMutationKey = () => ['postComptes'] as const;
 
-export const getPostComptesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostComptesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postComptes>>, TError,PostComptesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postComptes>>, TError,PostComptesMutationVariables, TContext> => {
 
@@ -283,14 +284,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostComptesMutationResult = NonNullable<Awaited<ReturnType<typeof postComptes>>>
     export type PostComptesMutationBody = NonReadonly<Compte>
-    export type PostComptesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostComptesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostComptesMutationVariables = {data: NonReadonly<Compte>}
 
     /**
  * Permission : `tresorerie.transferer`. Exigences : RF-043.
  * @summary Créer un compte
  */
-export const usePostComptes = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostComptes = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postComptes>>, TError,PostComptesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postComptes>>,
@@ -330,7 +331,7 @@ export const patchComptesId = async (id: string,
 
 export const getPatchComptesIdMutationKey = () => ['patchComptesId'] as const;
 
-export const getPatchComptesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPatchComptesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchComptesId>>, TError,PatchComptesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof patchComptesId>>, TError,PatchComptesIdMutationVariables, TContext> => {
 
@@ -359,14 +360,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PatchComptesIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchComptesId>>>
     export type PatchComptesIdMutationBody = NonReadonly<Compte>
-    export type PatchComptesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PatchComptesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PatchComptesIdMutationVariables = {id: string;data: NonReadonly<Compte>}
 
     /**
  * Permission : `tresorerie.transferer`.
  * @summary Modifier un compte
  */
-export const usePatchComptesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePatchComptesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchComptesId>>, TError,PatchComptesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof patchComptesId>>,
@@ -525,7 +526,7 @@ export const postTransferts = async (transfertCreation: TransfertCreation, optio
 
 export const getPostTransfertsMutationKey = () => ['postTransferts'] as const;
 
-export const getPostTransfertsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostTransfertsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postTransferts>>, TError,PostTransfertsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postTransferts>>, TError,PostTransfertsMutationVariables, TContext> => {
 
@@ -554,14 +555,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostTransfertsMutationResult = NonNullable<Awaited<ReturnType<typeof postTransferts>>>
     export type PostTransfertsMutationBody = TransfertCreation
-    export type PostTransfertsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostTransfertsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostTransfertsMutationVariables = {data: TransfertCreation}
 
     /**
  * Permission : `tresorerie.transferer`. RG-TRE-002. Sortie du compte source et entrée du compte destination dans la même transaction, même date ; solde source suffisant (422 `SOLDE_INSUFFISANT`), exercice ouvert. Renvoie les deux mouvements.
  * @summary Transférer entre comptes
  */
-export const usePostTransferts = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostTransferts = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postTransferts>>, TError,PostTransfertsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postTransferts>>,
@@ -600,7 +601,7 @@ export const postAjustements = async (ajustementCreation: AjustementCreation, op
 
 export const getPostAjustementsMutationKey = () => ['postAjustements'] as const;
 
-export const getPostAjustementsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostAjustementsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAjustements>>, TError,PostAjustementsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postAjustements>>, TError,PostAjustementsMutationVariables, TContext> => {
 
@@ -629,14 +630,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostAjustementsMutationResult = NonNullable<Awaited<ReturnType<typeof postAjustements>>>
     export type PostAjustementsMutationBody = AjustementCreation
-    export type PostAjustementsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostAjustementsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostAjustementsMutationVariables = {data: AjustementCreation}
 
     /**
  * Permission : `tresorerie.ajuster` (président). RG-TRE-004. Motif et pièce reçue obligatoires (422 `JUSTIFICATIF_REQUIS`) ; une sortie ne rend pas le solde négatif. Le commissaire aux comptes est notifié.
  * @summary Ajustement de trésorerie
  */
-export const usePostAjustements = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostAjustements = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAjustements>>, TError,PostAjustementsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postAjustements>>,

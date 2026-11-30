@@ -37,7 +37,8 @@ import type {
   SyncPullReponse,
   SyncPullRequete,
   SyncPushReponse,
-  SyncPushRequete
+  SyncPushRequete,
+  TenantSuspenduResponse
 } from '../modeles';
 
 import { clientApi } from '../../client';
@@ -386,7 +387,7 @@ export const postSyncRejetsIdAcquitter = async (id: string, options?: Parameters
 
 export const getPostSyncRejetsIdAcquitterMutationKey = () => ['postSyncRejetsIdAcquitter'] as const;
 
-export const getPostSyncRejetsIdAcquitterMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostSyncRejetsIdAcquitterMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postSyncRejetsIdAcquitter>>, TError,PostSyncRejetsIdAcquitterMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postSyncRejetsIdAcquitter>>, TError,PostSyncRejetsIdAcquitterMutationVariables, TContext> => {
 
@@ -415,14 +416,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostSyncRejetsIdAcquitterMutationResult = NonNullable<Awaited<ReturnType<typeof postSyncRejetsIdAcquitter>>>
 
-    export type PostSyncRejetsIdAcquitterMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostSyncRejetsIdAcquitterMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostSyncRejetsIdAcquitterMutationVariables = {id: string}
 
     /**
  * Permission : `authentifié (appareil)`. Seulement un rejet de l'appareil du jeton (404 sinon) ; idempotent.
  * @summary Acquitter un rejet
  */
-export const usePostSyncRejetsIdAcquitter = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostSyncRejetsIdAcquitter = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postSyncRejetsIdAcquitter>>, TError,PostSyncRejetsIdAcquitterMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postSyncRejetsIdAcquitter>>,
@@ -575,7 +576,7 @@ export const postAppareilsIdRevoquer = async (id: string,
 
 export const getPostAppareilsIdRevoquerMutationKey = () => ['postAppareilsIdRevoquer'] as const;
 
-export const getPostAppareilsIdRevoquerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostAppareilsIdRevoquerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAppareilsIdRevoquer>>, TError,PostAppareilsIdRevoquerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postAppareilsIdRevoquer>>, TError,PostAppareilsIdRevoquerMutationVariables, TContext> => {
 
@@ -604,14 +605,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostAppareilsIdRevoquerMutationResult = NonNullable<Awaited<ReturnType<typeof postAppareilsIdRevoquer>>>
     export type PostAppareilsIdRevoquerMutationBody = PostAppareilsIdRevoquerBody
-    export type PostAppareilsIdRevoquerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostAppareilsIdRevoquerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostAppareilsIdRevoquerMutationVariables = {id: string;data: PostAppareilsIdRevoquerBody}
 
     /**
  * Permission : `utilisateur.gerer`. Exigences : RF-ADM-014. Révoque l'appareil et ses sessions : toute requête suivante avec ce jeton reçoit 401 `APPAREIL_REVOQUE` (`erreurs[0].code = PURGE_DEMANDEE` si `purger`, l'app efface alors sa base locale). Déjà révoqué → 409 `ETAT_INCOMPATIBLE`.
  * @summary Révoquer un appareil (et purger)
  */
-export const usePostAppareilsIdRevoquer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostAppareilsIdRevoquer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAppareilsIdRevoquer>>, TError,PostAppareilsIdRevoquerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postAppareilsIdRevoquer>>,

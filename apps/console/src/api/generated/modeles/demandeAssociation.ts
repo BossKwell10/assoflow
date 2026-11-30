@@ -26,5 +26,10 @@ export interface DemandeAssociation {
   readonly statut?: DemandeAssociationStatut;
   /** @nullable */
   readonly motifRejet?: string | null;
+  /**
+     * Association créée à la validation de la demande
+     * @nullable
+     */
+  readonly associationId?: string | null;
   readonly createdAt?: string;
 }

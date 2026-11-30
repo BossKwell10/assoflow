@@ -35,7 +35,8 @@ import type {
   PageReunion,
   PostReunionsIdConvoquerBody,
   Presence,
-  Reunion
+  Reunion,
+  TenantSuspenduResponse
 } from '../modeles';
 
 import { clientApi } from '../../client';
@@ -261,7 +262,7 @@ export const postReunions = async (reunion: NonReadonly<Reunion>, options?: Para
 
 export const getPostReunionsMutationKey = () => ['postReunions'] as const;
 
-export const getPostReunionsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostReunionsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postReunions>>, TError,PostReunionsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postReunions>>, TError,PostReunionsMutationVariables, TContext> => {
 
@@ -290,14 +291,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostReunionsMutationResult = NonNullable<Awaited<ReturnType<typeof postReunions>>>
     export type PostReunionsMutationBody = NonReadonly<Reunion>
-    export type PostReunionsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostReunionsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostReunionsMutationVariables = {data: NonReadonly<Reunion>}
 
     /**
  * Permission : `reunion.gerer`. Exigences : RF-080. Sprint 4 : planification simple (type, titre, début, lieu, ordre du jour) pour la convocation d'AG par SMS (E6-08) ; présences et PV en phase 2.
  * @summary Planifier une réunion
  */
-export const usePostReunions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostReunions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postReunions>>, TError,PostReunionsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postReunions>>,
@@ -337,7 +338,7 @@ export const patchReunionsId = async (id: string,
 
 export const getPatchReunionsIdMutationKey = () => ['patchReunionsId'] as const;
 
-export const getPatchReunionsIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPatchReunionsIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchReunionsId>>, TError,PatchReunionsIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof patchReunionsId>>, TError,PatchReunionsIdMutationVariables, TContext> => {
 
@@ -366,14 +367,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PatchReunionsIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchReunionsId>>>
     export type PatchReunionsIdMutationBody = NonReadonly<Reunion>
-    export type PatchReunionsIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PatchReunionsIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PatchReunionsIdMutationVariables = {id: string;data: NonReadonly<Reunion>}
 
     /**
  * Permission : `reunion.gerer`.
  * @summary Modifier une réunion
  */
-export const usePatchReunionsId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePatchReunionsId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchReunionsId>>, TError,PatchReunionsIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof patchReunionsId>>,
@@ -413,7 +414,7 @@ export const postReunionsIdConvoquer = async (id: string,
 
 export const getPostReunionsIdConvoquerMutationKey = () => ['postReunionsIdConvoquer'] as const;
 
-export const getPostReunionsIdConvoquerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostReunionsIdConvoquerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postReunionsIdConvoquer>>, TError,PostReunionsIdConvoquerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postReunionsIdConvoquer>>, TError,PostReunionsIdConvoquerMutationVariables, TContext> => {
 
@@ -442,14 +443,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostReunionsIdConvoquerMutationResult = NonNullable<Awaited<ReturnType<typeof postReunionsIdConvoquer>>>
     export type PostReunionsIdConvoquerMutationBody = PostReunionsIdConvoquerBody
-    export type PostReunionsIdConvoquerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostReunionsIdConvoquerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostReunionsIdConvoquerMutationVariables = {id: string;data: PostReunionsIdConvoquerBody}
 
     /**
  * Permission : `reunion.gerer`. Exigences : RF-063, RF-065. Sprint 4 (E6-08) : canal `sms` seulement, modèle `convocation`, une convocation par membre et par réunion (un nouvel appel ne renvoie qu'aux membres pas encore convoqués). Membres actifs (`etat = actif`), relais par le chef de famille pour les membres sans téléphone (RF-060), `canal_prefere = aucun` exclu. Soumis au quota (docs/06 §4.3). Réunion annulée ou passée → 409 `ETAT_INCOMPATIBLE`.
  * @summary Envoyer les convocations
  */
-export const usePostReunionsIdConvoquer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostReunionsIdConvoquer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postReunionsIdConvoquer>>, TError,PostReunionsIdConvoquerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postReunionsIdConvoquer>>,
@@ -489,7 +490,7 @@ export const putReunionsIdPresences = async (id: string,
 
 export const getPutReunionsIdPresencesMutationKey = () => ['putReunionsIdPresences'] as const;
 
-export const getPutReunionsIdPresencesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPutReunionsIdPresencesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putReunionsIdPresences>>, TError,PutReunionsIdPresencesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof putReunionsIdPresences>>, TError,PutReunionsIdPresencesMutationVariables, TContext> => {
 
@@ -518,14 +519,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PutReunionsIdPresencesMutationResult = NonNullable<Awaited<ReturnType<typeof putReunionsIdPresences>>>
     export type PutReunionsIdPresencesMutationBody = Presence[]
-    export type PutReunionsIdPresencesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PutReunionsIdPresencesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PutReunionsIdPresencesMutationVariables = {id: string;data: Presence[]}
 
     /**
  * Permission : `reunion.gerer`. Exigences : RF-081.
  * @summary Enregistrer les présences
  */
-export const usePutReunionsIdPresences = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePutReunionsIdPresences = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putReunionsIdPresences>>, TError,PutReunionsIdPresencesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof putReunionsIdPresences>>,

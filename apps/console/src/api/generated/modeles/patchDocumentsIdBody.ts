@@ -7,6 +7,10 @@
  */
 
 export type PatchDocumentsIdBody = {
+  /**
+     * @minLength 1
+     * @maxLength 200
+     */
   titre?: string;
   partageMembres?: boolean;
 };

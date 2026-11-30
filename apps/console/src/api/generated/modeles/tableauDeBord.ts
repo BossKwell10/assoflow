@@ -9,27 +9,67 @@ import type { EvenementHistorique } from './evenementHistorique';
 import type { Exercice } from './exercice';
 import type { TableauDeBordAlertesItem } from './tableauDeBordAlertesItem';
 import type { TableauDeBordComparaison } from './tableauDeBordComparaison';
+import type { TableauDeBordParMoisItem } from './tableauDeBordParMoisItem';
+import type { TableauDeBordProjetsDepassementItem } from './tableauDeBordProjetsDepassementItem';
 import type { TableauDeBordSoldesItem } from './tableauDeBordSoldesItem';
 
+/**
+ * Indicateurs de l'exercice (RG-RAP-001), calculés depuis le journal des mouvements.
+ */
 export interface TableauDeBord {
-  exercice?: Exercice;
+  exercice: Exercice;
   /**
      * Montant en FCFA (XOF), entier
      * @minimum 0
      */
-  recettes?: number;
+  recettes: number;
   /**
      * Montant en FCFA (XOF), entier
      * @minimum 0
      */
-  depenses?: number;
-  soldes?: TableauDeBordSoldesItem[];
-  membresActifs?: number;
-  membresEnRetard?: number;
-  tauxRecouvrement?: number;
-  depensesAValider?: number;
-  projetsEnDepassement?: number;
-  alertes?: TableauDeBordAlertesItem[];
-  comparaison?: TableauDeBordComparaison;
-  activiteRecente?: EvenementHistorique[];
+  depenses: number;
+  /** Somme des soldes des comptes listés, en FCFA (peut être négative) */
+  soldeTotal: number;
+  soldes: TableauDeBordSoldesItem[];
+  membresActifs: number;
+  membresEnRetard: number;
+  /**
+     * Ratio de 0 à 1 (montantRecouvre ÷ montantExigible, RG-RAP-002) sur les échéances échues des campagnes de l'exercice ; null si rien n'est exigible
+     * @minimum 0
+     * @maximum 1
+     * @nullable
+     */
+  tauxRecouvrement: number | null;
+  /**
+     * Montant en FCFA (XOF), entier
+     * @minimum 0
+     */
+  montantExigible: number;
+  /**
+     * Montant en FCFA (XOF), entier
+     * @minimum 0
+     */
+  montantRecouvre: number;
+  depensesAValider: number;
+  /**
+     * Montant en FCFA (XOF), entier
+     * @minimum 0
+     */
+  depensesAValiderMontant: number;
+  /** Dépenses validées non encore payées */
+  depensesAPayer: number;
+  /**
+     * Montant en FCFA (XOF), entier
+     * @minimum 0
+     */
+  depensesAPayerMontant: number;
+  projetsEnDepassement: number;
+  /** Projets en cours dont les dépenses payées dépassent le budget */
+  projetsDepassement: TableauDeBordProjetsDepassementItem[];
+  alertes: TableauDeBordAlertesItem[];
+  /** Mois civil courant et précédent ; même période de l'année précédente */
+  comparaison: TableauDeBordComparaison;
+  /** Recettes nettes et dépenses payées par mois de l'exercice (mois sans mouvement absents) */
+  parMois: TableauDeBordParMoisItem[];
+  activiteRecente: EvenementHistorique[];
 }

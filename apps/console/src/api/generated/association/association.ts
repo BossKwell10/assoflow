@@ -36,7 +36,8 @@ import type {
   NonTrouveResponse,
   PreconditionEchoueeResponse,
   PreconditionRequiseResponse,
-  PutAssociationLogoBody
+  PutAssociationLogoBody,
+  TenantSuspenduResponse
 } from '../modeles';
 
 import { clientApi } from '../../client';
@@ -255,7 +256,7 @@ export const patchAssociation = async (associationMaj: AssociationMaj, options?:
 
 export const getPatchAssociationMutationKey = () => ['patchAssociation'] as const;
 
-export const getPatchAssociationMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | PreconditionEchoueeResponse | InvalideResponse | PreconditionRequiseResponse | ErreurResponse>,
+export const getPatchAssociationMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | PreconditionEchoueeResponse | InvalideResponse | TenantSuspenduResponse | PreconditionRequiseResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchAssociation>>, TError,PatchAssociationMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof patchAssociation>>, TError,PatchAssociationMutationVariables, TContext> => {
 
@@ -284,14 +285,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PatchAssociationMutationResult = NonNullable<Awaited<ReturnType<typeof patchAssociation>>>
     export type PatchAssociationMutationBody = AssociationMaj
-    export type PatchAssociationMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | PreconditionEchoueeResponse | InvalideResponse | PreconditionRequiseResponse | ErreurResponse>
+    export type PatchAssociationMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | PreconditionEchoueeResponse | InvalideResponse | TenantSuspenduResponse | PreconditionRequiseResponse | ErreurResponse>
     export type PatchAssociationMutationVariables = {data: AssociationMaj}
 
     /**
  * Permission : `association.modifier`. Exigences : RF-ADM-020, RF-ADM-024. RG-ASS-003 : `seuilDoubleValidation` modifiable par le président uniquement (403 sinon). Concurrence optimiste : `If-Match` (valeur de l'`ETag` ou du champ `etag`) obligatoire depuis la console.
  * @summary Modifier le profil et les paramètres
  */
-export const usePatchAssociation = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | PreconditionEchoueeResponse | InvalideResponse | PreconditionRequiseResponse | ErreurResponse>,
+export const usePatchAssociation = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | PreconditionEchoueeResponse | InvalideResponse | TenantSuspenduResponse | PreconditionRequiseResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchAssociation>>, TError,PatchAssociationMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof patchAssociation>>,
@@ -332,7 +333,7 @@ formData.append(`fichier`, putAssociationLogoBody.fichier);
 
 export const getPutAssociationLogoMutationKey = () => ['putAssociationLogo'] as const;
 
-export const getPutAssociationLogoMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPutAssociationLogoMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putAssociationLogo>>, TError,PutAssociationLogoMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof putAssociationLogo>>, TError,PutAssociationLogoMutationVariables, TContext> => {
 
@@ -361,14 +362,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PutAssociationLogoMutationResult = NonNullable<Awaited<ReturnType<typeof putAssociationLogo>>>
     export type PutAssociationLogoMutationBody = PutAssociationLogoBody
-    export type PutAssociationLogoMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PutAssociationLogoMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PutAssociationLogoMutationVariables = {data: PutAssociationLogoBody}
 
     /**
  * Permission : `association.modifier`. PNG, JPEG ou WebP (type vérifié sur le contenu), 2 Mo maximum.
  * @summary Remplacer le logo (multipart)
  */
-export const usePutAssociationLogo = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePutAssociationLogo = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putAssociationLogo>>, TError,PutAssociationLogoMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof putAssociationLogo>>,
@@ -520,7 +521,7 @@ export const postExercices = async (exercice: NonReadonly<Exercice>, options?: P
 
 export const getPostExercicesMutationKey = () => ['postExercices'] as const;
 
-export const getPostExercicesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostExercicesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postExercices>>, TError,PostExercicesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postExercices>>, TError,PostExercicesMutationVariables, TContext> => {
 
@@ -549,14 +550,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostExercicesMutationResult = NonNullable<Awaited<ReturnType<typeof postExercices>>>
     export type PostExercicesMutationBody = NonReadonly<Exercice>
-    export type PostExercicesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostExercicesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostExercicesMutationVariables = {data: NonReadonly<Exercice>}
 
     /**
  * Permission : `exercice.gerer`. Exigences : RF-ADM-022.
  * @summary Créer un exercice
  */
-export const usePostExercices = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostExercices = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postExercices>>, TError,PostExercicesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postExercices>>,
@@ -595,7 +596,7 @@ export const postExercicesIdCloturer = async (id: string, options?: Parameters<t
 
 export const getPostExercicesIdCloturerMutationKey = () => ['postExercicesIdCloturer'] as const;
 
-export const getPostExercicesIdCloturerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
+export const getPostExercicesIdCloturerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postExercicesIdCloturer>>, TError,PostExercicesIdCloturerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postExercicesIdCloturer>>, TError,PostExercicesIdCloturerMutationVariables, TContext> => {
 
@@ -624,14 +625,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostExercicesIdCloturerMutationResult = NonNullable<Awaited<ReturnType<typeof postExercicesIdCloturer>>>
 
-    export type PostExercicesIdCloturerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>
+    export type PostExercicesIdCloturerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostExercicesIdCloturerMutationVariables = {id: string}
 
     /**
  * Permission : `exercice.cloturer`. RG-EXE-003 : refusée (422 `DEPENSES_EN_COURS`) s'il reste des dépenses soumises ou validées rattachées à l'exercice ou datées dans sa période ; exercice déjà clôturé → 409 `ETAT_INCOMPATIBLE`.
  * @summary Clôturer un exercice
  */
-export const usePostExercicesIdCloturer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
+export const usePostExercicesIdCloturer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postExercicesIdCloturer>>, TError,PostExercicesIdCloturerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postExercicesIdCloturer>>,

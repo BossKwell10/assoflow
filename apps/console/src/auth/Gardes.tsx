@@ -2,10 +2,11 @@ import { Center, Loader } from '@mantine/core';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
 import { useEffect, useState, type ReactNode } from 'react';
 import { t } from '../i18n';
+import { AccesRefuse } from './AccesRefuse';
 import { useSession } from './SessionProvider';
 import { SurveillanceInactivite } from './SurveillanceInactivite';
 
-type Cible = '/connexion' | '/choix-association';
+type Cible = '/connexion' | '/choix-association' | '/plateforme';
 
 /**
  * Redirection unique (effet) : un <Navigate> rendu à chaque passage relancerait la navigation
@@ -60,6 +61,33 @@ export function ExigerEspaceAssociation({ children }: { children: ReactNode }) {
 function ExigerContexte({ children }: { children: ReactNode }) {
   const { utilisateur, associationActive } = useSession();
   if (!utilisateur) return <Chargement />;
+  // Agent de la plateforme sans accès à une association : son accueil est l'espace plateforme.
+  if (!associationActive && utilisateur.rolePlateforme && utilisateur.acces.length === 0)
+    return <Rediriger vers="/plateforme" />;
   if (!associationActive) return <Rediriger vers="/choix-association" avecRetour />;
+  return children;
+}
+
+/**
+ * Garde de l'espace plateforme (docs/08 §4.2) : session ouverte et rôle plateforme (`super_admin`,
+ * `support`). Un utilisateur d'association sans rôle plateforme y voit « Accès refusé ».
+ */
+export function ExigerEspacePlateforme({ children }: { children: ReactNode }) {
+  return (
+    <ExigerSession>
+      <ExigerRolePlateforme>{children}</ExigerRolePlateforme>
+    </ExigerSession>
+  );
+}
+
+function ExigerRolePlateforme({ children }: { children: ReactNode }) {
+  const { utilisateur } = useSession();
+  if (!utilisateur) return <Chargement />;
+  if (!utilisateur.rolePlateforme)
+    return (
+      <Center mih="100vh" p="lg">
+        <AccesRefuse />
+      </Center>
+    );
   return children;
 }

@@ -34,7 +34,8 @@ import type {
   NonTrouveResponse,
   PageProjet,
   PostProjetsIdCloturerBody,
-  Projet
+  Projet,
+  TenantSuspenduResponse
 } from '../modeles';
 
 import { clientApi } from '../../client';
@@ -260,7 +261,7 @@ export const postProjets = async (projet: NonReadonly<Projet>, options?: Paramet
 
 export const getPostProjetsMutationKey = () => ['postProjets'] as const;
 
-export const getPostProjetsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostProjetsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postProjets>>, TError,PostProjetsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postProjets>>, TError,PostProjetsMutationVariables, TContext> => {
 
@@ -289,14 +290,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostProjetsMutationResult = NonNullable<Awaited<ReturnType<typeof postProjets>>>
     export type PostProjetsMutationBody = NonReadonly<Projet>
-    export type PostProjetsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostProjetsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostProjetsMutationVariables = {data: NonReadonly<Projet>}
 
     /**
  * Permission : `projet.gerer`. Exigences : RF-050.
  * @summary Créer un projet
  */
-export const usePostProjets = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostProjets = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postProjets>>, TError,PostProjetsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postProjets>>,
@@ -449,7 +450,7 @@ export const patchProjetsId = async (id: string,
 
 export const getPatchProjetsIdMutationKey = () => ['patchProjetsId'] as const;
 
-export const getPatchProjetsIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPatchProjetsIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchProjetsId>>, TError,PatchProjetsIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof patchProjetsId>>, TError,PatchProjetsIdMutationVariables, TContext> => {
 
@@ -478,14 +479,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PatchProjetsIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchProjetsId>>>
     export type PatchProjetsIdMutationBody = NonReadonly<Projet>
-    export type PatchProjetsIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PatchProjetsIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PatchProjetsIdMutationVariables = {id: string;data: NonReadonly<Projet>}
 
     /**
  * Permission : `projet.gerer`. Exigences : RF-053.
  * @summary Modifier un projet / avancement
  */
-export const usePatchProjetsId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePatchProjetsId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchProjetsId>>, TError,PatchProjetsIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof patchProjetsId>>,
@@ -638,7 +639,7 @@ export const postProjetsIdCloturer = async (id: string,
 
 export const getPostProjetsIdCloturerMutationKey = () => ['postProjetsIdCloturer'] as const;
 
-export const getPostProjetsIdCloturerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostProjetsIdCloturerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postProjetsIdCloturer>>, TError,PostProjetsIdCloturerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postProjetsIdCloturer>>, TError,PostProjetsIdCloturerMutationVariables, TContext> => {
 
@@ -667,14 +668,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostProjetsIdCloturerMutationResult = NonNullable<Awaited<ReturnType<typeof postProjetsIdCloturer>>>
     export type PostProjetsIdCloturerMutationBody = PostProjetsIdCloturerBody
-    export type PostProjetsIdCloturerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostProjetsIdCloturerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostProjetsIdCloturerMutationVariables = {id: string;data: PostProjetsIdCloturerBody}
 
     /**
  * Permission : `projet.gerer`. Exigences : RF-055, RF-056.
  * @summary Clôturer avec bilan
  */
-export const usePostProjetsIdCloturer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostProjetsIdCloturer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postProjetsIdCloturer>>, TError,PostProjetsIdCloturerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postProjetsIdCloturer>>,

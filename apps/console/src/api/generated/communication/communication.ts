@@ -36,7 +36,8 @@ import type {
   NonAuthentifieResponse,
   NonTrouveResponse,
   PageAnnonce,
-  PageNotification
+  PageNotification,
+  TenantSuspenduResponse
 } from '../modeles';
 
 import { clientApi } from '../../client';
@@ -262,7 +263,7 @@ export const postAnnonces = async (annonce: NonReadonly<Annonce>, options?: Para
 
 export const getPostAnnoncesMutationKey = () => ['postAnnonces'] as const;
 
-export const getPostAnnoncesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostAnnoncesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAnnonces>>, TError,PostAnnoncesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postAnnonces>>, TError,PostAnnoncesMutationVariables, TContext> => {
 
@@ -291,14 +292,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostAnnoncesMutationResult = NonNullable<Awaited<ReturnType<typeof postAnnonces>>>
     export type PostAnnoncesMutationBody = NonReadonly<Annonce>
-    export type PostAnnoncesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostAnnoncesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostAnnoncesMutationVariables = {data: NonReadonly<Annonce>}
 
     /**
  * Permission : `communication.annoncer`. Exigences : RF-064.
  * @summary Créer une annonce (brouillon)
  */
-export const usePostAnnonces = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostAnnonces = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAnnonces>>, TError,PostAnnoncesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postAnnonces>>,
@@ -338,7 +339,7 @@ export const patchAnnoncesId = async (id: string,
 
 export const getPatchAnnoncesIdMutationKey = () => ['patchAnnoncesId'] as const;
 
-export const getPatchAnnoncesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPatchAnnoncesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchAnnoncesId>>, TError,PatchAnnoncesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof patchAnnoncesId>>, TError,PatchAnnoncesIdMutationVariables, TContext> => {
 
@@ -367,14 +368,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PatchAnnoncesIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchAnnoncesId>>>
     export type PatchAnnoncesIdMutationBody = NonReadonly<Annonce>
-    export type PatchAnnoncesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PatchAnnoncesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PatchAnnoncesIdMutationVariables = {id: string;data: NonReadonly<Annonce>}
 
     /**
  * Permission : `communication.annoncer`.
  * @summary Modifier une annonce non publiée
  */
-export const usePatchAnnoncesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePatchAnnoncesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchAnnoncesId>>, TError,PatchAnnoncesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof patchAnnoncesId>>,
@@ -413,7 +414,7 @@ export const postAnnoncesIdPublier = async (id: string, options?: Parameters<typ
 
 export const getPostAnnoncesIdPublierMutationKey = () => ['postAnnoncesIdPublier'] as const;
 
-export const getPostAnnoncesIdPublierMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostAnnoncesIdPublierMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAnnoncesIdPublier>>, TError,PostAnnoncesIdPublierMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postAnnoncesIdPublier>>, TError,PostAnnoncesIdPublierMutationVariables, TContext> => {
 
@@ -442,14 +443,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostAnnoncesIdPublierMutationResult = NonNullable<Awaited<ReturnType<typeof postAnnoncesIdPublier>>>
 
-    export type PostAnnoncesIdPublierMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostAnnoncesIdPublierMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostAnnoncesIdPublierMutationVariables = {id: string}
 
     /**
  * Permission : `communication.annoncer`. Exigences : RF-060, RF-061, RF-062, RF-064.
  * @summary Publier et diffuser
  */
-export const usePostAnnoncesIdPublier = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostAnnoncesIdPublier = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAnnoncesIdPublier>>, TError,PostAnnoncesIdPublierMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postAnnoncesIdPublier>>,
@@ -604,7 +605,7 @@ export const putModelesNotificationCodeCanal = async (code: string,
 
 export const getPutModelesNotificationCodeCanalMutationKey = () => ['putModelesNotificationCodeCanal'] as const;
 
-export const getPutModelesNotificationCodeCanalMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPutModelesNotificationCodeCanalMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putModelesNotificationCodeCanal>>, TError,PutModelesNotificationCodeCanalMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof putModelesNotificationCodeCanal>>, TError,PutModelesNotificationCodeCanalMutationVariables, TContext> => {
 
@@ -633,14 +634,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PutModelesNotificationCodeCanalMutationResult = NonNullable<Awaited<ReturnType<typeof putModelesNotificationCodeCanal>>>
     export type PutModelesNotificationCodeCanalMutationBody = NonReadonly<ModeleNotification>
-    export type PutModelesNotificationCodeCanalMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PutModelesNotificationCodeCanalMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PutModelesNotificationCodeCanalMutationVariables = {code: string;canal: string;data: NonReadonly<ModeleNotification>}
 
     /**
  * Permission : `communication.modeles`. Seul le texte est personnalisable (RF-SUP-042) : une variable `{{…}}` absente de la liste du modèle → 422 `VALIDATION` (`VARIABLE_INCONNUE`). 404 si le code ou le canal n'existe pas en global.
  * @summary Personnaliser un modèle
  */
-export const usePutModelesNotificationCodeCanal = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePutModelesNotificationCodeCanal = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putModelesNotificationCodeCanal>>, TError,PutModelesNotificationCodeCanalMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof putModelesNotificationCodeCanal>>,
@@ -681,7 +682,7 @@ export const deleteModelesNotificationCodeCanal = async (code: string,
 
 export const getDeleteModelesNotificationCodeCanalMutationKey = () => ['deleteModelesNotificationCodeCanal'] as const;
 
-export const getDeleteModelesNotificationCodeCanalMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ErreurResponse>,
+export const getDeleteModelesNotificationCodeCanalMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteModelesNotificationCodeCanal>>, TError,DeleteModelesNotificationCodeCanalMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof deleteModelesNotificationCodeCanal>>, TError,DeleteModelesNotificationCodeCanalMutationVariables, TContext> => {
 
@@ -710,14 +711,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type DeleteModelesNotificationCodeCanalMutationResult = NonNullable<Awaited<ReturnType<typeof deleteModelesNotificationCodeCanal>>>
 
-    export type DeleteModelesNotificationCodeCanalMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ErreurResponse>
+    export type DeleteModelesNotificationCodeCanalMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | TenantSuspenduResponse | ErreurResponse>
     export type DeleteModelesNotificationCodeCanalMutationVariables = {code: string;canal: string}
 
     /**
  * Permission : `communication.modeles`.
  * @summary Revenir au modèle global
  */
-export const useDeleteModelesNotificationCodeCanal = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ErreurResponse>,
+export const useDeleteModelesNotificationCodeCanal = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteModelesNotificationCodeCanal>>, TError,DeleteModelesNotificationCodeCanalMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof deleteModelesNotificationCodeCanal>>,

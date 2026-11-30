@@ -9,7 +9,11 @@ import type { PatchPlateformeTicketsIdBodyPriorite } from './patchPlateformeTick
 import type { PatchPlateformeTicketsIdBodyStatut } from './patchPlateformeTicketsIdBodyStatut';
 
 export type PatchPlateformeTicketsIdBody = {
-  readonly statut?: PatchPlateformeTicketsIdBodyStatut;
+  statut?: PatchPlateformeTicketsIdBodyStatut;
   priorite?: PatchPlateformeTicketsIdBodyPriorite;
-  assigneA?: string;
+  /**
+     * Agent ayant un rôle plateforme actif ; null retire l'assignation
+     * @nullable
+     */
+  assigneA?: string | null;
 };

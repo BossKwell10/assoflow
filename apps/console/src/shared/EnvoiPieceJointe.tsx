@@ -13,6 +13,10 @@ import { messageErreur } from './erreurs';
 const hex = (octets: ArrayBuffer) =>
   Array.from(new Uint8Array(octets), (o) => o.toString(16).padStart(2, '0')).join('');
 
+/** Empreinte SHA-256 (hexadécimal) d'un contenu, vérifiée par le serveur à la confirmation. */
+export const empreinteSha256 = async (contenu: ArrayBuffer) =>
+  hex(await crypto.subtle.digest('SHA-256', contenu));
+
 /**
  * Envoi d'une pièce jointe (docs/05 §7) : déclaration des métadonnées (type, taille, SHA-256), envoi direct
  * du fichier au stockage par l'URL présignée (`PUT`), puis confirmation par le serveur qui vérifie le contenu.
@@ -34,7 +38,7 @@ export async function envoyerPieceJointe(
     entiteId,
     mime: fichier.type as PieceJointeMime,
     tailleOctets: fichier.size,
-    sha256: hex(await crypto.subtle.digest('SHA-256', contenu)),
+    sha256: await empreinteSha256(contenu),
   });
   const cible = await postPiecesJointesIdUrlUpload(id);
   const envoi = await fetch(cible.url, {
@@ -46,7 +50,8 @@ export async function envoyerPieceJointe(
   return postPiecesJointesIdConfirmer(id);
 }
 
-const message = (e: unknown) => (e instanceof Error && !('probleme' in e) ? e.message : messageErreur(e));
+export const messageEnvoi = (e: unknown) =>
+  e instanceof Error && !('probleme' in e) ? e.message : messageErreur(e);
 
 /** Choix d'un justificatif (photo, PDF) et envoi immédiat ; `onEnvoyee` reçoit la pièce reçue. */
 export function EnvoiPieceJointe({
@@ -73,7 +78,7 @@ export function EnvoiPieceJointe({
       setFichier(null);
       await onEnvoyee(piece);
     } catch (e) {
-      setErreur(message(e));
+      setErreur(messageEnvoi(e));
     } finally {
       setEnCours(false);
     }

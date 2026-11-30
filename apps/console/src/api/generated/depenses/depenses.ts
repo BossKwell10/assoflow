@@ -37,7 +37,8 @@ import type {
   NonAuthentifieResponse,
   NonTrouveResponse,
   PageDepense,
-  PostDepensesIdPayerBody
+  PostDepensesIdPayerBody,
+  TenantSuspenduResponse
 } from '../modeles';
 
 import { clientApi } from '../../client';
@@ -263,7 +264,7 @@ export const postDepenses = async (depense: NonReadonly<Depense>, options?: Para
 
 export const getPostDepensesMutationKey = () => ['postDepenses'] as const;
 
-export const getPostDepensesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostDepensesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDepenses>>, TError,PostDepensesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postDepenses>>, TError,PostDepensesMutationVariables, TContext> => {
 
@@ -292,14 +293,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostDepensesMutationResult = NonNullable<Awaited<ReturnType<typeof postDepenses>>>
     export type PostDepensesMutationBody = NonReadonly<Depense>
-    export type PostDepensesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostDepensesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostDepensesMutationVariables = {data: NonReadonly<Depense>}
 
     /**
  * Permission : `depense.creer`. Exigences : RF-040, RF-044. RG-DEP-001, 002, 010. `id` client (UUIDv7, clé d'idempotence : même corps → 200, corps différent → 409). Statut `soumise`, numéro `DEP-AAAA-NNNNNN`, `validationsRequises` figé (2 au-delà de `seuil_double_validation`), exercice de `dateDepense` ouvert (422 `EXERCICE_FERME`), catégorie active, compte actif, projet ni clôturé ni abandonné (RG-PRJ-001). Les valideurs possibles sont notifiés (`depense_a_valider`).
  * @summary Créer une dépense
  */
-export const usePostDepenses = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostDepenses = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDepenses>>, TError,PostDepensesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postDepenses>>,
@@ -565,7 +566,7 @@ export const patchDepensesId = async (id: string,
 
 export const getPatchDepensesIdMutationKey = () => ['patchDepensesId'] as const;
 
-export const getPatchDepensesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPatchDepensesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchDepensesId>>, TError,PatchDepensesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof patchDepensesId>>, TError,PatchDepensesIdMutationVariables, TContext> => {
 
@@ -594,14 +595,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PatchDepensesIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchDepensesId>>>
     export type PatchDepensesIdMutationBody = DepenseMaj
-    export type PatchDepensesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PatchDepensesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PatchDepensesIdMutationVariables = {id: string;data: DepenseMaj}
 
     /**
  * Permission : `depense.creer`. RG-DEP-010.
  * @summary Modifier une dépense soumise
  */
-export const usePatchDepensesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePatchDepensesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchDepensesId>>, TError,PatchDepensesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof patchDepensesId>>,
@@ -641,7 +642,7 @@ export const postDepensesIdDecision = async (id: string,
 
 export const getPostDepensesIdDecisionMutationKey = () => ['postDepensesIdDecision'] as const;
 
-export const getPostDepensesIdDecisionMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostDepensesIdDecisionMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDepensesIdDecision>>, TError,PostDepensesIdDecisionMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postDepensesIdDecision>>, TError,PostDepensesIdDecisionMutationVariables, TContext> => {
 
@@ -670,14 +671,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostDepensesIdDecisionMutationResult = NonNullable<Awaited<ReturnType<typeof postDepensesIdDecision>>>
     export type PostDepensesIdDecisionMutationBody = Decision
-    export type PostDepensesIdDecisionMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostDepensesIdDecisionMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostDepensesIdDecisionMutationVariables = {id: string;data: Decision}
 
     /**
  * Permission : `depense.valider`. Exigences : RF-042, RF-ADM-031, RF-ADM-033, RF-ADM-034. RG-DEP-003 à 007. 422 `AUTO_VALIDATION_INTERDITE` (demandeur), `VALIDEUR_DEJA_DECIDE`, `PRESIDENT_REQUIS` (la seconde approbation d'une double validation doit venir du président ou de son délégataire si la première n'en venait pas) ; 409 `ETAT_INCOMPATIBLE` hors statut `soumise`. Rejet : motif obligatoire, statut `rejetee`. Le demandeur est notifié de chaque décision.
  * @summary Approuver ou rejeter
  */
-export const usePostDepensesIdDecision = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostDepensesIdDecision = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDepensesIdDecision>>, TError,PostDepensesIdDecisionMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postDepensesIdDecision>>,
@@ -717,7 +718,7 @@ export const postDepensesIdPayer = async (id: string,
 
 export const getPostDepensesIdPayerMutationKey = () => ['postDepensesIdPayer'] as const;
 
-export const getPostDepensesIdPayerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostDepensesIdPayerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDepensesIdPayer>>, TError,PostDepensesIdPayerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postDepensesIdPayer>>, TError,PostDepensesIdPayerMutationVariables, TContext> => {
 
@@ -746,14 +747,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostDepensesIdPayerMutationResult = NonNullable<Awaited<ReturnType<typeof postDepensesIdPayer>>>
     export type PostDepensesIdPayerMutationBody = PostDepensesIdPayerBody
-    export type PostDepensesIdPayerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostDepensesIdPayerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostDepensesIdPayerMutationVariables = {id: string;data: PostDepensesIdPayerBody}
 
     /**
  * Permission : `depense.payer`. Exigences : RF-041, RF-045. RG-DEP-008, RG-DEP-011. Statut `validee` (409 sinon), au moins une pièce jointe reçue (422 `JUSTIFICATIF_REQUIS`), solde suffisant (422 `SOLDE_INSUFFISANT`). Mouvement `sortie` daté du jour dans la même transaction. `alerteSolde = true` si le solde passe sous `seuil_alerte_solde` (avertissement non bloquant, président notifié).
  * @summary Enregistrer le décaissement
  */
-export const usePostDepensesIdPayer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostDepensesIdPayer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDepensesIdPayer>>, TError,PostDepensesIdPayerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postDepensesIdPayer>>,
@@ -793,7 +794,7 @@ export const postDepensesIdAnnuler = async (id: string,
 
 export const getPostDepensesIdAnnulerMutationKey = () => ['postDepensesIdAnnuler'] as const;
 
-export const getPostDepensesIdAnnulerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostDepensesIdAnnulerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDepensesIdAnnuler>>, TError,PostDepensesIdAnnulerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postDepensesIdAnnuler>>, TError,PostDepensesIdAnnulerMutationVariables, TContext> => {
 
@@ -822,14 +823,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostDepensesIdAnnulerMutationResult = NonNullable<Awaited<ReturnType<typeof postDepensesIdAnnuler>>>
     export type PostDepensesIdAnnulerMutationBody = Motif
-    export type PostDepensesIdAnnulerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostDepensesIdAnnulerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostDepensesIdAnnulerMutationVariables = {id: string;data: Motif}
 
     /**
  * Permission : `depense.annuler`. RG-DEP-009. Depuis `soumise` ou `validee` seulement (409 sinon), motif obligatoire.
  * @summary Annuler une dépense non payée
  */
-export const usePostDepensesIdAnnuler = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostDepensesIdAnnuler = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDepensesIdAnnuler>>, TError,PostDepensesIdAnnulerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postDepensesIdAnnuler>>,
@@ -981,7 +982,7 @@ export const postCategoriesDepense = async (categorieDepense: NonReadonly<Catego
 
 export const getPostCategoriesDepenseMutationKey = () => ['postCategoriesDepense'] as const;
 
-export const getPostCategoriesDepenseMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostCategoriesDepenseMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCategoriesDepense>>, TError,PostCategoriesDepenseMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postCategoriesDepense>>, TError,PostCategoriesDepenseMutationVariables, TContext> => {
 
@@ -1010,14 +1011,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostCategoriesDepenseMutationResult = NonNullable<Awaited<ReturnType<typeof postCategoriesDepense>>>
     export type PostCategoriesDepenseMutationBody = NonReadonly<CategorieDepense>
-    export type PostCategoriesDepenseMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostCategoriesDepenseMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostCategoriesDepenseMutationVariables = {data: NonReadonly<CategorieDepense>}
 
     /**
  * Permission : `association.modifier`.
  * @summary Créer une catégorie de dépense
  */
-export const usePostCategoriesDepense = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostCategoriesDepense = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCategoriesDepense>>, TError,PostCategoriesDepenseMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postCategoriesDepense>>,
@@ -1057,7 +1058,7 @@ export const patchCategoriesDepenseId = async (id: string,
 
 export const getPatchCategoriesDepenseIdMutationKey = () => ['patchCategoriesDepenseId'] as const;
 
-export const getPatchCategoriesDepenseIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPatchCategoriesDepenseIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchCategoriesDepenseId>>, TError,PatchCategoriesDepenseIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof patchCategoriesDepenseId>>, TError,PatchCategoriesDepenseIdMutationVariables, TContext> => {
 
@@ -1086,14 +1087,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PatchCategoriesDepenseIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchCategoriesDepenseId>>>
     export type PatchCategoriesDepenseIdMutationBody = NonReadonly<CategorieDepense>
-    export type PatchCategoriesDepenseIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PatchCategoriesDepenseIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PatchCategoriesDepenseIdMutationVariables = {id: string;data: NonReadonly<CategorieDepense>}
 
     /**
  * Permission : `association.modifier`.
  * @summary Modifier une catégorie de dépense
  */
-export const usePatchCategoriesDepenseId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePatchCategoriesDepenseId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchCategoriesDepenseId>>, TError,PatchCategoriesDepenseIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof patchCategoriesDepenseId>>,

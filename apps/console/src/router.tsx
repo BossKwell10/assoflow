@@ -1,4 +1,4 @@
-import type { Permission } from '@assoflow/contracts';
+import type { Permission, PermissionPlateforme } from '@assoflow/contracts';
 import { Alert, Button, Center, Loader, Stack } from '@mantine/core';
 import {
   createRootRoute,
@@ -10,9 +10,21 @@ import {
   type RouteComponent,
 } from '@tanstack/react-router';
 import { ExigerPermission } from './auth/AccesRefuse';
-import { ExigerEspaceAssociation, ExigerSession } from './auth/Gardes';
+import { ExigerEspaceAssociation, ExigerEspacePlateforme, ExigerSession } from './auth/Gardes';
+import { ExigerPermissionPlateforme } from './auth/plateforme';
 import { t } from './i18n';
 import { Coquille } from './layout/Coquille';
+import { CoquillePlateforme } from './layout/CoquillePlateforme';
+import { validerRechercheAudit } from './features/audit/recherche';
+import { validerRechercheDocuments } from './features/documents/recherche';
+import {
+  validerRechercheAssociationsPf,
+  validerRechercheDemandesPf,
+  validerRecherchePagine,
+  validerRechercheSynchronisationsPf,
+  validerRechercheTicketsPf,
+  validerRechercheUtilisateursPf,
+} from './features/plateforme/recherche';
 import { validerRechercheCampagnes, validerRechercheEcheances } from './features/cotisations/recherche';
 import { validerRechercheFamilles, validerRechercheMembres } from './features/membres/recherche';
 import { validerRechercheCommunication } from './features/communication/recherche';
@@ -30,6 +42,19 @@ function protege(permission: Permission | readonly Permission[], Composant: Rout
     <ExigerPermission permission={permission}>
       <Composant />
     </ExigerPermission>
+  );
+  return Protege;
+}
+
+/** Écran de l'espace plateforme chargé à la demande et protégé par permission plateforme (docs/08 §4.2). */
+function protegePf(
+  permission: PermissionPlateforme | readonly PermissionPlateforme[],
+  Composant: RouteComponent,
+): RouteComponent {
+  const Protege = () => (
+    <ExigerPermissionPlateforme permission={permission}>
+      <Composant />
+    </ExigerPermissionPlateforme>
   );
   return Protege;
 }
@@ -106,7 +131,6 @@ const espace = createRoute({
 
 const ecrans: { path: string; titre: string; sprint: string; permission: Permission | Permission[] }[] = [
   { path: '/projets', titre: t('menu.projets'), sprint: 'phase 2', permission: 'projet.lire' },
-  { path: '/rapports', titre: t('menu.rapports'), sprint: 'sprint 7', permission: 'rapport.lire' },
 ];
 
 /** Route de l'espace association protégée par permission ; le composant est chargé à la demande. */
@@ -227,6 +251,88 @@ const anciennesDepenses = createRoute({
   },
 });
 
+// --- Rapports (A24), audit (A26), documents (A23), aide (A34) : sprint 7
+const audit = createRoute({
+  getParentRoute: () => espace,
+  path: '/audit',
+  validateSearch: validerRechercheAudit,
+  component: protege(
+    'audit.lire',
+    lazyRouteComponent(() => import('./features/audit/Audit'), 'Audit'),
+  ),
+});
+const documents = createRoute({
+  getParentRoute: () => espace,
+  path: '/documents',
+  validateSearch: validerRechercheDocuments,
+  component: protege(
+    'document.lire',
+    lazyRouteComponent(() => import('./features/documents/Documents'), 'Documents'),
+  ),
+});
+// A34 : ouverte à tous les utilisateurs de l'association (docs/08 §4.1).
+const aide = createRoute({
+  getParentRoute: () => espace,
+  path: '/aide',
+  component: lazyRouteComponent(() => import('./features/aide/Aide'), 'Aide'),
+});
+
+// --- Espace plateforme (P1 à P9, P11 à P13) : sprint 7 ; P10 (accès support) hors périmètre
+const plateforme = createRoute({
+  getParentRoute: () => racine,
+  id: 'plateforme',
+  component: () => (
+    <ExigerEspacePlateforme>
+      <CoquillePlateforme />
+    </ExigerEspacePlateforme>
+  ),
+});
+const ecranPf = <P extends string>(
+  path: P,
+  permission: PermissionPlateforme | PermissionPlateforme[],
+  composant: RouteComponent,
+  validateSearch?: (s: Record<string, unknown>) => object,
+) =>
+  createRoute({
+    getParentRoute: () => plateforme,
+    path,
+    ...(validateSearch ? { validateSearch } : {}),
+    component: protegePf(permission, composant),
+  });
+type EcransPlateforme = typeof import('./features/plateforme/index');
+const lazyPf = (nom: keyof EcransPlateforme) =>
+  lazyRouteComponent(() => import('./features/plateforme/index'), nom);
+
+const routesPlateforme = [
+  ecranPf('/plateforme', 'pf.statistiques.lire', lazyPf('TableauDeBordPlateforme')),
+  ecranPf(
+    '/plateforme/associations',
+    'pf.associations.gerer',
+    lazyPf('Associations'),
+    validerRechercheAssociationsPf,
+  ),
+  ecranPf('/plateforme/associations/nouvelle', 'pf.associations.gerer', lazyPf('CreationAssociation')),
+  ecranPf('/plateforme/associations/$id', 'pf.associations.gerer', lazyPf('FicheAssociation')),
+  ecranPf('/plateforme/demandes', 'pf.demandes.traiter', lazyPf('Demandes'), validerRechercheDemandesPf),
+  ecranPf(
+    '/plateforme/utilisateurs',
+    'pf.utilisateurs.gerer',
+    lazyPf('Utilisateurs'),
+    validerRechercheUtilisateursPf,
+  ),
+  ecranPf(
+    '/plateforme/synchronisations',
+    'pf.statistiques.lire',
+    lazyPf('Synchronisations'),
+    validerRechercheSynchronisationsPf,
+  ),
+  ecranPf('/plateforme/sms', 'pf.statistiques.lire', lazyPf('Sms')),
+  ecranPf('/plateforme/tickets', 'pf.support.acceder', lazyPf('Tickets'), validerRechercheTicketsPf),
+  ecranPf('/plateforme/parametres', 'pf.parametres.gerer', lazyPf('ParametresPlateforme')),
+  ecranPf('/plateforme/modeles', 'pf.parametres.gerer', lazyPf('ModelesGlobaux')),
+  ecranPf('/plateforme/audit', 'pf.audit.lire', lazyPf('AuditPlateforme'), validerRecherchePagine),
+];
+
 export const routeTree = racine.addChildren([
   connexion,
   motDePasseOublie,
@@ -238,9 +344,17 @@ export const routeTree = racine.addChildren([
       path: '/',
       component: protege(
         'rapport.lire',
-        lazyRouteComponent(() => import('./routes/TableauDeBord'), 'TableauDeBord'),
+        lazyRouteComponent(() => import('./features/rapports/TableauDeBord'), 'TableauDeBord'),
       ),
     }),
+    ecran(
+      '/rapports',
+      'rapport.lire',
+      lazyRouteComponent(() => import('./features/rapports/Rapports'), 'Rapports'),
+    ),
+    audit,
+    documents,
+    aide,
     membres,
     familles,
     ecran(
@@ -360,6 +474,7 @@ export const routeTree = racine.addChildren([
       ),
     }),
   ]),
+  plateforme.addChildren(routesPlateforme),
 ]);
 
 export const creerRouteur = () => createRouter({ routeTree, defaultPendingComponent: Attente });

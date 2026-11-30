@@ -14,4 +14,5 @@ export const DemandeRapportFormat = {
   xlsx: 'xlsx',
   csv: 'csv',
   zip: 'zip',
+  jsonl: 'jsonl',
 } as const;

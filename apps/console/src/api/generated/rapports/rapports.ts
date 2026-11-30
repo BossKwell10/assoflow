@@ -39,7 +39,8 @@ import type {
   PageLigneJournalPublic,
   Recouvrement,
   TableauDeBord,
-  Tache
+  Tache,
+  TenantSuspenduResponse
 } from '../modeles';
 
 import { clientApi } from '../../client';
@@ -105,7 +106,7 @@ export const getGetTableauDeBordUrl = (params?: GetTableauDeBordParams,) => {
 }
 
 /**
- * Permission : `rapport.lire`. Exigences : RF-070, RF-ADM-001, RF-ADM-002, RF-ADM-004.
+ * Permission : `rapport.lire`. Exigences : RF-070, RF-ADM-001, RF-ADM-002, RF-ADM-004. RG-RAP-001. Sans `exerciceId` : l'exercice ouvert couvrant aujourd'hui, sinon le dernier ouvert, sinon le dernier. `exerciceId` inconnu → 422 `REFERENCE_INVALIDE` ; aucun exercice → 404.
  * @summary Tableau de bord
  */
 export const getTableauDeBord = async (params?: GetTableauDeBordParams, options?: Parameters<typeof clientApi>[1]): Promise<TableauDeBord> => {
@@ -130,7 +131,7 @@ export const getGetTableauDeBordQueryKey = (params?: GetTableauDeBordParams,) =>
     }
 
 
-export const getGetTableauDeBordQueryOptions = <TData = Awaited<ReturnType<typeof getTableauDeBord>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(params?: GetTableauDeBordParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTableauDeBord>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
+export const getGetTableauDeBordQueryOptions = <TData = Awaited<ReturnType<typeof getTableauDeBord>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>>(params?: GetTableauDeBordParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTableauDeBord>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -149,14 +150,14 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type GetTableauDeBordQueryResult = NonNullable<Awaited<ReturnType<typeof getTableauDeBord>>>
-export type GetTableauDeBordQueryError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>
+export type GetTableauDeBordQueryError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
 
 
 /**
- * Permission : `rapport.lire`. Exigences : RF-070, RF-ADM-001, RF-ADM-002, RF-ADM-004.
+ * Permission : `rapport.lire`. Exigences : RF-070, RF-ADM-001, RF-ADM-002, RF-ADM-004. RG-RAP-001. Sans `exerciceId` : l'exercice ouvert couvrant aujourd'hui, sinon le dernier ouvert, sinon le dernier. `exerciceId` inconnu → 422 `REFERENCE_INVALIDE` ; aucun exercice → 404.
  * @summary Tableau de bord
  */
-export function useGetTableauDeBord<TData = Awaited<ReturnType<typeof getTableauDeBord>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
+export function useGetTableauDeBord<TData = Awaited<ReturnType<typeof getTableauDeBord>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>>(
  params: undefined |  GetTableauDeBordParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTableauDeBord>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getTableauDeBord>>,
@@ -167,10 +168,10 @@ export function useGetTableauDeBord<TData = Awaited<ReturnType<typeof getTableau
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `rapport.lire`. Exigences : RF-070, RF-ADM-001, RF-ADM-002, RF-ADM-004.
+ * Permission : `rapport.lire`. Exigences : RF-070, RF-ADM-001, RF-ADM-002, RF-ADM-004. RG-RAP-001. Sans `exerciceId` : l'exercice ouvert couvrant aujourd'hui, sinon le dernier ouvert, sinon le dernier. `exerciceId` inconnu → 422 `REFERENCE_INVALIDE` ; aucun exercice → 404.
  * @summary Tableau de bord
  */
-export function useGetTableauDeBord<TData = Awaited<ReturnType<typeof getTableauDeBord>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
+export function useGetTableauDeBord<TData = Awaited<ReturnType<typeof getTableauDeBord>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>>(
  params?: GetTableauDeBordParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTableauDeBord>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getTableauDeBord>>,
@@ -181,18 +182,18 @@ export function useGetTableauDeBord<TData = Awaited<ReturnType<typeof getTableau
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `rapport.lire`. Exigences : RF-070, RF-ADM-001, RF-ADM-002, RF-ADM-004.
+ * Permission : `rapport.lire`. Exigences : RF-070, RF-ADM-001, RF-ADM-002, RF-ADM-004. RG-RAP-001. Sans `exerciceId` : l'exercice ouvert couvrant aujourd'hui, sinon le dernier ouvert, sinon le dernier. `exerciceId` inconnu → 422 `REFERENCE_INVALIDE` ; aucun exercice → 404.
  * @summary Tableau de bord
  */
-export function useGetTableauDeBord<TData = Awaited<ReturnType<typeof getTableauDeBord>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
+export function useGetTableauDeBord<TData = Awaited<ReturnType<typeof getTableauDeBord>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>>(
  params?: GetTableauDeBordParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTableauDeBord>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `rapport.lire`. Exigences : RF-070, RF-ADM-001, RF-ADM-002, RF-ADM-004.
+ * Permission : `rapport.lire`. Exigences : RF-070, RF-ADM-001, RF-ADM-002, RF-ADM-004. RG-RAP-001. Sans `exerciceId` : l'exercice ouvert couvrant aujourd'hui, sinon le dernier ouvert, sinon le dernier. `exerciceId` inconnu → 422 `REFERENCE_INVALIDE` ; aucun exercice → 404.
  * @summary Tableau de bord
  */
-export function useGetTableauDeBord<TData = Awaited<ReturnType<typeof getTableauDeBord>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
+export function useGetTableauDeBord<TData = Awaited<ReturnType<typeof getTableauDeBord>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>>(
  params?: GetTableauDeBordParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getTableauDeBord>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
@@ -225,7 +226,7 @@ export const getGetRapportsRecouvrementUrl = (params?: GetRapportsRecouvrementPa
 }
 
 /**
- * Permission : `rapport.lire`. Exigences : RF-075.
+ * Permission : `rapport.lire`. Exigences : RF-075. RG-RAP-002. Période par défaut (bornes absentes) : celle de l'exercice courant. `du` postérieur à `au` → 422 `VALIDATION` (`erreurs[0].code = PERIODE_INVALIDE`).
  * @summary Statistiques de recouvrement
  */
 export const getRapportsRecouvrement = async (params?: GetRapportsRecouvrementParams, options?: Parameters<typeof clientApi>[1]): Promise<Recouvrement> => {
@@ -250,7 +251,7 @@ export const getGetRapportsRecouvrementQueryKey = (params?: GetRapportsRecouvrem
     }
 
 
-export const getGetRapportsRecouvrementQueryOptions = <TData = Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(params?: GetRapportsRecouvrementParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
+export const getGetRapportsRecouvrementQueryOptions = <TData = Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>>(params?: GetRapportsRecouvrementParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -269,14 +270,14 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type GetRapportsRecouvrementQueryResult = NonNullable<Awaited<ReturnType<typeof getRapportsRecouvrement>>>
-export type GetRapportsRecouvrementQueryError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>
+export type GetRapportsRecouvrementQueryError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
 
 
 /**
- * Permission : `rapport.lire`. Exigences : RF-075.
+ * Permission : `rapport.lire`. Exigences : RF-075. RG-RAP-002. Période par défaut (bornes absentes) : celle de l'exercice courant. `du` postérieur à `au` → 422 `VALIDATION` (`erreurs[0].code = PERIODE_INVALIDE`).
  * @summary Statistiques de recouvrement
  */
-export function useGetRapportsRecouvrement<TData = Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
+export function useGetRapportsRecouvrement<TData = Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>>(
  params: undefined |  GetRapportsRecouvrementParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getRapportsRecouvrement>>,
@@ -287,10 +288,10 @@ export function useGetRapportsRecouvrement<TData = Awaited<ReturnType<typeof get
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `rapport.lire`. Exigences : RF-075.
+ * Permission : `rapport.lire`. Exigences : RF-075. RG-RAP-002. Période par défaut (bornes absentes) : celle de l'exercice courant. `du` postérieur à `au` → 422 `VALIDATION` (`erreurs[0].code = PERIODE_INVALIDE`).
  * @summary Statistiques de recouvrement
  */
-export function useGetRapportsRecouvrement<TData = Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
+export function useGetRapportsRecouvrement<TData = Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>>(
  params?: GetRapportsRecouvrementParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getRapportsRecouvrement>>,
@@ -301,18 +302,18 @@ export function useGetRapportsRecouvrement<TData = Awaited<ReturnType<typeof get
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `rapport.lire`. Exigences : RF-075.
+ * Permission : `rapport.lire`. Exigences : RF-075. RG-RAP-002. Période par défaut (bornes absentes) : celle de l'exercice courant. `du` postérieur à `au` → 422 `VALIDATION` (`erreurs[0].code = PERIODE_INVALIDE`).
  * @summary Statistiques de recouvrement
  */
-export function useGetRapportsRecouvrement<TData = Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
+export function useGetRapportsRecouvrement<TData = Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>>(
  params?: GetRapportsRecouvrementParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `rapport.lire`. Exigences : RF-075.
+ * Permission : `rapport.lire`. Exigences : RF-075. RG-RAP-002. Période par défaut (bornes absentes) : celle de l'exercice courant. `du` postérieur à `au` → 422 `VALIDATION` (`erreurs[0].code = PERIODE_INVALIDE`).
  * @summary Statistiques de recouvrement
  */
-export function useGetRapportsRecouvrement<TData = Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
+export function useGetRapportsRecouvrement<TData = Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>>(
  params?: GetRapportsRecouvrementParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRapportsRecouvrement>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
@@ -338,7 +339,7 @@ export const getPostRapportsUrl = () => {
 }
 
 /**
- * Permission : `rapport.exporter`. Exigences : RF-039, RF-071, RF-072, RF-073, RF-ADM-042. Sprint 4 : `export_cotisants` (format `xlsx`, paramètres `campagneId` ou `exerciceId`, sinon toutes les échéances) ; les autres types répondent 422 `VALIDATION` (`NON_DISPONIBLE`) jusqu'aux sprints suivants. Une fois la tâche `terminee`, `resultat.url` (lecture présignée de 5 min) et `resultat.nomFichier` sont fournis par `GET /taches/{id}`.
+ * Exigences : RF-039, RF-071, RF-072, RF-073, RF-ADM-042. Types disponibles, formats et permissions : `export_cotisants` (xlsx ; `rapport.exporter` ; paramètres `campagneId` ou `exerciceId`, sinon toutes les échéances), `rapport_financier` (pdf ou xlsx ; `rapport.exporter` ; `exerciceId` ou `debut` + `fin` obligatoires, sinon 422 `VALIDATION` `PERIODE_REQUISE`), `export_membres` (xlsx ou csv ; `rapport.exporter` et `membre.lire`), `export_audit` (csv ou jsonl ; `audit.exporter` ; `debut`/`fin` facultatifs). Autres types ou formats → 422 `VALIDATION` (`NON_DISPONIBLE`) ; `debut` postérieur à `fin` → 422 (`PERIODE_INVALIDE`) ; campagne ou exercice inconnu → 422 `REFERENCE_INVALIDE`. Une fois la tâche `terminee`, `GET /taches/{id}` fournit `resultat` : `nomFichier`, `url` (lecture présignée de 5 min), `lignes` (exports), et pour le rapport financier `debut`, `fin`, `totaux` {ouverture, entrees, sorties, cloture}, `depenses` et `annulations` (nombres de lignes). Après la purge (7 jours), `resultat.expire = true` et plus d'`url`.
  * @summary Demander un rapport ou un export
  */
 export const postRapports = async (demandeRapport: DemandeRapport, options?: Parameters<typeof clientApi>[1]): Promise<Tache> => {
@@ -358,7 +359,7 @@ export const postRapports = async (demandeRapport: DemandeRapport, options?: Par
 
 export const getPostRapportsMutationKey = () => ['postRapports'] as const;
 
-export const getPostRapportsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostRapportsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postRapports>>, TError,PostRapportsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postRapports>>, TError,PostRapportsMutationVariables, TContext> => {
 
@@ -387,14 +388,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostRapportsMutationResult = NonNullable<Awaited<ReturnType<typeof postRapports>>>
     export type PostRapportsMutationBody = DemandeRapport
-    export type PostRapportsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostRapportsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostRapportsMutationVariables = {data: DemandeRapport}
 
     /**
- * Permission : `rapport.exporter`. Exigences : RF-039, RF-071, RF-072, RF-073, RF-ADM-042. Sprint 4 : `export_cotisants` (format `xlsx`, paramètres `campagneId` ou `exerciceId`, sinon toutes les échéances) ; les autres types répondent 422 `VALIDATION` (`NON_DISPONIBLE`) jusqu'aux sprints suivants. Une fois la tâche `terminee`, `resultat.url` (lecture présignée de 5 min) et `resultat.nomFichier` sont fournis par `GET /taches/{id}`.
+ * Exigences : RF-039, RF-071, RF-072, RF-073, RF-ADM-042. Types disponibles, formats et permissions : `export_cotisants` (xlsx ; `rapport.exporter` ; paramètres `campagneId` ou `exerciceId`, sinon toutes les échéances), `rapport_financier` (pdf ou xlsx ; `rapport.exporter` ; `exerciceId` ou `debut` + `fin` obligatoires, sinon 422 `VALIDATION` `PERIODE_REQUISE`), `export_membres` (xlsx ou csv ; `rapport.exporter` et `membre.lire`), `export_audit` (csv ou jsonl ; `audit.exporter` ; `debut`/`fin` facultatifs). Autres types ou formats → 422 `VALIDATION` (`NON_DISPONIBLE`) ; `debut` postérieur à `fin` → 422 (`PERIODE_INVALIDE`) ; campagne ou exercice inconnu → 422 `REFERENCE_INVALIDE`. Une fois la tâche `terminee`, `GET /taches/{id}` fournit `resultat` : `nomFichier`, `url` (lecture présignée de 5 min), `lignes` (exports), et pour le rapport financier `debut`, `fin`, `totaux` {ouverture, entrees, sorties, cloture}, `depenses` et `annulations` (nombres de lignes). Après la purge (7 jours), `resultat.expire = true` et plus d'`url`.
  * @summary Demander un rapport ou un export
  */
-export const usePostRapports = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostRapports = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postRapports>>, TError,PostRapportsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postRapports>>,
@@ -433,7 +434,7 @@ export const postProjetsIdRapport = async (id: string, options?: Parameters<type
 
 export const getPostProjetsIdRapportMutationKey = () => ['postProjetsIdRapport'] as const;
 
-export const getPostProjetsIdRapportMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostProjetsIdRapportMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postProjetsIdRapport>>, TError,PostProjetsIdRapportMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postProjetsIdRapport>>, TError,PostProjetsIdRapportMutationVariables, TContext> => {
 
@@ -462,14 +463,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostProjetsIdRapportMutationResult = NonNullable<Awaited<ReturnType<typeof postProjetsIdRapport>>>
 
-    export type PostProjetsIdRapportMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostProjetsIdRapportMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostProjetsIdRapportMutationVariables = {id: string}
 
     /**
  * Permission : `projet.lire`. Exigences : RF-055.
  * @summary Rapport de projet PDF
  */
-export const usePostProjetsIdRapport = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostProjetsIdRapport = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postProjetsIdRapport>>, TError,PostProjetsIdRapportMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postProjetsIdRapport>>,
@@ -828,7 +829,7 @@ export const getGetAuditUrl = (params?: GetAuditParams,) => {
 }
 
 /**
- * Permission : `audit.lire`. Exigences : RF-ADM-040, RF-ADM-041, RF-ADM-044.
+ * Permission : `audit.lire`. Exigences : RF-ADM-040, RF-ADM-041, RF-ADM-044. Chaîne de l'association active, du plus récent au plus ancien. `action` avec un point (`depense.payee`) = action exacte ; sans point (`depense`) = préfixe (toutes les actions `depense.*`). Filtre ou curseur invalide → 422 `VALIDATION`.
  * @summary Journal d'audit
  */
 export const getAudit = async (params?: GetAuditParams, options?: Parameters<typeof clientApi>[1]): Promise<PageEntreeAudit> => {
@@ -853,7 +854,7 @@ export const getGetAuditQueryKey = (params?: GetAuditParams,) => {
     }
 
 
-export const getGetAuditQueryOptions = <TData = Awaited<ReturnType<typeof getAudit>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(params?: GetAuditParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAudit>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
+export const getGetAuditQueryOptions = <TData = Awaited<ReturnType<typeof getAudit>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>>(params?: GetAuditParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAudit>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
@@ -872,14 +873,14 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 }
 
 export type GetAuditQueryResult = NonNullable<Awaited<ReturnType<typeof getAudit>>>
-export type GetAuditQueryError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>
+export type GetAuditQueryError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
 
 
 /**
- * Permission : `audit.lire`. Exigences : RF-ADM-040, RF-ADM-041, RF-ADM-044.
+ * Permission : `audit.lire`. Exigences : RF-ADM-040, RF-ADM-041, RF-ADM-044. Chaîne de l'association active, du plus récent au plus ancien. `action` avec un point (`depense.payee`) = action exacte ; sans point (`depense`) = préfixe (toutes les actions `depense.*`). Filtre ou curseur invalide → 422 `VALIDATION`.
  * @summary Journal d'audit
  */
-export function useGetAudit<TData = Awaited<ReturnType<typeof getAudit>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
+export function useGetAudit<TData = Awaited<ReturnType<typeof getAudit>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>>(
  params: undefined |  GetAuditParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAudit>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof getAudit>>,
@@ -890,10 +891,10 @@ export function useGetAudit<TData = Awaited<ReturnType<typeof getAudit>>, TError
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `audit.lire`. Exigences : RF-ADM-040, RF-ADM-041, RF-ADM-044.
+ * Permission : `audit.lire`. Exigences : RF-ADM-040, RF-ADM-041, RF-ADM-044. Chaîne de l'association active, du plus récent au plus ancien. `action` avec un point (`depense.payee`) = action exacte ; sans point (`depense`) = préfixe (toutes les actions `depense.*`). Filtre ou curseur invalide → 422 `VALIDATION`.
  * @summary Journal d'audit
  */
-export function useGetAudit<TData = Awaited<ReturnType<typeof getAudit>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
+export function useGetAudit<TData = Awaited<ReturnType<typeof getAudit>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>>(
  params?: GetAuditParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAudit>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof getAudit>>,
@@ -904,18 +905,18 @@ export function useGetAudit<TData = Awaited<ReturnType<typeof getAudit>>, TError
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `audit.lire`. Exigences : RF-ADM-040, RF-ADM-041, RF-ADM-044.
+ * Permission : `audit.lire`. Exigences : RF-ADM-040, RF-ADM-041, RF-ADM-044. Chaîne de l'association active, du plus récent au plus ancien. `action` avec un point (`depense.payee`) = action exacte ; sans point (`depense`) = préfixe (toutes les actions `depense.*`). Filtre ou curseur invalide → 422 `VALIDATION`.
  * @summary Journal d'audit
  */
-export function useGetAudit<TData = Awaited<ReturnType<typeof getAudit>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
+export function useGetAudit<TData = Awaited<ReturnType<typeof getAudit>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>>(
  params?: GetAuditParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAudit>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `audit.lire`. Exigences : RF-ADM-040, RF-ADM-041, RF-ADM-044.
+ * Permission : `audit.lire`. Exigences : RF-ADM-040, RF-ADM-041, RF-ADM-044. Chaîne de l'association active, du plus récent au plus ancien. `action` avec un point (`depense.payee`) = action exacte ; sans point (`depense`) = préfixe (toutes les actions `depense.*`). Filtre ou curseur invalide → 422 `VALIDATION`.
  * @summary Journal d'audit
  */
-export function useGetAudit<TData = Awaited<ReturnType<typeof getAudit>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
+export function useGetAudit<TData = Awaited<ReturnType<typeof getAudit>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>>(
  params?: GetAuditParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAudit>>, TError, TData>>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {

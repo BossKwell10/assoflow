@@ -1,5 +1,5 @@
 import { Alert, Button, Loader, Stack, Text, UnstyledButton } from '@mantine/core';
-import { useRouter, useSearch } from '@tanstack/react-router';
+import { Link, useRouter, useSearch } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import { useSession } from '../../auth/SessionProvider';
 import { t } from '../../i18n';
@@ -81,6 +81,11 @@ export function ChoixAssociation() {
             </li>
           ))}
         </Stack>
+      )}
+      {utilisateur?.rolePlateforme && (
+        <Button component={Link} to="/plateforme" variant="light">
+          {t('entete.espacePlateforme')}
+        </Button>
       )}
       <Button variant="subtle" onClick={() => void deconnecter('volontaire')}>
         {t('entete.seDeconnecter')}

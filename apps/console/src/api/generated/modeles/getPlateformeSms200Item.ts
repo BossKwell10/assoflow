@@ -11,5 +11,11 @@ export type GetPlateformeSms200Item = {
   nom?: string;
   quota?: number;
   unites?: number;
-  tauxRemise?: number;
+  /**
+     * SMS remis ÷ SMS envoyés du mois (ratio de 0 à 1) ; null sans envoi
+     * @minimum 0
+     * @maximum 1
+     * @nullable
+     */
+  tauxRemise?: number | null;
 };

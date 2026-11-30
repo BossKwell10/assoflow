@@ -7,16 +7,25 @@
  */
 
 export type RecouvrementParCampagneItem = {
-  campagneId?: string;
-  libelle?: string;
+  campagneId: string;
+  libelle: string;
   /**
      * Montant en FCFA (XOF), entier
      * @minimum 0
      */
-  exigible?: number;
+  exigible: number;
   /**
      * Montant en FCFA (XOF), entier
      * @minimum 0
      */
-  recouvre?: number;
+  recouvre: number;
+  /**
+     * Ratio de 0 à 1 (recouvré ÷ exigible) ; null si rien n'est exigible
+     * @minimum 0
+     * @maximum 1
+     * @nullable
+     */
+  taux: number | null;
+  /** Échéances de la campagne en retard sur la période */
+  echeancesEnRetard: number;
 };

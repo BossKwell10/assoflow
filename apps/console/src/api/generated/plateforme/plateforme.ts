@@ -29,6 +29,7 @@ import type {
   AccesInvitation,
   AccesSupport,
   AssociationPlateforme,
+  ConflitResponse,
   CreationAssociation,
   DemandeAssociation,
   ErreurResponse,
@@ -377,7 +378,7 @@ export const getPostPlateformeAssociationsUrl = () => {
 }
 
 /**
- * Permission : `pf.associations.gerer`. Exigences : RF-SUP-001, RF-SUP-010. RG-ASS-001.
+ * Permission : `pf.associations.gerer`. Exigences : RF-SUP-001, RF-SUP-010. RG-ASS-001. `Idempotency-Key` facultative (128 caractères au plus) : rejouée avec le même contenu → même réponse ; avec un autre contenu → 409 `CONFLIT_IDEMPOTENCE`.
  * @summary Créer une association et son président
  */
 export const postPlateformeAssociations = async (creationAssociation: NonReadonly<CreationAssociation>, options?: Parameters<typeof clientApi>[1]): Promise<AssociationPlateforme> => {
@@ -397,7 +398,7 @@ export const postPlateformeAssociations = async (creationAssociation: NonReadonl
 
 export const getPostPlateformeAssociationsMutationKey = () => ['postPlateformeAssociations'] as const;
 
-export const getPostPlateformeAssociationsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostPlateformeAssociationsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeAssociations>>, TError,PostPlateformeAssociationsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPlateformeAssociations>>, TError,PostPlateformeAssociationsMutationVariables, TContext> => {
 
@@ -426,14 +427,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPlateformeAssociationsMutationResult = NonNullable<Awaited<ReturnType<typeof postPlateformeAssociations>>>
     export type PostPlateformeAssociationsMutationBody = NonReadonly<CreationAssociation>
-    export type PostPlateformeAssociationsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostPlateformeAssociationsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | ConflitResponse | InvalideResponse | ErreurResponse>
     export type PostPlateformeAssociationsMutationVariables = {data: NonReadonly<CreationAssociation>}
 
     /**
- * Permission : `pf.associations.gerer`. Exigences : RF-SUP-001, RF-SUP-010. RG-ASS-001.
+ * Permission : `pf.associations.gerer`. Exigences : RF-SUP-001, RF-SUP-010. RG-ASS-001. `Idempotency-Key` facultative (128 caractères au plus) : rejouée avec le même contenu → même réponse ; avec un autre contenu → 409 `CONFLIT_IDEMPOTENCE`.
  * @summary Créer une association et son président
  */
-export const usePostPlateformeAssociations = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostPlateformeAssociations = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeAssociations>>, TError,PostPlateformeAssociationsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPlateformeAssociations>>,
@@ -641,7 +642,7 @@ export const usePatchPlateformeAssociationsId = <TError = ErrorType<NonAuthentif
 }
 
 /**
- * Permission : `pf.associations.gerer`. Exigences : RF-SUP-002.
+ * Permission : `pf.associations.gerer`. Exigences : RF-SUP-002. RG-ASS-004 : l'association passe en lecture seule (écritures → 423 `TENANT_SUSPENDU`). Association non active → 409 `ETAT_INCOMPATIBLE`.
  * @summary Suspendre une association
  */
 export const postPlateformeAssociationsIdSuspendre = async (id: string,
@@ -662,7 +663,7 @@ export const postPlateformeAssociationsIdSuspendre = async (id: string,
 
 export const getPostPlateformeAssociationsIdSuspendreMutationKey = () => ['postPlateformeAssociationsIdSuspendre'] as const;
 
-export const getPostPlateformeAssociationsIdSuspendreMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostPlateformeAssociationsIdSuspendreMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeAssociationsIdSuspendre>>, TError,PostPlateformeAssociationsIdSuspendreMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPlateformeAssociationsIdSuspendre>>, TError,PostPlateformeAssociationsIdSuspendreMutationVariables, TContext> => {
 
@@ -691,14 +692,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPlateformeAssociationsIdSuspendreMutationResult = NonNullable<Awaited<ReturnType<typeof postPlateformeAssociationsIdSuspendre>>>
     export type PostPlateformeAssociationsIdSuspendreMutationBody = Motif
-    export type PostPlateformeAssociationsIdSuspendreMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostPlateformeAssociationsIdSuspendreMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>
     export type PostPlateformeAssociationsIdSuspendreMutationVariables = {id: string;data: Motif}
 
     /**
- * Permission : `pf.associations.gerer`. Exigences : RF-SUP-002.
+ * Permission : `pf.associations.gerer`. Exigences : RF-SUP-002. RG-ASS-004 : l'association passe en lecture seule (écritures → 423 `TENANT_SUSPENDU`). Association non active → 409 `ETAT_INCOMPATIBLE`.
  * @summary Suspendre une association
  */
-export const usePostPlateformeAssociationsIdSuspendre = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostPlateformeAssociationsIdSuspendre = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeAssociationsIdSuspendre>>, TError,PostPlateformeAssociationsIdSuspendreMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPlateformeAssociationsIdSuspendre>>,
@@ -717,7 +718,7 @@ export const usePostPlateformeAssociationsIdSuspendre = <TError = ErrorType<NonA
 }
 
 /**
- * Permission : `pf.associations.gerer`. Exigences : RF-SUP-002.
+ * Permission : `pf.associations.gerer`. Exigences : RF-SUP-002. Association non suspendue → 409 `ETAT_INCOMPATIBLE`.
  * @summary Reactiver une association
  */
 export const postPlateformeAssociationsIdReactiver = async (id: string,
@@ -738,7 +739,7 @@ export const postPlateformeAssociationsIdReactiver = async (id: string,
 
 export const getPostPlateformeAssociationsIdReactiverMutationKey = () => ['postPlateformeAssociationsIdReactiver'] as const;
 
-export const getPostPlateformeAssociationsIdReactiverMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostPlateformeAssociationsIdReactiverMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeAssociationsIdReactiver>>, TError,PostPlateformeAssociationsIdReactiverMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPlateformeAssociationsIdReactiver>>, TError,PostPlateformeAssociationsIdReactiverMutationVariables, TContext> => {
 
@@ -767,14 +768,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPlateformeAssociationsIdReactiverMutationResult = NonNullable<Awaited<ReturnType<typeof postPlateformeAssociationsIdReactiver>>>
     export type PostPlateformeAssociationsIdReactiverMutationBody = Motif
-    export type PostPlateformeAssociationsIdReactiverMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostPlateformeAssociationsIdReactiverMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>
     export type PostPlateformeAssociationsIdReactiverMutationVariables = {id: string;data: Motif}
 
     /**
- * Permission : `pf.associations.gerer`. Exigences : RF-SUP-002.
+ * Permission : `pf.associations.gerer`. Exigences : RF-SUP-002. Association non suspendue → 409 `ETAT_INCOMPATIBLE`.
  * @summary Reactiver une association
  */
-export const usePostPlateformeAssociationsIdReactiver = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostPlateformeAssociationsIdReactiver = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeAssociationsIdReactiver>>, TError,PostPlateformeAssociationsIdReactiverMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPlateformeAssociationsIdReactiver>>,
@@ -793,7 +794,7 @@ export const usePostPlateformeAssociationsIdReactiver = <TError = ErrorType<NonA
 }
 
 /**
- * Permission : `pf.associations.gerer`. Exigences : RF-SUP-002, RF-015.
+ * Permission : `pf.associations.gerer`. Exigences : RF-SUP-002, RF-015. Association déjà archivée → 409 `ETAT_INCOMPATIBLE`.
  * @summary Archiver une association
  */
 export const postPlateformeAssociationsIdArchiver = async (id: string,
@@ -814,7 +815,7 @@ export const postPlateformeAssociationsIdArchiver = async (id: string,
 
 export const getPostPlateformeAssociationsIdArchiverMutationKey = () => ['postPlateformeAssociationsIdArchiver'] as const;
 
-export const getPostPlateformeAssociationsIdArchiverMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostPlateformeAssociationsIdArchiverMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeAssociationsIdArchiver>>, TError,PostPlateformeAssociationsIdArchiverMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPlateformeAssociationsIdArchiver>>, TError,PostPlateformeAssociationsIdArchiverMutationVariables, TContext> => {
 
@@ -843,14 +844,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPlateformeAssociationsIdArchiverMutationResult = NonNullable<Awaited<ReturnType<typeof postPlateformeAssociationsIdArchiver>>>
     export type PostPlateformeAssociationsIdArchiverMutationBody = Motif
-    export type PostPlateformeAssociationsIdArchiverMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostPlateformeAssociationsIdArchiverMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>
     export type PostPlateformeAssociationsIdArchiverMutationVariables = {id: string;data: Motif}
 
     /**
- * Permission : `pf.associations.gerer`. Exigences : RF-SUP-002, RF-015.
+ * Permission : `pf.associations.gerer`. Exigences : RF-SUP-002, RF-015. Association déjà archivée → 409 `ETAT_INCOMPATIBLE`.
  * @summary Archiver une association
  */
-export const usePostPlateformeAssociationsIdArchiver = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostPlateformeAssociationsIdArchiver = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeAssociationsIdArchiver>>, TError,PostPlateformeAssociationsIdArchiverMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPlateformeAssociationsIdArchiver>>,
@@ -1110,7 +1111,7 @@ export const getPostPlateformeAssociationsIdAdministrateursUrl = (id: string,) =
 }
 
 /**
- * Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-010.
+ * Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-010. Association archivée → 409 `ETAT_INCOMPATIBLE` ; même `Idempotency-Key` avec un autre contenu → 409 `CONFLIT_IDEMPOTENCE`.
  * @summary Nommer un administrateur
  */
 export const postPlateformeAssociationsIdAdministrateurs = async (id: string,
@@ -1131,7 +1132,7 @@ export const postPlateformeAssociationsIdAdministrateurs = async (id: string,
 
 export const getPostPlateformeAssociationsIdAdministrateursMutationKey = () => ['postPlateformeAssociationsIdAdministrateurs'] as const;
 
-export const getPostPlateformeAssociationsIdAdministrateursMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostPlateformeAssociationsIdAdministrateursMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeAssociationsIdAdministrateurs>>, TError,PostPlateformeAssociationsIdAdministrateursMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPlateformeAssociationsIdAdministrateurs>>, TError,PostPlateformeAssociationsIdAdministrateursMutationVariables, TContext> => {
 
@@ -1160,14 +1161,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPlateformeAssociationsIdAdministrateursMutationResult = NonNullable<Awaited<ReturnType<typeof postPlateformeAssociationsIdAdministrateurs>>>
     export type PostPlateformeAssociationsIdAdministrateursMutationBody = AccesInvitation
-    export type PostPlateformeAssociationsIdAdministrateursMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostPlateformeAssociationsIdAdministrateursMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>
     export type PostPlateformeAssociationsIdAdministrateursMutationVariables = {id: string;data: AccesInvitation}
 
     /**
- * Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-010.
+ * Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-010. Association archivée → 409 `ETAT_INCOMPATIBLE` ; même `Idempotency-Key` avec un autre contenu → 409 `CONFLIT_IDEMPOTENCE`.
  * @summary Nommer un administrateur
  */
-export const usePostPlateformeAssociationsIdAdministrateurs = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostPlateformeAssociationsIdAdministrateurs = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeAssociationsIdAdministrateurs>>, TError,PostPlateformeAssociationsIdAdministrateursMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPlateformeAssociationsIdAdministrateurs>>,
@@ -1306,7 +1307,7 @@ export const getPostPlateformeDemandesIdValiderUrl = (id: string,) => {
 }
 
 /**
- * Permission : `pf.demandes.traiter`. Exigences : RF-SUP-014.
+ * Permission : `pf.demandes.traiter`. Exigences : RF-SUP-014. Crée l'association et son président ; `associationId` de la demande est alors renseigné. Demande déjà traitée ou en cours de validation → 409 `ETAT_INCOMPATIBLE`.
  * @summary Valider une demande (crée le tenant)
  */
 export const postPlateformeDemandesIdValider = async (id: string, options?: Parameters<typeof clientApi>[1]): Promise<AssociationPlateforme> => {
@@ -1326,7 +1327,7 @@ export const postPlateformeDemandesIdValider = async (id: string, options?: Para
 
 export const getPostPlateformeDemandesIdValiderMutationKey = () => ['postPlateformeDemandesIdValider'] as const;
 
-export const getPostPlateformeDemandesIdValiderMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostPlateformeDemandesIdValiderMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeDemandesIdValider>>, TError,PostPlateformeDemandesIdValiderMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPlateformeDemandesIdValider>>, TError,PostPlateformeDemandesIdValiderMutationVariables, TContext> => {
 
@@ -1355,14 +1356,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPlateformeDemandesIdValiderMutationResult = NonNullable<Awaited<ReturnType<typeof postPlateformeDemandesIdValider>>>
 
-    export type PostPlateformeDemandesIdValiderMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostPlateformeDemandesIdValiderMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>
     export type PostPlateformeDemandesIdValiderMutationVariables = {id: string}
 
     /**
- * Permission : `pf.demandes.traiter`. Exigences : RF-SUP-014.
+ * Permission : `pf.demandes.traiter`. Exigences : RF-SUP-014. Crée l'association et son président ; `associationId` de la demande est alors renseigné. Demande déjà traitée ou en cours de validation → 409 `ETAT_INCOMPATIBLE`.
  * @summary Valider une demande (crée le tenant)
  */
-export const usePostPlateformeDemandesIdValider = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostPlateformeDemandesIdValider = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeDemandesIdValider>>, TError,PostPlateformeDemandesIdValiderMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPlateformeDemandesIdValider>>,
@@ -1381,7 +1382,7 @@ export const usePostPlateformeDemandesIdValider = <TError = ErrorType<NonAuthent
 }
 
 /**
- * Permission : `pf.demandes.traiter`. Exigences : RF-SUP-014.
+ * Permission : `pf.demandes.traiter`. Exigences : RF-SUP-014. Demande déjà traitée → 409 `ETAT_INCOMPATIBLE`.
  * @summary Rejeter une demande
  */
 export const postPlateformeDemandesIdRejeter = async (id: string,
@@ -1402,7 +1403,7 @@ export const postPlateformeDemandesIdRejeter = async (id: string,
 
 export const getPostPlateformeDemandesIdRejeterMutationKey = () => ['postPlateformeDemandesIdRejeter'] as const;
 
-export const getPostPlateformeDemandesIdRejeterMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostPlateformeDemandesIdRejeterMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeDemandesIdRejeter>>, TError,PostPlateformeDemandesIdRejeterMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPlateformeDemandesIdRejeter>>, TError,PostPlateformeDemandesIdRejeterMutationVariables, TContext> => {
 
@@ -1431,14 +1432,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPlateformeDemandesIdRejeterMutationResult = NonNullable<Awaited<ReturnType<typeof postPlateformeDemandesIdRejeter>>>
     export type PostPlateformeDemandesIdRejeterMutationBody = Motif
-    export type PostPlateformeDemandesIdRejeterMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostPlateformeDemandesIdRejeterMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>
     export type PostPlateformeDemandesIdRejeterMutationVariables = {id: string;data: Motif}
 
     /**
- * Permission : `pf.demandes.traiter`. Exigences : RF-SUP-014.
+ * Permission : `pf.demandes.traiter`. Exigences : RF-SUP-014. Demande déjà traitée → 409 `ETAT_INCOMPATIBLE`.
  * @summary Rejeter une demande
  */
-export const usePostPlateformeDemandesIdRejeter = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostPlateformeDemandesIdRejeter = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeDemandesIdRejeter>>, TError,PostPlateformeDemandesIdRejeterMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPlateformeDemandesIdRejeter>>,
@@ -1577,7 +1578,7 @@ export const getPostPlateformeUtilisateursIdReinitialiserMotDePasseUrl = (id: st
 }
 
 /**
- * Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-011.
+ * Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-011. Compte désactivé → 409 `ETAT_INCOMPATIBLE`.
  * @summary Forcer la réinitialisation
  */
 export const postPlateformeUtilisateursIdReinitialiserMotDePasse = async (id: string,
@@ -1598,7 +1599,7 @@ export const postPlateformeUtilisateursIdReinitialiserMotDePasse = async (id: st
 
 export const getPostPlateformeUtilisateursIdReinitialiserMotDePasseMutationKey = () => ['postPlateformeUtilisateursIdReinitialiserMotDePasse'] as const;
 
-export const getPostPlateformeUtilisateursIdReinitialiserMotDePasseMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostPlateformeUtilisateursIdReinitialiserMotDePasseMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeUtilisateursIdReinitialiserMotDePasse>>, TError,PostPlateformeUtilisateursIdReinitialiserMotDePasseMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPlateformeUtilisateursIdReinitialiserMotDePasse>>, TError,PostPlateformeUtilisateursIdReinitialiserMotDePasseMutationVariables, TContext> => {
 
@@ -1627,14 +1628,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPlateformeUtilisateursIdReinitialiserMotDePasseMutationResult = NonNullable<Awaited<ReturnType<typeof postPlateformeUtilisateursIdReinitialiserMotDePasse>>>
     export type PostPlateformeUtilisateursIdReinitialiserMotDePasseMutationBody = Motif
-    export type PostPlateformeUtilisateursIdReinitialiserMotDePasseMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostPlateformeUtilisateursIdReinitialiserMotDePasseMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>
     export type PostPlateformeUtilisateursIdReinitialiserMotDePasseMutationVariables = {id: string;data: Motif}
 
     /**
- * Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-011.
+ * Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-011. Compte désactivé → 409 `ETAT_INCOMPATIBLE`.
  * @summary Forcer la réinitialisation
  */
-export const usePostPlateformeUtilisateursIdReinitialiserMotDePasse = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostPlateformeUtilisateursIdReinitialiserMotDePasse = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeUtilisateursIdReinitialiserMotDePasse>>, TError,PostPlateformeUtilisateursIdReinitialiserMotDePasseMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPlateformeUtilisateursIdReinitialiserMotDePasse>>,
@@ -1728,7 +1729,7 @@ export const usePostPlateformeUtilisateursIdDeverrouiller = <TError = ErrorType<
 }
 
 /**
- * Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-010.
+ * Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-010. Compte déjà désactivé ou son propre compte → 409 `ETAT_INCOMPATIBLE`.
  * @summary Désactiver un compte
  */
 export const postPlateformeUtilisateursIdDesactiver = async (id: string,
@@ -1749,7 +1750,7 @@ export const postPlateformeUtilisateursIdDesactiver = async (id: string,
 
 export const getPostPlateformeUtilisateursIdDesactiverMutationKey = () => ['postPlateformeUtilisateursIdDesactiver'] as const;
 
-export const getPostPlateformeUtilisateursIdDesactiverMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostPlateformeUtilisateursIdDesactiverMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeUtilisateursIdDesactiver>>, TError,PostPlateformeUtilisateursIdDesactiverMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPlateformeUtilisateursIdDesactiver>>, TError,PostPlateformeUtilisateursIdDesactiverMutationVariables, TContext> => {
 
@@ -1778,14 +1779,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPlateformeUtilisateursIdDesactiverMutationResult = NonNullable<Awaited<ReturnType<typeof postPlateformeUtilisateursIdDesactiver>>>
     export type PostPlateformeUtilisateursIdDesactiverMutationBody = Motif
-    export type PostPlateformeUtilisateursIdDesactiverMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostPlateformeUtilisateursIdDesactiverMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>
     export type PostPlateformeUtilisateursIdDesactiverMutationVariables = {id: string;data: Motif}
 
     /**
- * Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-010.
+ * Permission : `pf.utilisateurs.gerer`. Exigences : RF-SUP-010. Compte déjà désactivé ou son propre compte → 409 `ETAT_INCOMPATIBLE`.
  * @summary Désactiver un compte
  */
-export const usePostPlateformeUtilisateursIdDesactiver = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostPlateformeUtilisateursIdDesactiver = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeUtilisateursIdDesactiver>>, TError,PostPlateformeUtilisateursIdDesactiverMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPlateformeUtilisateursIdDesactiver>>,
@@ -2037,7 +2038,7 @@ export const getGetPlateformeParametresUrl = () => {
 }
 
 /**
- * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040, RF-SUP-043, RF-SUP-044.
+ * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040, RF-SUP-043, RF-SUP-044. Liste blanche des clés, valeur par défaut tant qu'aucune n'est enregistrée : `app.version_minimale` (x.y.z, défaut 1.0.0), `sms.expediteur` (11 caractères alphanumériques, défaut AssoFlow), `sms.ordre_fournisseurs` (liste sans doublon parmi agregateur_a, agregateur_b, simulateur, simulateur_b, journal), `langues.disponibles` (codes à 2 lettres, fr obligatoire), `conservation.notifications_jours` (30 à 3650, défaut 365), `conservation.sessions_jours` (7 à 3650, défaut 90), `conservation.exports_jours` (1 à 90, défaut 7), `conservation.demandes_rejetees_jours` (30 à 3650, défaut 365), `supervision.url` (adresse https:// du lien de supervision du tableau de bord, chaîne vide = aucun lien ; défaut vide).
  * @summary Paramètres globaux
  */
 export const getPlateformeParametres = async ( options?: Parameters<typeof clientApi>[1]): Promise<Parametre[]> => {
@@ -2085,7 +2086,7 @@ export type GetPlateformeParametresQueryError = ErrorType<NonAuthentifieResponse
 
 
 /**
- * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040, RF-SUP-043, RF-SUP-044.
+ * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040, RF-SUP-043, RF-SUP-044. Liste blanche des clés, valeur par défaut tant qu'aucune n'est enregistrée : `app.version_minimale` (x.y.z, défaut 1.0.0), `sms.expediteur` (11 caractères alphanumériques, défaut AssoFlow), `sms.ordre_fournisseurs` (liste sans doublon parmi agregateur_a, agregateur_b, simulateur, simulateur_b, journal), `langues.disponibles` (codes à 2 lettres, fr obligatoire), `conservation.notifications_jours` (30 à 3650, défaut 365), `conservation.sessions_jours` (7 à 3650, défaut 90), `conservation.exports_jours` (1 à 90, défaut 7), `conservation.demandes_rejetees_jours` (30 à 3650, défaut 365), `supervision.url` (adresse https:// du lien de supervision du tableau de bord, chaîne vide = aucun lien ; défaut vide).
  * @summary Paramètres globaux
  */
 export function useGetPlateformeParametres<TData = Awaited<ReturnType<typeof getPlateformeParametres>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -2099,7 +2100,7 @@ export function useGetPlateformeParametres<TData = Awaited<ReturnType<typeof get
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040, RF-SUP-043, RF-SUP-044.
+ * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040, RF-SUP-043, RF-SUP-044. Liste blanche des clés, valeur par défaut tant qu'aucune n'est enregistrée : `app.version_minimale` (x.y.z, défaut 1.0.0), `sms.expediteur` (11 caractères alphanumériques, défaut AssoFlow), `sms.ordre_fournisseurs` (liste sans doublon parmi agregateur_a, agregateur_b, simulateur, simulateur_b, journal), `langues.disponibles` (codes à 2 lettres, fr obligatoire), `conservation.notifications_jours` (30 à 3650, défaut 365), `conservation.sessions_jours` (7 à 3650, défaut 90), `conservation.exports_jours` (1 à 90, défaut 7), `conservation.demandes_rejetees_jours` (30 à 3650, défaut 365), `supervision.url` (adresse https:// du lien de supervision du tableau de bord, chaîne vide = aucun lien ; défaut vide).
  * @summary Paramètres globaux
  */
 export function useGetPlateformeParametres<TData = Awaited<ReturnType<typeof getPlateformeParametres>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -2113,7 +2114,7 @@ export function useGetPlateformeParametres<TData = Awaited<ReturnType<typeof get
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040, RF-SUP-043, RF-SUP-044.
+ * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040, RF-SUP-043, RF-SUP-044. Liste blanche des clés, valeur par défaut tant qu'aucune n'est enregistrée : `app.version_minimale` (x.y.z, défaut 1.0.0), `sms.expediteur` (11 caractères alphanumériques, défaut AssoFlow), `sms.ordre_fournisseurs` (liste sans doublon parmi agregateur_a, agregateur_b, simulateur, simulateur_b, journal), `langues.disponibles` (codes à 2 lettres, fr obligatoire), `conservation.notifications_jours` (30 à 3650, défaut 365), `conservation.sessions_jours` (7 à 3650, défaut 90), `conservation.exports_jours` (1 à 90, défaut 7), `conservation.demandes_rejetees_jours` (30 à 3650, défaut 365), `supervision.url` (adresse https:// du lien de supervision du tableau de bord, chaîne vide = aucun lien ; défaut vide).
  * @summary Paramètres globaux
  */
 export function useGetPlateformeParametres<TData = Awaited<ReturnType<typeof getPlateformeParametres>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -2121,7 +2122,7 @@ export function useGetPlateformeParametres<TData = Awaited<ReturnType<typeof get
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040, RF-SUP-043, RF-SUP-044.
+ * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040, RF-SUP-043, RF-SUP-044. Liste blanche des clés, valeur par défaut tant qu'aucune n'est enregistrée : `app.version_minimale` (x.y.z, défaut 1.0.0), `sms.expediteur` (11 caractères alphanumériques, défaut AssoFlow), `sms.ordre_fournisseurs` (liste sans doublon parmi agregateur_a, agregateur_b, simulateur, simulateur_b, journal), `langues.disponibles` (codes à 2 lettres, fr obligatoire), `conservation.notifications_jours` (30 à 3650, défaut 365), `conservation.sessions_jours` (7 à 3650, défaut 90), `conservation.exports_jours` (1 à 90, défaut 7), `conservation.demandes_rejetees_jours` (30 à 3650, défaut 365), `supervision.url` (adresse https:// du lien de supervision du tableau de bord, chaîne vide = aucun lien ; défaut vide).
  * @summary Paramètres globaux
  */
 export function useGetPlateformeParametres<TData = Awaited<ReturnType<typeof getPlateformeParametres>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -2150,7 +2151,7 @@ export const getPutPlateformeParametresCleUrl = (cle: string,) => {
 }
 
 /**
- * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040.
+ * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040. Clé hors de la liste blanche (voir `GET /plateforme/parametres`) → 404 ; valeur non conforme au format de la clé → 422 `VALIDATION`.
  * @summary Modifier un paramètre global
  */
 export const putPlateformeParametresCle = async (cle: string,
@@ -2204,7 +2205,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type PutPlateformeParametresCleMutationVariables = {cle: string;data: NonReadonly<Parametre>}
 
     /**
- * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040.
+ * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-040. Clé hors de la liste blanche (voir `GET /plateforme/parametres`) → 404 ; valeur non conforme au format de la clé → 422 `VALIDATION`.
  * @summary Modifier un paramètre global
  */
 export const usePutPlateformeParametresCle = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
@@ -2226,7 +2227,7 @@ export const usePutPlateformeParametresCle = <TError = ErrorType<NonAuthentifieR
 }
 
 /**
- * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042.
+ * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042. Modèles globaux du canal `sms` en langue `fr` (seuls disponibles au MVP).
  * @summary Modèles globaux
  */
 export const getPlateformeModelesNotification = async ( options?: Parameters<typeof clientApi>[1]): Promise<ModeleNotification[]> => {
@@ -2274,7 +2275,7 @@ export type GetPlateformeModelesNotificationQueryError = ErrorType<NonAuthentifi
 
 
 /**
- * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042.
+ * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042. Modèles globaux du canal `sms` en langue `fr` (seuls disponibles au MVP).
  * @summary Modèles globaux
  */
 export function useGetPlateformeModelesNotification<TData = Awaited<ReturnType<typeof getPlateformeModelesNotification>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -2288,7 +2289,7 @@ export function useGetPlateformeModelesNotification<TData = Awaited<ReturnType<t
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042.
+ * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042. Modèles globaux du canal `sms` en langue `fr` (seuls disponibles au MVP).
  * @summary Modèles globaux
  */
 export function useGetPlateformeModelesNotification<TData = Awaited<ReturnType<typeof getPlateformeModelesNotification>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -2302,7 +2303,7 @@ export function useGetPlateformeModelesNotification<TData = Awaited<ReturnType<t
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042.
+ * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042. Modèles globaux du canal `sms` en langue `fr` (seuls disponibles au MVP).
  * @summary Modèles globaux
  */
 export function useGetPlateformeModelesNotification<TData = Awaited<ReturnType<typeof getPlateformeModelesNotification>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -2310,7 +2311,7 @@ export function useGetPlateformeModelesNotification<TData = Awaited<ReturnType<t
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042.
+ * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042. Modèles globaux du canal `sms` en langue `fr` (seuls disponibles au MVP).
  * @summary Modèles globaux
  */
 export function useGetPlateformeModelesNotification<TData = Awaited<ReturnType<typeof getPlateformeModelesNotification>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -2340,7 +2341,7 @@ export const getPutPlateformeModelesNotificationCodeCanalUrl = (code: string,
 }
 
 /**
- * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042.
+ * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042. Canal `sms` seulement (autre canal ou code inconnu → 404) ; `langue` facultative, `fr` seulement (sinon 422 `LANGUE_NON_DISPONIBLE`) ; variable inconnue → 422 `VARIABLE_INCONNUE`.
  * @summary Modifier un modèle global
  */
 export const putPlateformeModelesNotificationCodeCanal = async (code: string,
@@ -2395,7 +2396,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type PutPlateformeModelesNotificationCodeCanalMutationVariables = {code: string;canal: string;data: NonReadonly<ModeleNotification>}
 
     /**
- * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042.
+ * Permission : `pf.parametres.gerer`. Exigences : RF-SUP-042. Canal `sms` seulement (autre canal ou code inconnu → 404) ; `langue` facultative, `fr` seulement (sinon 422 `LANGUE_NON_DISPONIBLE`) ; variable inconnue → 422 `VARIABLE_INCONNUE`.
  * @summary Modifier un modèle global
  */
 export const usePutPlateformeModelesNotificationCodeCanal = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
@@ -2537,11 +2538,11 @@ export const getPatchPlateformeTicketsIdUrl = (id: string,) => {
 }
 
 /**
- * Permission : `pf.support.acceder`. Exigences : RF-SUP-021.
+ * Permission : `pf.support.acceder`. Exigences : RF-SUP-021. Champs envoyés seulement. Assigné sans rôle plateforme actif → 422 `REFERENCE_INVALIDE` (champ `assigneA`).
  * @summary Assigner, prioriser, changer le statut
  */
 export const patchPlateformeTicketsId = async (id: string,
-    patchPlateformeTicketsIdBody: NonReadonly<PatchPlateformeTicketsIdBody>, options?: Parameters<typeof clientApi>[1]): Promise<Ticket> => {
+    patchPlateformeTicketsIdBody: PatchPlateformeTicketsIdBody, options?: Parameters<typeof clientApi>[1]): Promise<Ticket> => {
 
   return clientApi<Ticket>(getPatchPlateformeTicketsIdUrl(id),
   {
@@ -2586,12 +2587,12 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
   return  { mutationFn, ...mutationOptions }}
 
     export type PatchPlateformeTicketsIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchPlateformeTicketsId>>>
-    export type PatchPlateformeTicketsIdMutationBody = NonReadonly<PatchPlateformeTicketsIdBody>
+    export type PatchPlateformeTicketsIdMutationBody = PatchPlateformeTicketsIdBody
     export type PatchPlateformeTicketsIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
-    export type PatchPlateformeTicketsIdMutationVariables = {id: string;data: NonReadonly<PatchPlateformeTicketsIdBody>}
+    export type PatchPlateformeTicketsIdMutationVariables = {id: string;data: PatchPlateformeTicketsIdBody}
 
     /**
- * Permission : `pf.support.acceder`. Exigences : RF-SUP-021.
+ * Permission : `pf.support.acceder`. Exigences : RF-SUP-021. Champs envoyés seulement. Assigné sans rôle plateforme actif → 422 `REFERENCE_INVALIDE` (champ `assigneA`).
  * @summary Assigner, prioriser, changer le statut
  */
 export const usePatchPlateformeTicketsId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
@@ -2726,7 +2727,7 @@ export const getPostPlateformeTicketsIdMessagesUrl = (id: string,) => {
 }
 
 /**
- * Permission : `pf.support.acceder`. Exigences : RF-SUP-021.
+ * Permission : `pf.support.acceder`. Exigences : RF-SUP-021. `interne: true` = note invisible de l'association. Ticket fermé → 409 `ETAT_INCOMPATIBLE`.
  * @summary Répondre (ou note interne)
  */
 export const postPlateformeTicketsIdMessages = async (id: string,
@@ -2747,7 +2748,7 @@ export const postPlateformeTicketsIdMessages = async (id: string,
 
 export const getPostPlateformeTicketsIdMessagesMutationKey = () => ['postPlateformeTicketsIdMessages'] as const;
 
-export const getPostPlateformeTicketsIdMessagesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostPlateformeTicketsIdMessagesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeTicketsIdMessages>>, TError,PostPlateformeTicketsIdMessagesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postPlateformeTicketsIdMessages>>, TError,PostPlateformeTicketsIdMessagesMutationVariables, TContext> => {
 
@@ -2776,14 +2777,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostPlateformeTicketsIdMessagesMutationResult = NonNullable<Awaited<ReturnType<typeof postPlateformeTicketsIdMessages>>>
     export type PostPlateformeTicketsIdMessagesMutationBody = NonReadonly<MessageTicket>
-    export type PostPlateformeTicketsIdMessagesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostPlateformeTicketsIdMessagesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>
     export type PostPlateformeTicketsIdMessagesMutationVariables = {id: string;data: NonReadonly<MessageTicket>}
 
     /**
- * Permission : `pf.support.acceder`. Exigences : RF-SUP-021.
+ * Permission : `pf.support.acceder`. Exigences : RF-SUP-021. `interne: true` = note invisible de l'association. Ticket fermé → 409 `ETAT_INCOMPATIBLE`.
  * @summary Répondre (ou note interne)
  */
-export const usePostPlateformeTicketsIdMessages = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostPlateformeTicketsIdMessages = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ConflitResponse | InvalideResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postPlateformeTicketsIdMessages>>, TError,PostPlateformeTicketsIdMessagesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postPlateformeTicketsIdMessages>>,

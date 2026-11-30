@@ -10,6 +10,10 @@ const vide = (v: unknown) => v === undefined || v === null || v === '' || (Array
 const nettoyer = (o: Record<string, unknown>) =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => !vide(v)));
 
+/** Paramètres d'API sans valeurs vides (`undefined`, chaîne vide). */
+export const sansVides = <T extends object>(o: T): T =>
+  Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== '')) as T;
+
 /** Lecture de paramètres d'URL tolérante (lien partagé, saisie manuelle). */
 export const lireTexte = (v: unknown): string | undefined =>
   typeof v === 'string' && v ? v : typeof v === 'number' ? String(v) : undefined;

@@ -40,7 +40,8 @@ import type {
   PageAcces,
   PageEntreeAudit,
   Permission,
-  Role
+  Role,
+  TenantSuspenduResponse
 } from '../modeles';
 
 import { clientApi } from '../../client';
@@ -266,7 +267,7 @@ export const postAcces = async (accesInvitation: AccesInvitation, options?: Para
 
 export const getPostAccesMutationKey = () => ['postAcces'] as const;
 
-export const getPostAccesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostAccesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAcces>>, TError,PostAccesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postAcces>>, TError,PostAccesMutationVariables, TContext> => {
 
@@ -295,14 +296,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostAccesMutationResult = NonNullable<Awaited<ReturnType<typeof postAcces>>>
     export type PostAccesMutationBody = AccesInvitation
-    export type PostAccesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostAccesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostAccesMutationVariables = {data: AccesInvitation}
 
     /**
  * Permission : `utilisateur.gerer`. Exigences : RF-ADM-010, RF-ADM-011.
  * @summary Inviter un utilisateur (crée le compte si besoin)
  */
-export const usePostAcces = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostAcces = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAcces>>, TError,PostAccesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postAcces>>,
@@ -342,7 +343,7 @@ export const patchAccesId = async (id: string,
 
 export const getPatchAccesIdMutationKey = () => ['patchAccesId'] as const;
 
-export const getPatchAccesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPatchAccesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchAccesId>>, TError,PatchAccesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof patchAccesId>>, TError,PatchAccesIdMutationVariables, TContext> => {
 
@@ -371,14 +372,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PatchAccesIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchAccesId>>>
     export type PatchAccesIdMutationBody = AccesMaj
-    export type PatchAccesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PatchAccesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PatchAccesIdMutationVariables = {id: string;data: AccesMaj}
 
     /**
  * Permission : `utilisateur.gerer`. Exigences : RF-ADM-011, RF-ADM-013.
  * @summary Changer de rôle ou de mandat
  */
-export const usePatchAccesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePatchAccesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchAccesId>>, TError,PatchAccesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof patchAccesId>>,
@@ -418,7 +419,7 @@ export const postAccesIdRevoquer = async (id: string,
 
 export const getPostAccesIdRevoquerMutationKey = () => ['postAccesIdRevoquer'] as const;
 
-export const getPostAccesIdRevoquerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostAccesIdRevoquerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAccesIdRevoquer>>, TError,PostAccesIdRevoquerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postAccesIdRevoquer>>, TError,PostAccesIdRevoquerMutationVariables, TContext> => {
 
@@ -447,14 +448,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostAccesIdRevoquerMutationResult = NonNullable<Awaited<ReturnType<typeof postAccesIdRevoquer>>>
     export type PostAccesIdRevoquerMutationBody = Motif
-    export type PostAccesIdRevoquerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostAccesIdRevoquerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostAccesIdRevoquerMutationVariables = {id: string;data: Motif}
 
     /**
  * Permission : `utilisateur.gerer`. Exigences : RF-ADM-014.
  * @summary Révoquer immédiatement un accès
  */
-export const usePostAccesIdRevoquer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostAccesIdRevoquer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAccesIdRevoquer>>, TError,PostAccesIdRevoquerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postAccesIdRevoquer>>,
@@ -493,7 +494,7 @@ export const postAccesIdDeverrouiller = async (id: string, options?: Parameters<
 
 export const getPostAccesIdDeverrouillerMutationKey = () => ['postAccesIdDeverrouiller'] as const;
 
-export const getPostAccesIdDeverrouillerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostAccesIdDeverrouillerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAccesIdDeverrouiller>>, TError,PostAccesIdDeverrouillerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postAccesIdDeverrouiller>>, TError,PostAccesIdDeverrouillerMutationVariables, TContext> => {
 
@@ -522,14 +523,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostAccesIdDeverrouillerMutationResult = NonNullable<Awaited<ReturnType<typeof postAccesIdDeverrouiller>>>
 
-    export type PostAccesIdDeverrouillerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostAccesIdDeverrouillerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostAccesIdDeverrouillerMutationVariables = {id: string}
 
     /**
  * Permission : `utilisateur.gerer`. Exigences : RF-005.
  * @summary Déverrouiller le compte
  */
-export const usePostAccesIdDeverrouiller = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostAccesIdDeverrouiller = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postAccesIdDeverrouiller>>, TError,PostAccesIdDeverrouillerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postAccesIdDeverrouiller>>,
@@ -809,7 +810,7 @@ export const postRoles = async (role: NonReadonly<Role>, options?: Parameters<ty
 
 export const getPostRolesMutationKey = () => ['postRoles'] as const;
 
-export const getPostRolesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostRolesMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postRoles>>, TError,PostRolesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postRoles>>, TError,PostRolesMutationVariables, TContext> => {
 
@@ -838,14 +839,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostRolesMutationResult = NonNullable<Awaited<ReturnType<typeof postRoles>>>
     export type PostRolesMutationBody = NonReadonly<Role>
-    export type PostRolesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostRolesMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostRolesMutationVariables = {data: NonReadonly<Role>}
 
     /**
  * Permission : `role.gerer`. Exigences : RF-ADM-012.
  * @summary Créer un rôle personnalisé
  */
-export const usePostRoles = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostRoles = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postRoles>>, TError,PostRolesMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postRoles>>,
@@ -885,7 +886,7 @@ export const patchRolesId = async (id: string,
 
 export const getPatchRolesIdMutationKey = () => ['patchRolesId'] as const;
 
-export const getPatchRolesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPatchRolesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchRolesId>>, TError,PatchRolesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof patchRolesId>>, TError,PatchRolesIdMutationVariables, TContext> => {
 
@@ -914,14 +915,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PatchRolesIdMutationResult = NonNullable<Awaited<ReturnType<typeof patchRolesId>>>
     export type PatchRolesIdMutationBody = NonReadonly<Role>
-    export type PatchRolesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PatchRolesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PatchRolesIdMutationVariables = {id: string;data: NonReadonly<Role>}
 
     /**
  * Permission : `role.gerer`. Exigences : RF-ADM-012.
  * @summary Modifier un rôle
  */
-export const usePatchRolesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePatchRolesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof patchRolesId>>, TError,PatchRolesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof patchRolesId>>,
@@ -960,7 +961,7 @@ export const deleteRolesId = async (id: string, options?: Parameters<typeof clie
 
 export const getDeleteRolesIdMutationKey = () => ['deleteRolesId'] as const;
 
-export const getDeleteRolesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ErreurResponse>,
+export const getDeleteRolesIdMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteRolesId>>, TError,DeleteRolesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof deleteRolesId>>, TError,DeleteRolesIdMutationVariables, TContext> => {
 
@@ -989,14 +990,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type DeleteRolesIdMutationResult = NonNullable<Awaited<ReturnType<typeof deleteRolesId>>>
 
-    export type DeleteRolesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ErreurResponse>
+    export type DeleteRolesIdMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | TenantSuspenduResponse | ErreurResponse>
     export type DeleteRolesIdMutationVariables = {id: string}
 
     /**
  * Permission : `role.gerer`.
  * @summary Supprimer un rôle personnalisé non utilisé
  */
-export const useDeleteRolesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | ErreurResponse>,
+export const useDeleteRolesId = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteRolesId>>, TError,DeleteRolesIdMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof deleteRolesId>>,
@@ -1261,7 +1262,7 @@ export const postDelegations = async (delegation: NonReadonly<Delegation>, optio
 
 export const getPostDelegationsMutationKey = () => ['postDelegations'] as const;
 
-export const getPostDelegationsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const getPostDelegationsMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDelegations>>, TError,PostDelegationsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postDelegations>>, TError,PostDelegationsMutationVariables, TContext> => {
 
@@ -1290,14 +1291,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostDelegationsMutationResult = NonNullable<Awaited<ReturnType<typeof postDelegations>>>
     export type PostDelegationsMutationBody = NonReadonly<Delegation>
-    export type PostDelegationsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>
+    export type PostDelegationsMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostDelegationsMutationVariables = {data: NonReadonly<Delegation>}
 
     /**
  * Permission : `delegation.gerer`. Exigences : RF-ADM-032. Le délégant est l'utilisateur courant et doit détenir la permission par son rôle ; le délégataire a un accès actif ; durée de 90 jours au plus ; permissions réservées au président non délégables (422 `VALIDATION`). Prise en compte immédiate (cache des permissions invalidé).
  * @summary Déléguer une permission
  */
-export const usePostDelegations = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
+export const usePostDelegations = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDelegations>>, TError,PostDelegationsMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postDelegations>>,
@@ -1336,7 +1337,7 @@ export const postDelegationsIdAnnuler = async (id: string, options?: Parameters<
 
 export const getPostDelegationsIdAnnulerMutationKey = () => ['postDelegationsIdAnnuler'] as const;
 
-export const getPostDelegationsIdAnnulerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const getPostDelegationsIdAnnulerMutationOptions = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDelegationsIdAnnuler>>, TError,PostDelegationsIdAnnulerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
 ): UseMutationOptions<Awaited<ReturnType<typeof postDelegationsIdAnnuler>>, TError,PostDelegationsIdAnnulerMutationVariables, TContext> => {
 
@@ -1365,14 +1366,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type PostDelegationsIdAnnulerMutationResult = NonNullable<Awaited<ReturnType<typeof postDelegationsIdAnnuler>>>
 
-    export type PostDelegationsIdAnnulerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>
+    export type PostDelegationsIdAnnulerMutationError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>
     export type PostDelegationsIdAnnulerMutationVariables = {id: string}
 
     /**
  * Permission : `delegation.gerer`.
  * @summary Annuler une délégation
  */
-export const usePostDelegationsIdAnnuler = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
+export const usePostDelegationsIdAnnuler = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | TenantSuspenduResponse | ErreurResponse>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDelegationsIdAnnuler>>, TError,PostDelegationsIdAnnulerMutationVariables, TContext>, request?: SecondParameter<typeof clientApi>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postDelegationsIdAnnuler>>,
