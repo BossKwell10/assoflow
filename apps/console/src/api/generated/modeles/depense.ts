@@ -40,4 +40,23 @@ export interface Depense {
   readonly createdAt?: string;
   /** Calculé pour l'utilisateur courant */
   readonly peutValider?: boolean;
+  readonly exerciceId?: string;
+  readonly categorieLibelle?: string;
+  readonly compteLibelle?: string;
+  /** @nullable */
+  readonly projetNom?: string | null;
+  /**
+     * Nom de l'utilisateur qui a enregistré le décaissement
+     * @nullable
+     */
+  readonly payeePar?: string | null;
+  /** Statut `validee`, permission `depense.payer` et au moins un justificatif reçu (RG-DEP-008) */
+  readonly peutPayer?: boolean;
+  readonly peutAnnuler?: boolean;
+  /**
+     * Renseigné par `POST /depenses/{id}/payer` seulement — le solde du compte est passé sous `seuil_alerte_solde` (RG-DEP-011)
+     * @nullable
+     */
+  readonly alerteSolde?: boolean | null;
+  readonly etag?: string;
 }

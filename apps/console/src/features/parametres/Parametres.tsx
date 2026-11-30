@@ -10,7 +10,8 @@ const ECRANS: {
     | '/parametres/exercices'
     | '/parametres/categories'
     | '/parametres/utilisateurs'
-    | '/parametres/appareils';
+    | '/parametres/appareils'
+    | '/parametres/delegations';
   titre: CleTexte;
   description: CleTexte;
   permission: Permission[];
@@ -45,9 +46,15 @@ const ECRANS: {
     description: 'parametres.appareilsDescription',
     permission: ['utilisateur.lire'],
   },
+  {
+    lien: '/parametres/delegations',
+    titre: 'parametres.delegations',
+    description: 'parametres.delegationsDescription',
+    permission: ['utilisateur.lire', 'delegation.gerer'],
+  },
 ];
 
-/** Index des paramètres (A27–A33) ; A31 et A33 arrivent aux sprints suivants. */
+/** Index des paramètres (A27–A33) ; A33 (accès support) arrive avec le support. */
 export function Parametres() {
   return (
     <Stack gap="lg" maw={1240}>

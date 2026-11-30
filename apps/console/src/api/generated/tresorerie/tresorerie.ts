@@ -392,7 +392,7 @@ export const usePatchComptesId = <TError = ErrorType<NonAuthentifieResponse | In
 }
 
 /**
- * Permission : `tresorerie.lire`. Exigences : RF-046.
+ * Permission : `tresorerie.lire`. Exigences : RF-046. Ordre chronologique inverse (date d'opération puis saisie).
  * @summary Journal chronologique des mouvements
  */
 export const getMouvements = async (params?: GetMouvementsParams, options?: Parameters<typeof clientApi>[1]): Promise<PageMouvement> => {
@@ -440,7 +440,7 @@ export type GetMouvementsQueryError = ErrorType<NonAuthentifieResponse | Interdi
 
 
 /**
- * Permission : `tresorerie.lire`. Exigences : RF-046.
+ * Permission : `tresorerie.lire`. Exigences : RF-046. Ordre chronologique inverse (date d'opération puis saisie).
  * @summary Journal chronologique des mouvements
  */
 export function useGetMouvements<TData = Awaited<ReturnType<typeof getMouvements>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -454,7 +454,7 @@ export function useGetMouvements<TData = Awaited<ReturnType<typeof getMouvements
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `tresorerie.lire`. Exigences : RF-046.
+ * Permission : `tresorerie.lire`. Exigences : RF-046. Ordre chronologique inverse (date d'opération puis saisie).
  * @summary Journal chronologique des mouvements
  */
 export function useGetMouvements<TData = Awaited<ReturnType<typeof getMouvements>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -468,7 +468,7 @@ export function useGetMouvements<TData = Awaited<ReturnType<typeof getMouvements
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `tresorerie.lire`. Exigences : RF-046.
+ * Permission : `tresorerie.lire`. Exigences : RF-046. Ordre chronologique inverse (date d'opération puis saisie).
  * @summary Journal chronologique des mouvements
  */
 export function useGetMouvements<TData = Awaited<ReturnType<typeof getMouvements>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -476,7 +476,7 @@ export function useGetMouvements<TData = Awaited<ReturnType<typeof getMouvements
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `tresorerie.lire`. Exigences : RF-046.
+ * Permission : `tresorerie.lire`. Exigences : RF-046. Ordre chronologique inverse (date d'opération puis saisie).
  * @summary Journal chronologique des mouvements
  */
 export function useGetMouvements<TData = Awaited<ReturnType<typeof getMouvements>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -505,7 +505,7 @@ export const getPostTransfertsUrl = () => {
 }
 
 /**
- * Permission : `tresorerie.transferer`. RG-TRE-002.
+ * Permission : `tresorerie.transferer`. RG-TRE-002. Sortie du compte source et entrée du compte destination dans la même transaction, même date ; solde source suffisant (422 `SOLDE_INSUFFISANT`), exercice ouvert. Renvoie les deux mouvements.
  * @summary Transférer entre comptes
  */
 export const postTransferts = async (transfertCreation: TransfertCreation, options?: Parameters<typeof clientApi>[1]): Promise<Mouvement[]> => {
@@ -558,7 +558,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type PostTransfertsMutationVariables = {data: TransfertCreation}
 
     /**
- * Permission : `tresorerie.transferer`. RG-TRE-002.
+ * Permission : `tresorerie.transferer`. RG-TRE-002. Sortie du compte source et entrée du compte destination dans la même transaction, même date ; solde source suffisant (422 `SOLDE_INSUFFISANT`), exercice ouvert. Renvoie les deux mouvements.
  * @summary Transférer entre comptes
  */
 export const usePostTransferts = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
@@ -580,7 +580,7 @@ export const usePostTransferts = <TError = ErrorType<NonAuthentifieResponse | In
 }
 
 /**
- * Permission : `tresorerie.ajuster`. RG-TRE-004.
+ * Permission : `tresorerie.ajuster` (président). RG-TRE-004. Motif et pièce reçue obligatoires (422 `JUSTIFICATIF_REQUIS`) ; une sortie ne rend pas le solde négatif. Le commissaire aux comptes est notifié.
  * @summary Ajustement de trésorerie
  */
 export const postAjustements = async (ajustementCreation: AjustementCreation, options?: Parameters<typeof clientApi>[1]): Promise<Mouvement> => {
@@ -633,7 +633,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type PostAjustementsMutationVariables = {data: AjustementCreation}
 
     /**
- * Permission : `tresorerie.ajuster`. RG-TRE-004.
+ * Permission : `tresorerie.ajuster` (président). RG-TRE-004. Motif et pièce reçue obligatoires (422 `JUSTIFICATIF_REQUIS`) ; une sortie ne rend pas le solde négatif. Le commissaire aux comptes est notifié.
  * @summary Ajustement de trésorerie
  */
 export const usePostAjustements = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,

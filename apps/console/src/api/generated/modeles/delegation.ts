@@ -5,6 +5,7 @@
  * API du backend AssoFlow (console web et app mobile). Conventions : voir docs/07-contrat-api.md. Toutes les routes sont préfixées par /v1. Montants en FCFA entiers. Dates ISO 8601 UTC.
  * OpenAPI spec version: 1.0.0
  */
+import type { DelegationStatut } from './delegationStatut';
 
 export interface Delegation {
   readonly id?: string;
@@ -16,4 +17,8 @@ export interface Delegation {
   motif?: string | null;
   /** @nullable */
   readonly annuleeAt?: string | null;
+  readonly delegantId?: string;
+  readonly delegantNom?: string;
+  readonly delegataireNom?: string;
+  readonly statut?: DelegationStatut;
 }

@@ -68,6 +68,7 @@ export * from './curseurParameter';
 export * from './decision';
 export * from './decisionDecision';
 export * from './delegation';
+export * from './delegationStatut';
 export * from './demandeAssociation';
 export * from './demandeAssociationPiecesItem';
 export * from './demandeAssociationStatut';

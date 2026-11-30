@@ -25,4 +25,12 @@ export interface Mouvement {
   /** @nullable */
   projetId?: string | null;
   createdAt?: string;
+  compteLibelle?: string;
+  /** @nullable */
+  categorieDepenseId?: string | null;
+  /**
+     * Nom de l'utilisateur à l'origine du mouvement
+     * @nullable
+     */
+  creePar?: string | null;
 }

@@ -130,7 +130,7 @@ export const getGetDepensesUrl = (params?: GetDepensesParams,) => {
 }
 
 /**
- * Permission : `depense.lire`. Exigences : RF-040, RF-044.
+ * Permission : `depense.lire`. Exigences : RF-040, RF-044. Plus récentes d'abord ; filtres `du`/`au` sur la date de la dépense.
  * @summary Lister les dépenses
  */
 export const getDepenses = async (params?: GetDepensesParams, options?: Parameters<typeof clientApi>[1]): Promise<PageDepense> => {
@@ -178,7 +178,7 @@ export type GetDepensesQueryError = ErrorType<NonAuthentifieResponse | InterditR
 
 
 /**
- * Permission : `depense.lire`. Exigences : RF-040, RF-044.
+ * Permission : `depense.lire`. Exigences : RF-040, RF-044. Plus récentes d'abord ; filtres `du`/`au` sur la date de la dépense.
  * @summary Lister les dépenses
  */
 export function useGetDepenses<TData = Awaited<ReturnType<typeof getDepenses>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -192,7 +192,7 @@ export function useGetDepenses<TData = Awaited<ReturnType<typeof getDepenses>>, 
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `depense.lire`. Exigences : RF-040, RF-044.
+ * Permission : `depense.lire`. Exigences : RF-040, RF-044. Plus récentes d'abord ; filtres `du`/`au` sur la date de la dépense.
  * @summary Lister les dépenses
  */
 export function useGetDepenses<TData = Awaited<ReturnType<typeof getDepenses>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -206,7 +206,7 @@ export function useGetDepenses<TData = Awaited<ReturnType<typeof getDepenses>>, 
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `depense.lire`. Exigences : RF-040, RF-044.
+ * Permission : `depense.lire`. Exigences : RF-040, RF-044. Plus récentes d'abord ; filtres `du`/`au` sur la date de la dépense.
  * @summary Lister les dépenses
  */
 export function useGetDepenses<TData = Awaited<ReturnType<typeof getDepenses>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -214,7 +214,7 @@ export function useGetDepenses<TData = Awaited<ReturnType<typeof getDepenses>>, 
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `depense.lire`. Exigences : RF-040, RF-044.
+ * Permission : `depense.lire`. Exigences : RF-040, RF-044. Plus récentes d'abord ; filtres `du`/`au` sur la date de la dépense.
  * @summary Lister les dépenses
  */
 export function useGetDepenses<TData = Awaited<ReturnType<typeof getDepenses>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -243,7 +243,7 @@ export const getPostDepensesUrl = () => {
 }
 
 /**
- * Permission : `depense.creer`. Exigences : RF-040, RF-044.
+ * Permission : `depense.creer`. Exigences : RF-040, RF-044. RG-DEP-001, 002, 010. `id` client (UUIDv7, clé d'idempotence : même corps → 200, corps différent → 409). Statut `soumise`, numéro `DEP-AAAA-NNNNNN`, `validationsRequises` figé (2 au-delà de `seuil_double_validation`), exercice de `dateDepense` ouvert (422 `EXERCICE_FERME`), catégorie active, compte actif, projet ni clôturé ni abandonné (RG-PRJ-001). Les valideurs possibles sont notifiés (`depense_a_valider`).
  * @summary Créer une dépense
  */
 export const postDepenses = async (depense: NonReadonly<Depense>, options?: Parameters<typeof clientApi>[1]): Promise<Depense> => {
@@ -296,7 +296,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type PostDepensesMutationVariables = {data: NonReadonly<Depense>}
 
     /**
- * Permission : `depense.creer`. Exigences : RF-040, RF-044.
+ * Permission : `depense.creer`. Exigences : RF-040, RF-044. RG-DEP-001, 002, 010. `id` client (UUIDv7, clé d'idempotence : même corps → 200, corps différent → 409). Statut `soumise`, numéro `DEP-AAAA-NNNNNN`, `validationsRequises` figé (2 au-delà de `seuil_double_validation`), exercice de `dateDepense` ouvert (422 `EXERCICE_FERME`), catégorie active, compte actif, projet ni clôturé ni abandonné (RG-PRJ-001). Les valideurs possibles sont notifiés (`depense_a_valider`).
  * @summary Créer une dépense
  */
 export const usePostDepenses = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
@@ -318,7 +318,7 @@ export const usePostDepenses = <TError = ErrorType<NonAuthentifieResponse | Inte
 }
 
 /**
- * Permission : `depense.valider`. Exigences : RF-ADM-030.
+ * Permission : `depense.valider` (rôle ou délégation active). Exigences : RF-ADM-030. Dépenses `soumise` que l'utilisateur peut encore décider : ni les siennes (RG-DEP-003), ni celles sur lesquelles il s'est déjà prononcé ; plus anciennes d'abord.
  * @summary File des dépenses à valider par l'utilisateur
  */
 export const getDepensesAValider = async ( options?: Parameters<typeof clientApi>[1]): Promise<Depense[]> => {
@@ -366,7 +366,7 @@ export type GetDepensesAValiderQueryError = ErrorType<NonAuthentifieResponse | I
 
 
 /**
- * Permission : `depense.valider`. Exigences : RF-ADM-030.
+ * Permission : `depense.valider` (rôle ou délégation active). Exigences : RF-ADM-030. Dépenses `soumise` que l'utilisateur peut encore décider : ni les siennes (RG-DEP-003), ni celles sur lesquelles il s'est déjà prononcé ; plus anciennes d'abord.
  * @summary File des dépenses à valider par l'utilisateur
  */
 export function useGetDepensesAValider<TData = Awaited<ReturnType<typeof getDepensesAValider>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -380,7 +380,7 @@ export function useGetDepensesAValider<TData = Awaited<ReturnType<typeof getDepe
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `depense.valider`. Exigences : RF-ADM-030.
+ * Permission : `depense.valider` (rôle ou délégation active). Exigences : RF-ADM-030. Dépenses `soumise` que l'utilisateur peut encore décider : ni les siennes (RG-DEP-003), ni celles sur lesquelles il s'est déjà prononcé ; plus anciennes d'abord.
  * @summary File des dépenses à valider par l'utilisateur
  */
 export function useGetDepensesAValider<TData = Awaited<ReturnType<typeof getDepensesAValider>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -394,7 +394,7 @@ export function useGetDepensesAValider<TData = Awaited<ReturnType<typeof getDepe
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `depense.valider`. Exigences : RF-ADM-030.
+ * Permission : `depense.valider` (rôle ou délégation active). Exigences : RF-ADM-030. Dépenses `soumise` que l'utilisateur peut encore décider : ni les siennes (RG-DEP-003), ni celles sur lesquelles il s'est déjà prononcé ; plus anciennes d'abord.
  * @summary File des dépenses à valider par l'utilisateur
  */
 export function useGetDepensesAValider<TData = Awaited<ReturnType<typeof getDepensesAValider>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -402,7 +402,7 @@ export function useGetDepensesAValider<TData = Awaited<ReturnType<typeof getDepe
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `depense.valider`. Exigences : RF-ADM-030.
+ * Permission : `depense.valider` (rôle ou délégation active). Exigences : RF-ADM-030. Dépenses `soumise` que l'utilisateur peut encore décider : ni les siennes (RG-DEP-003), ni celles sur lesquelles il s'est déjà prononcé ; plus anciennes d'abord.
  * @summary File des dépenses à valider par l'utilisateur
  */
 export function useGetDepensesAValider<TData = Awaited<ReturnType<typeof getDepensesAValider>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -620,7 +620,7 @@ export const usePatchDepensesId = <TError = ErrorType<NonAuthentifieResponse | I
 }
 
 /**
- * Permission : `depense.valider`. Exigences : RF-042, RF-ADM-031, RF-ADM-033, RF-ADM-034. RG-DEP-003 à 007.
+ * Permission : `depense.valider`. Exigences : RF-042, RF-ADM-031, RF-ADM-033, RF-ADM-034. RG-DEP-003 à 007. 422 `AUTO_VALIDATION_INTERDITE` (demandeur), `VALIDEUR_DEJA_DECIDE`, `PRESIDENT_REQUIS` (la seconde approbation d'une double validation doit venir du président ou de son délégataire si la première n'en venait pas) ; 409 `ETAT_INCOMPATIBLE` hors statut `soumise`. Rejet : motif obligatoire, statut `rejetee`. Le demandeur est notifié de chaque décision.
  * @summary Approuver ou rejeter
  */
 export const postDepensesIdDecision = async (id: string,
@@ -674,7 +674,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type PostDepensesIdDecisionMutationVariables = {id: string;data: Decision}
 
     /**
- * Permission : `depense.valider`. Exigences : RF-042, RF-ADM-031, RF-ADM-033, RF-ADM-034. RG-DEP-003 à 007.
+ * Permission : `depense.valider`. Exigences : RF-042, RF-ADM-031, RF-ADM-033, RF-ADM-034. RG-DEP-003 à 007. 422 `AUTO_VALIDATION_INTERDITE` (demandeur), `VALIDEUR_DEJA_DECIDE`, `PRESIDENT_REQUIS` (la seconde approbation d'une double validation doit venir du président ou de son délégataire si la première n'en venait pas) ; 409 `ETAT_INCOMPATIBLE` hors statut `soumise`. Rejet : motif obligatoire, statut `rejetee`. Le demandeur est notifié de chaque décision.
  * @summary Approuver ou rejeter
  */
 export const usePostDepensesIdDecision = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
@@ -696,7 +696,7 @@ export const usePostDepensesIdDecision = <TError = ErrorType<NonAuthentifieRespo
 }
 
 /**
- * Permission : `depense.payer`. Exigences : RF-041, RF-045. RG-DEP-008, RG-DEP-011.
+ * Permission : `depense.payer`. Exigences : RF-041, RF-045. RG-DEP-008, RG-DEP-011. Statut `validee` (409 sinon), au moins une pièce jointe reçue (422 `JUSTIFICATIF_REQUIS`), solde suffisant (422 `SOLDE_INSUFFISANT`). Mouvement `sortie` daté du jour dans la même transaction. `alerteSolde = true` si le solde passe sous `seuil_alerte_solde` (avertissement non bloquant, président notifié).
  * @summary Enregistrer le décaissement
  */
 export const postDepensesIdPayer = async (id: string,
@@ -750,7 +750,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type PostDepensesIdPayerMutationVariables = {id: string;data: PostDepensesIdPayerBody}
 
     /**
- * Permission : `depense.payer`. Exigences : RF-041, RF-045. RG-DEP-008, RG-DEP-011.
+ * Permission : `depense.payer`. Exigences : RF-041, RF-045. RG-DEP-008, RG-DEP-011. Statut `validee` (409 sinon), au moins une pièce jointe reçue (422 `JUSTIFICATIF_REQUIS`), solde suffisant (422 `SOLDE_INSUFFISANT`). Mouvement `sortie` daté du jour dans la même transaction. `alerteSolde = true` si le solde passe sous `seuil_alerte_solde` (avertissement non bloquant, président notifié).
  * @summary Enregistrer le décaissement
  */
 export const usePostDepensesIdPayer = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,
@@ -772,7 +772,7 @@ export const usePostDepensesIdPayer = <TError = ErrorType<NonAuthentifieResponse
 }
 
 /**
- * Permission : `depense.annuler`. RG-DEP-009.
+ * Permission : `depense.annuler`. RG-DEP-009. Depuis `soumise` ou `validee` seulement (409 sinon), motif obligatoire.
  * @summary Annuler une dépense non payée
  */
 export const postDepensesIdAnnuler = async (id: string,
@@ -826,7 +826,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type PostDepensesIdAnnulerMutationVariables = {id: string;data: Motif}
 
     /**
- * Permission : `depense.annuler`. RG-DEP-009.
+ * Permission : `depense.annuler`. RG-DEP-009. Depuis `soumise` ou `validee` seulement (409 sinon), motif obligatoire.
  * @summary Annuler une dépense non payée
  */
 export const usePostDepensesIdAnnuler = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | NonTrouveResponse | InvalideResponse | ErreurResponse>,

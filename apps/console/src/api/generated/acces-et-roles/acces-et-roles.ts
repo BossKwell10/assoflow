@@ -1128,7 +1128,7 @@ export const getGetDelegationsUrl = () => {
 }
 
 /**
- * Permission : `utilisateur.lire`.
+ * Permission : `utilisateur.lire`. Délégations de l'association, actives et passées.
  * @summary Lister les délégations
  */
 export const getDelegations = async ( options?: Parameters<typeof clientApi>[1]): Promise<Delegation[]> => {
@@ -1176,7 +1176,7 @@ export type GetDelegationsQueryError = ErrorType<NonAuthentifieResponse | Interd
 
 
 /**
- * Permission : `utilisateur.lire`.
+ * Permission : `utilisateur.lire`. Délégations de l'association, actives et passées.
  * @summary Lister les délégations
  */
 export function useGetDelegations<TData = Awaited<ReturnType<typeof getDelegations>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -1190,7 +1190,7 @@ export function useGetDelegations<TData = Awaited<ReturnType<typeof getDelegatio
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `utilisateur.lire`.
+ * Permission : `utilisateur.lire`. Délégations de l'association, actives et passées.
  * @summary Lister les délégations
  */
 export function useGetDelegations<TData = Awaited<ReturnType<typeof getDelegations>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -1204,7 +1204,7 @@ export function useGetDelegations<TData = Awaited<ReturnType<typeof getDelegatio
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `utilisateur.lire`.
+ * Permission : `utilisateur.lire`. Délégations de l'association, actives et passées.
  * @summary Lister les délégations
  */
 export function useGetDelegations<TData = Awaited<ReturnType<typeof getDelegations>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -1212,7 +1212,7 @@ export function useGetDelegations<TData = Awaited<ReturnType<typeof getDelegatio
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * Permission : `utilisateur.lire`.
+ * Permission : `utilisateur.lire`. Délégations de l'association, actives et passées.
  * @summary Lister les délégations
  */
 export function useGetDelegations<TData = Awaited<ReturnType<typeof getDelegations>>, TError = ErrorType<NonAuthentifieResponse | InterditResponse | ErreurResponse>>(
@@ -1241,7 +1241,7 @@ export const getPostDelegationsUrl = () => {
 }
 
 /**
- * Permission : `delegation.gerer`. Exigences : RF-ADM-032.
+ * Permission : `delegation.gerer`. Exigences : RF-ADM-032. Le délégant est l'utilisateur courant et doit détenir la permission par son rôle ; le délégataire a un accès actif ; durée de 90 jours au plus ; permissions réservées au président non délégables (422 `VALIDATION`). Prise en compte immédiate (cache des permissions invalidé).
  * @summary Déléguer une permission
  */
 export const postDelegations = async (delegation: NonReadonly<Delegation>, options?: Parameters<typeof clientApi>[1]): Promise<Delegation> => {
@@ -1294,7 +1294,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type PostDelegationsMutationVariables = {data: NonReadonly<Delegation>}
 
     /**
- * Permission : `delegation.gerer`. Exigences : RF-ADM-032.
+ * Permission : `delegation.gerer`. Exigences : RF-ADM-032. Le délégant est l'utilisateur courant et doit détenir la permission par son rôle ; le délégataire a un accès actif ; durée de 90 jours au plus ; permissions réservées au président non délégables (422 `VALIDATION`). Prise en compte immédiate (cache des permissions invalidé).
  * @summary Déléguer une permission
  */
 export const usePostDelegations = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,
