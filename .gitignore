@@ -9,3 +9,5 @@ coverage/
 .DS_Store
 secrets/
 *.tsbuildinfo
+# Sauvegardes Redis locales (redis-server lancé dans le dépôt)
+*.rdb
