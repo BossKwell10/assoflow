@@ -4802,16 +4802,20 @@ paths:
       - Rapports
       summary: Demander un rapport ou un export
       operationId: post_rapports
-      description: 'Exigences : RF-039, RF-071, RF-072, RF-073, RF-ADM-042. Types disponibles, formats et permissions :
+      description: 'Exigences : RF-039, RF-071, RF-072, RF-073, RF-ADM-042, RF-SUP-055. Types disponibles, formats et permissions :
         `export_cotisants` (xlsx ; `rapport.exporter` ; paramètres `campagneId` ou `exerciceId`, sinon toutes les
         échéances), `rapport_financier` (pdf ou xlsx ; `rapport.exporter` ; `exerciceId` ou `debut` + `fin`
         obligatoires, sinon 422 `VALIDATION` `PERIODE_REQUISE`), `export_membres` (xlsx ou csv ; `rapport.exporter` et
-        `membre.lire`), `export_audit` (csv ou jsonl ; `audit.exporter` ; `debut`/`fin` facultatifs). Autres types ou
-        formats → 422 `VALIDATION` (`NON_DISPONIBLE`) ; `debut` postérieur à `fin` → 422 (`PERIODE_INVALIDE`) ;
+        `membre.lire`), `export_audit` (csv ou jsonl ; `audit.exporter` ; `debut`/`fin` facultatifs),
+        `export_association_complet` (zip ; `association.modifier` ; RF-SUP-055 : archive `donnees/<table>.json` pour
+        chaque table métier du tenant, `fichiers/<clé>` pour le logo, les photos, les pièces jointes et documents reçus,
+        `manifeste.json` avec version de schéma, date, nombre de lignes et empreintes SHA-256 ; aucun secret ni
+        contenu de notification). Autres types ou formats → 422 `VALIDATION` (`NON_DISPONIBLE`) ; `debut` postérieur à `fin` → 422 (`PERIODE_INVALIDE`) ;
         campagne ou exercice inconnu → 422 `REFERENCE_INVALIDE`. Une fois la tâche `terminee`, `GET /taches/{id}`
         fournit `resultat` : `nomFichier`, `url` (lecture présignée de 5 min), `lignes` (exports), et pour le rapport
         financier `debut`, `fin`, `totaux` {ouverture, entrees, sorties, cloture}, `depenses` et `annulations`
-        (nombres de lignes). Après la purge (7 jours), `resultat.expire = true` et plus d''`url`.'
+        (nombres de lignes), pour l''export complet `tables`, `lignes` et `fichiers`. Après la purge
+        (`conservation.exports_jours`, 7 jours par défaut), `resultat.expire = true` et plus d''`url`.'
       requestBody:
         required: true
         content:
@@ -6258,10 +6262,11 @@ paths:
         valeur par défaut tant qu''aucune n''est enregistrée : `app.version_minimale` (x.y.z, défaut 1.0.0),
         `sms.expediteur` (11 caractères alphanumériques, défaut AssoFlow), `sms.ordre_fournisseurs` (liste sans
         doublon parmi agregateur_a, agregateur_b, simulateur, simulateur_b, journal), `langues.disponibles` (codes à 2
-        lettres, fr obligatoire), `conservation.notifications_jours` (30 à 3650, défaut 365),
+        lettres, fr obligatoire), `conservation.notifications_jours` (30 à 3650, défaut 396 soit 13 mois),
         `conservation.sessions_jours` (7 à 3650, défaut 90), `conservation.exports_jours` (1 à 90, défaut 7),
         `conservation.demandes_rejetees_jours` (30 à 3650, défaut 365), `supervision.url` (adresse https:// du lien de
-        supervision du tableau de bord, chaîne vide = aucun lien ; défaut vide).'
+        supervision du tableau de bord, chaîne vide = aucun lien ; défaut vide). Les durées `conservation.*` sont lues
+        par les purges quotidiennes (`purge.donnees`, `exports.purger`, docs/03 §10).'
       responses:
         '200':
           description: Succès

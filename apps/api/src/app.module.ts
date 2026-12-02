@@ -7,6 +7,7 @@ import { ProblemeFilter } from './common/probleme.filter.js';
 import { InfraModule } from './infra/infra.module.js';
 import { AssociationsModule } from './modules/associations/associations.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
+import { ConservationModule } from './modules/conservation/conservation.module.js';
 import { CotisationsModule } from './modules/cotisations/cotisations.module.js';
 import { HealthController } from './modules/health/health.controller.js';
 import { MembresModule } from './modules/membres/membres.module.js';
@@ -40,6 +41,7 @@ import { UtilisateursModule } from './modules/utilisateurs/utilisateurs.module.j
     RapportsModule,
     PlateformeModule,
     TicketsModule,
+    ConservationModule,
   ],
   controllers: [HealthController],
   providers: [

@@ -26,6 +26,12 @@ Il traduit le *Cahier des charges fonctionnel Associations & Mutuelles CI v1.0* 
 | [08-console-specification.md](08-console-specification.md) | Écrans de la console association et super-admin | Console, QA |
 | [09-qualite-tests-ci.md](09-qualite-tests-ci.md) | Stratégie de test, pipeline CI/CD, définition de « terminé » | Tous |
 | [10-backlog-mvp.md](10-backlog-mvp.md) | Épiques, stories, ordre des sprints, traçabilité RF | Tous |
+| [runbooks/](runbooks/README.md) | Runbooks d'exploitation : restauration, incident, rotation des secrets, panne SMS, appareil perdu, suspension, demandes RGPD/ARTCI | Exploitation, support |
+| [artci/](artci/README.md) | Trame du dossier de déclaration ARTCI (loi n° 2013-450) et registre des traitements — à compléter et à faire valider juridiquement | Direction, juriste |
+| [recette/](recette/cahier-recette-pilotes.md) | Cahier de recette avec les associations pilotes | QA, pilotes |
+
+Outillage hors de ce dossier (sprint 8) : tests de charge k6 dans [`../load/`](../load/README.md), test de
+restauration dans `../infra/backup/`, scans de sécurité dans `../.github/workflows/securite.yml` (voir 09 §6).
 
 ## Périmètre couvert
 

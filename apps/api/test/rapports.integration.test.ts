@@ -430,7 +430,6 @@ describe.skipIf(!baseDisponible)('tableau de bord, rapports et audit (intégrati
       { type: 'rapport_financier', format: 'csv', parametres: { exerciceId: A.exerciceId } },
       { type: 'rapport_financier', format: 'pdf', parametres: { debut: mois(1), fin: mois(-1) } },
       { type: 'rapport_moral', format: 'pdf' },
-      { type: 'export_association_complet', format: 'zip' },
     ];
     for (const corps of invalides) {
       const r = await appeler(b, 'POST', '/v1/rapports', { jeton: jetonT, corps });

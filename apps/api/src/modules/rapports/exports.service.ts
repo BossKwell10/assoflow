@@ -9,6 +9,7 @@ import { FilesService } from '../../infra/files/files.js';
 import { STOCKAGE_OBJETS, type StockageObjets } from '../../infra/stockage/stockage-objets.js';
 import { AuditLectureService } from '../audit/audit-lecture.service.js';
 import { AuditService } from '../audit/audit.service.js';
+import { lireDureesConservation } from '../conservation/durees.js';
 import { DiffusionService } from '../notifications/diffusion.service.js';
 import { TachesService, type TacheEnCours } from '../taches/taches.service.js';
 import { calculerRapportFinancier, pdfRapportFinancier, xlsxRapportFinancier } from './rapport-financier.js';
@@ -19,6 +20,8 @@ const TYPES: Record<string, { formats: readonly string[]; permissions: readonly 
   rapport_financier: { formats: ['pdf', 'xlsx'], permissions: ['rapport.exporter'] },
   export_membres: { formats: ['xlsx', 'csv'], permissions: ['rapport.exporter', 'membre.lire'] },
   export_audit: { formats: ['csv', 'jsonl'], permissions: ['audit.exporter'] },
+  /** Portabilité (E10-05, RF-SUP-055) : gestionnaire dans ConservationModule (ExportCompletService). */
+  export_association_complet: { formats: ['zip'], permissions: ['association.modifier'] },
 };
 
 const MIME: Record<string, string> = {
@@ -26,10 +29,8 @@ const MIME: Record<string, string> = {
   pdf: 'application/pdf',
   csv: 'text/csv; charset=utf-8',
   jsonl: 'application/x-ndjson',
+  zip: 'application/zip',
 };
-
-/** Durée de conservation des fichiers produits (docs/03 §10, docs/06 §7). */
-export const JOURS_CONSERVATION_EXPORTS = 7;
 
 /** Ligne CSV (séparateur `;`, guillemets si nécessaire), sans fin de ligne. */
 export function ligneCsv(valeurs: unknown[]): string {
@@ -53,8 +54,9 @@ const jour = () => new Date().toISOString().slice(0, 10);
  * Rapports et exports asynchrones (E8-03, E8-04, docs/06 §7) : `POST /rapports` → tâche (file `rapports`) →
  * fichier `exports/<aid>/<tache>.<ext>` → URL de lecture de 5 min par `GET /taches/{id}`. Types disponibles :
  * `export_cotisants` (RF-039), `rapport_financier` (RF-071/072, RG-RAP-003), `export_membres` (RF-039),
- * `export_audit` (RF-ADM-042). La demande et chaque génération sont tracées dans l'audit (docs/04 §7).
- * Les fichiers sont supprimés après 7 jours (`exports.purger`).
+ * `export_audit` (RF-ADM-042) ; `export_association_complet` (RF-SUP-055) est produit par ExportCompletService. La
+ * demande et chaque génération sont tracées dans l'audit (docs/04 §7).
+ * Les fichiers sont supprimés après `conservation.exports_jours` jours, 7 par défaut (`exports.purger`).
  */
 @Injectable()
 export class ExportsService implements OnModuleInit {
@@ -111,6 +113,7 @@ export class ExportsService implements OnModuleInit {
         parametres = { format: d.format, debut: p.debut, fin: p.fin, exerciceId: p.exerciceId };
         break;
       case 'export_membres':
+      case 'export_association_complet':
         parametres = { format: d.format };
         break;
       default:
@@ -387,17 +390,17 @@ export class ExportsService implements OnModuleInit {
     return { _cle: cle, nomFichier: `audit-${jour()}.${format}`, lignes: n };
   }
 
-  // --- Purge (docs/03 §10 : fichiers d'export supprimés après 7 jours) ---------------------------------------
+  // --- Purge (docs/03 §10 : fichiers d'export supprimés après `conservation.exports_jours`, 7 par défaut) -------
 
   async purger(associationId: string): Promise<number> {
     const contexte = { requestId: `job-exports-${associationId}`, associationId };
     const anciennes = await this.db.tx(
-      (tx) =>
+      async (tx) =>
         tx.query<{ id: string; cle: string }>(
           `SELECT id, resultat->>'_cle' AS cle FROM taches
             WHERE statut = 'terminee' AND resultat ? '_cle'
               AND termine_at < now() - make_interval(days => $1)`,
-          [JOURS_CONSERVATION_EXPORTS],
+          [(await lireDureesConservation(tx)).exportsJours],
         ),
       contexte,
     );

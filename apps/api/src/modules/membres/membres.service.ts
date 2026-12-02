@@ -287,51 +287,72 @@ export class MembresService {
   async anonymiser(auth: AuthRequete, id: string, motif: string) {
     let photo: string | null = null;
     const dto = await this.db.tx(async (tx) => {
-      const l = await this.lecture.ligne(tx, id, true);
-      this.exigerNonAnonymise(l);
-      if (l.a_acces_app) {
-        throw new ErreurMetier(
-          'ETAT_INCOMPATIBLE',
-          'Ce membre a un accès actif à l’application : révoquez-le avant l’anonymisation',
-        );
-      }
-      photo = l.photo_cle;
-      const familles = await tx.query<{ id: string }>(
-        `UPDATE familles SET chef_famille_id = NULL WHERE chef_famille_id = $1 RETURNING id`,
-        [id],
-      );
-      await tx.query(
-        `UPDATE membres SET nom = 'Anonyme', prenoms = '', sexe = NULL, date_naissance = NULL, telephone = NULL,
-                telephone_whatsapp = false, email = NULL, village_origine = NULL, lieu_residence = NULL,
-                photo_cle = NULL, famille_id = NULL, user_id = NULL, notes = NULL, canal_prefere = 'aucun',
-                etat = 'desactive', motif_etat = 'Fiche anonymisée', doublon_statut = NULL, doublon_de = NULL,
-                empreinte_creation = NULL, anonymise_at = now()
-          WHERE id = $1`,
-        [id],
-      );
-      const ayants = await tx.query(
-        `UPDATE ayants_droit SET nom = 'Anonyme', prenoms = '', date_naissance = NULL, empreinte_creation = NULL,
-                deleted_at = coalesce(deleted_at, now())
-          WHERE membre_id = $1`,
-        [id],
-      );
-      await this.audit.tracer(tx, {
-        associationId: auth.associationId!,
-        action: 'membre.anonymise',
-        entiteType: 'membre',
-        entiteId: id,
-        avant: { etat: l.etat },
-        apres: {
-          numero: l.numero,
-          motif,
-          ayantsDroitEffaces: ayants.rowCount ?? 0,
-          famillesSansChef: familles.rows.map((f) => f.id),
-        },
-      });
+      photo = await this.anonymiserFiche(tx, id, auth.associationId!, motif);
       return this.lecture.dto(tx, id);
     });
     if (photo) await this.supprimerObjet(photo);
     return dto;
+  }
+
+  /**
+   * RG-MBR-009 dans la transaction courante (fiche verrouillée), avec sa trace
+   * d'audit ; `systeme` = anonymisation par la purge de conservation (docs/03 §10, acteur système). Renvoie la clé
+   * de la photo à supprimer après le commit.
+   */
+  async anonymiserFiche(
+    tx: Tx,
+    id: string,
+    associationId: string,
+    motif: string,
+    systeme = false,
+  ): Promise<string | null> {
+    const l = await this.lecture.ligne(tx, id, true);
+    this.exigerNonAnonymise(l);
+    if (l.a_acces_app) {
+      throw new ErreurMetier(
+        'ETAT_INCOMPATIBLE',
+        'Ce membre a un accès actif à l’application : révoquez-le avant l’anonymisation',
+      );
+    }
+    const familles = await tx.query<{ id: string }>(
+      `UPDATE familles SET chef_famille_id = NULL WHERE chef_famille_id = $1 RETURNING id`,
+      [id],
+    );
+    await tx.query(
+      `UPDATE membres SET nom = 'Anonyme', prenoms = '', sexe = NULL, date_naissance = NULL, telephone = NULL,
+              telephone_whatsapp = false, email = NULL, village_origine = NULL, lieu_residence = NULL,
+              photo_cle = NULL, famille_id = NULL, user_id = NULL, notes = NULL, canal_prefere = 'aucun',
+              etat = 'desactive', motif_etat = 'Fiche anonymisée', doublon_statut = NULL, doublon_de = NULL,
+              empreinte_creation = NULL, anonymise_at = now()
+        WHERE id = $1`,
+      [id],
+    );
+    const ayants = await tx.query(
+      `UPDATE ayants_droit SET nom = 'Anonyme', prenoms = '', date_naissance = NULL, empreinte_creation = NULL,
+              deleted_at = coalesce(deleted_at, now())
+        WHERE membre_id = $1`,
+      [id],
+    );
+    await this.audit.tracer(tx, {
+      associationId,
+      ...(systeme ? { acteurId: null, acteurType: 'systeme' as const } : {}),
+      action: 'membre.anonymise',
+      entiteType: 'membre',
+      entiteId: id,
+      avant: { etat: l.etat },
+      apres: {
+        numero: l.numero,
+        motif,
+        ayantsDroitEffaces: ayants.rowCount ?? 0,
+        famillesSansChef: familles.rows.map((f) => f.id),
+      },
+    });
+    return l.photo_cle;
+  }
+
+  /** Suppression best effort d'un objet du stockage (photo d'une fiche anonymisée, après le commit). */
+  async supprimerPhoto(cle: string): Promise<void> {
+    await this.supprimerObjet(cle);
   }
 
   /** Photo (RF-020) : objet déposé hors transaction, ancienne photo supprimée après le commit. */
