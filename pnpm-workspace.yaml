@@ -4,3 +4,6 @@ packages:
 onlyBuiltDependencies:
   - esbuild
   - '@swc/core'
+# Correctifs de sécurité de dépendances transitives (E10-02, docs/09 §1) : montées compatibles uniquement.
+overrides:
+  'cross-spawn@>=7.0.0 <7.1.0': '^7.1.2'

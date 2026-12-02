@@ -396,10 +396,14 @@ describe.skipIf(!baseDisponible)('campagnes et échéances (intégration Postgre
     ).rows[0].n;
     expect(apres - avant).toBe(2 * 4);
 
-    // Réduction : refusée si elle supprime une échéance déjà imputée ; acceptée sinon.
+    // Réduction : refusée si elle supprime une échéance déjà imputée ; acceptée sinon. La fin est placée la
+    // veille de l'échéance imputée f1 (quel que soit le jour du mois où le test tourne).
+    const veilleF1 = new Date(Date.parse(`${f1!.dateEcheance}T00:00:00Z`) - 86_400_000)
+      .toISOString()
+      .slice(0, 10);
     const refus = await appeler(b, 'PATCH', `/v1/campagnes/${c.id}`, {
       jeton: jetonTresorier,
-      corps: { dateFin: mois(0, 28) },
+      corps: { dateFin: veilleF1 },
     });
     expect(refus.statusCode).toBe(422);
     expect(refus.json().code).toBe('ECHEANCE_DEJA_IMPUTEE');

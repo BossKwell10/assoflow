@@ -39,16 +39,20 @@ export class DatabaseService implements OnModuleDestroy {
 
   /**
    * Exécute `travail` dans une transaction portant le contexte tenant.
-   * Sans contexte explicite, utilise celui de la requête courante.
+   * Sans contexte explicite, utilise celui de la requête courante. `lectureCoherente` : transaction en lecture
+   * seule sur un instantané unique (REPEATABLE READ), pour une lecture cohérente de plusieurs tables (export complet).
    */
   async tx<T>(
     travail: (tx: Tx) => Promise<T>,
     contexte: ContexteRequete | undefined = contexteCourant(),
+    options: { lectureCoherente?: boolean } = {},
   ): Promise<T> {
     if (!this.pool) throw new Error('Base de données non configurée (DATABASE_APP_URL)');
     const client = await this.pool.connect();
     try {
-      await client.query('BEGIN');
+      await client.query(
+        options.lectureCoherente ? 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY' : 'BEGIN',
+      );
       await client.query(
         `SELECT set_config('app.association_id', $1, true),
                 set_config('app.user_id', $2, true),

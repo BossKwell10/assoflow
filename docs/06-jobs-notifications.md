@@ -30,9 +30,9 @@ Messages en échec définitif : statut `echec`, compteur Prometheus, visibles da
 | `exercices.preparer` | Tous les jours 03:00 | RG-EXE-004 |
 | `avances.imputer` | Toutes les heures | RG-COT-022 (filet de sécurité ; l'imputation se fait aussi à la génération) |
 | `notifications.reprise` | Toutes les minutes | Lignes `en_attente` depuis > 2 min sans job |
-| `audit.verifier_chaine` | Tous les jours 01:00 | Recalcule la chaîne de hash par tenant ; alerte si rupture |
+| `audit.verifier_chaine` | Tous les jours 01:00 | Recalcule la chaîne de hash par tenant et pour la plateforme ; alerte si rupture (§9) |
 | `audit.exporter_worm` | Tous les jours 01:30 | Export JSONL du jour vers S3 (verrouillage objet) |
-| `purge.donnees` | Tous les jours 04:00 | Durées du §10 de 03-regles-metier |
+| `purge.donnees` | Tous les jours 04:00 | Durées du §10 de 03-regles-metier (précisions sprint 8) |
 | `delegations.expirer`, `acces.expirer_mandats` | Toutes les heures | Statut `expire` à la date de fin ; invalidation du cache de permissions |
 | `acces_support.expirer` | Toutes les 5 min | Fin d'accès support → révocation des jetons |
 | `quotas.alerter` | Toutes les heures | Alerte au président à 80 % et 100 % du quota SMS |
@@ -108,7 +108,7 @@ montants avec espace des milliers (`25 000`), dates `JJ/MM/AAAA`.
 | `rapport_moral` | PDF | RF-073 (Should) |
 | `export_audit` | CSV / JSONL | RF-ADM-042 |
 | `import_membres_analyse`, `import_membres_confirmer` | rapport JSON | RF-024, RG-MBR-007 |
-| `export_association_complet` | ZIP (JSON + fichiers) | Portabilité, RF-SUP-055 |
+| `export_association_complet` | ZIP (JSON + fichiers) | Portabilité, RF-SUP-055 ; permission `association.modifier` (§9) |
 
 Cycle : `POST` → `202 { tacheId }` → la console interroge `GET /v1/taches/{id}` toutes les 2 s (ou notification) →
 `terminee` avec URL présignée valable 5 min ; fichier supprimé après 7 jours.
@@ -125,3 +125,12 @@ Cycle : `POST` → `202 { tacheId }` → la console interroge `GET /v1/taches/{i
 | Quotas | Mois civil GMT. `quotas.alerter` (toutes les heures) : alerte prioritaire `quota_sms` aux présidents à 80 % puis 100 %, une fois par seuil et par mois (`consommation_sms.alerte_*_at`). |
 | Modèles | Texte personnalisé par l'association > modèle global en base > défaut du code (`packages/contracts`, `MODELES_NOTIFICATION`). OTP et `quota_sms` non personnalisables. L'édition des modèles globaux (P12) arrive avec la console plateforme (sprint 7). |
 | Non livré | Métriques Prometheus `notifications_*` (sprint 8), WhatsApp et push (phase 2), expéditeur par fournisseur dans `parametres_plateforme` (variables d'environnement au MVP). |
+
+## 9. Implémentation (sprint 8)
+
+| Sujet | Implémentation |
+| --- | --- |
+| `purge.donnees` | `PurgesService` (module `conservation`) : voir 03 §10, précisions sprint 8. |
+| `audit.verifier_chaine` | `ChaineAuditService.verifier()` : chaîne plateforme puis chaque association (tous statuts), une transaction par chaîne, contexte super-admin. Rupture → log d'erreur par chaîne et une trace plateforme `audit.chaine_rompue` (acteur `systeme`, liste des ruptures) ; bilan journalisé à chaque exécution. Pas d'endpoint de consultation : le dernier résultat se lit dans les logs et l'audit plateforme. |
+| Fonction SQL | `app_verifier_chaine_audit(p_association uuid) RETURNS TABLE (lignes bigint, premiere_rupture bigint, motif text)` (migration 0012, `SECURITY DEFINER`, `STABLE`). `p_association` NULL = chaîne plateforme. Recalcule `sha256(hash_precedent\|association_id\|acteur_id\|action\|entite_type\|entite_id\|avant\|apres\|created_at)` dans l'ordre des `id` et compare `hash_precedent` au hash de la ligne précédente (`0`×64 pour la première). `premiere_rupture` = `audit_log.id` de la première ligne fautive, `motif` = `hash_precedent` (maillon manquant ou inséré) ou `hash` (contenu modifié) ; tous deux NULL si la chaîne est intacte. Appel par le rôle applicatif : super-admin (`app.role_plateforme`) ou tenant courant, sinon `42501` ; par le propriétaire (scripts) sans contexte. `app_verifier_chaines_audit() RETURNS TABLE (association_id uuid, lignes bigint, premiere_rupture bigint, motif text)` vérifie toutes les chaînes (plateforme = `association_id` NULL), par ex. après une restauration : `SELECT * FROM app_verifier_chaines_audit() WHERE premiere_rupture IS NOT NULL` (aucune ligne = intact). Le trigger de chaînage et la vérification sont figés sur `TimeZone = UTC` et `DateStyle = ISO, MDY` (rendu de `created_at::text`). |
+| `export_association_complet` | `ExportCompletService` (file `rapports`). Lecture de toutes les tables dans une seule transaction `REPEATABLE READ READ ONLY`, par curseur serveur (lots de 500), JSON écrit en flux dans le ZIP (bibliothèque `fflate`, compression deflate ; fichiers stockés sans recompression). Contenu : `donnees/<table>.json` (tableau de lignes, colonnes de la base) pour association, utilisateurs (id, nom, prénoms seulement), rôles, accès, délégations, exercices, catégories de membres et de dépenses, familles, membres, ayants droit, consentements, projets, campagnes, échéances, comptes, paiements, imputations, dépenses, validations, transferts, ajustements, mouvements, documents, pièces jointes, réunions, présences, annonces, notifications (sans `contenu`), consommation SMS, audit du tenant (avec `hash`) ; `fichiers/<clé de stockage>` (logo, photos, pièces jointes et documents reçus non supprimés, images d'annonce) ; `manifeste.json` (`format`, `versionFormat` = 1, `versionSchema` = dernière migration appliquée, `genereLe`, association, tables avec `lignes`, `octets`, `sha256`, fichiers avec `octets`, `sha256`, `fichiersAbsents`). Exclus : hash de mot de passe, TOTP, codes de secours, OTP, sessions, appareils, clés d'idempotence, `empreinte_creation`, tâches. Audit `export.association_complet_genere` (taille et SHA-256 de l'archive). L'archive est assemblée en mémoire avant le dépôt (l'interface de stockage prend un tampon) ; fichier purgé comme les autres exports. |

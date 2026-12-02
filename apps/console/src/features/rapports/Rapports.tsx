@@ -321,7 +321,7 @@ function Exports() {
       <Si permission="audit.exporter">
         <BoutonDemandeRapport
           libelle={t('rapports.exportAudit')}
-          demande={() => ({ type: 'export_audit', format: 'xlsx' })}
+          demande={() => ({ type: 'export_audit', format: 'csv' })}
         />
       </Si>
       {/* Export complet de l'association : président (permission réservée association.modifier). */}

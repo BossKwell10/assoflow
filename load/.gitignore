@@ -1,0 +1,4 @@
+# État et jetons des comptes fictifs du test de charge : secrets de session, jamais versionnés.
+donnees/
+# Résultats d'exécution k6
+resultats/

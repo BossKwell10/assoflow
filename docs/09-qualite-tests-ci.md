@@ -40,6 +40,8 @@ Le dépôt est hébergé sur GitHub (dépôt privé). Le pipeline de référence
 | --- | --- | --- |
 | `verifier` | chaque push et pull request | install figée, Prettier, migrations sur PostgreSQL 17 vierge (deux fois, pour l'idempotence), lint, typecheck, tests (dont intégration RLS), build |
 | `images` | push sur `main` et tags `v*` | build des images `api` et `console`, publication sur GitHub Container Registry (`ghcr.io/<owner>/assoflow/<app>`), tags SHA court et version, scan Trivy (HIGH/CRITICAL bloquants) |
+| `dependances` (`securite.yml`) | mêmes déclencheurs + lundi 04:30 UTC + manuel | `pnpm audit --prod --audit-level high` (bloquant) ; audit de toutes les dépendances pour information |
+| `trivy` (`securite.yml`) | idem | Trivy `fs` du dépôt : dépendances, configuration (Dockerfile, IaC), secrets ; HIGH/CRITICAL corrigeables bloquants |
 | `deployer_*` | à ajouter avec l'infrastructure | dev automatique sur `main`, staging sur tag `vX.Y.Z-rcN`, production manuelle (environnement GitHub protégé avec approbation) sur tag `vX.Y.Z` |
 
 Le déploiement exécute `infra/deploy.sh <env> <version>` : migration one-shot, puis
@@ -72,3 +74,27 @@ Une story est terminée quand :
 | 5. 100 % hors ligne pour la caisse | Tests mobile en mode avion + tests sync §10 |
 | 6. Créer une association en 5 min | Playwright P4 |
 | 7. Toutes les exigences Must couvertes et testées | Matrice de traçabilité générée depuis 10-backlog-mvp (RF → story → tests) |
+
+## 6. Outillage de durcissement (sprint 8, E10)
+
+Au sprint 8, les outils sont livrés ; les campagnes sur les VPS réels (charge sur staging, restauration en
+environnement jetable en Côte d'Ivoire), la recette avec les pilotes et le dépôt ARTCI restent à mener par l'équipe.
+
+| Story | Outil | Lancer | État |
+| --- | --- | --- | --- |
+| E10-01 Charge | `load/` : `preparer-donnees.mjs` (données fictives + jetons, refuse la production), scénarios k6 `sync.js` (pull initial, push de lots de 50, pull incrémental) et `console-paiements.js` ; seuils k6 = p95 push < 800 ms, 0 erreur 5xx, 0 `ERREUR_INTERNE` | `load/README.md` | Fumée k6 vérifiée en local ; campagne 10× sur staging **à faire** |
+| E10-02 Sécurité | Workflow `.github/workflows/securite.yml` (§3) | automatique ; local : `pnpm audit --prod --audit-level high`, `docker run --rm -v "$PWD":/src aquasec/trivy:0.77.0 fs --scanners vuln,secret,misconfig --severity HIGH,CRITICAL --skip-dirs '**/node_modules' /src` | En place ; Semgrep et ZAP baseline **non livrés** |
+| E10-03 Restauration | `infra/backup/test-restauration.sh` (+ `Dockerfile.restauration`, `pgbackrest.conf.exemple`) : restauration pgBackRest dans un conteneur jetable, durée vs RTO, comptages, chaînes d'audit (`app_verifier_chaine_audit`, migration 0012) ; runbooks `docs/runbooks/` | `docs/runbooks/restauration.md` §3 | Validé sur un dépôt local (dernier état, PITR, falsification détectée) ; job mensuel sur l'infrastructure **à planifier** |
+| E10-06 Recette | `docs/recette/cahier-recette-pilotes.md` (parcours 08 §8, critères §5, hors ligne, colonnes résultat / anomalie / décision) | avec les pilotes | **À mener** |
+| E10-07 ARTCI | `docs/artci/` : trame de déclaration et registre (champs à compléter, qualifications à confirmer juridiquement) | — | **Relecture juridique et dépôt à faire** |
+
+Résultats du sprint 8 (poste de développement, à refaire sur staging) :
+
+- `pnpm audit --prod` : aucune vulnérabilité haute ; 1 modérée (`uuid` < 11.1.1 via `exceljs`, correction = montée
+  majeure non compatible, à suivre avec `exceljs`). Toutes dépendances : 1 critique de développement
+  (`cross-spawn` 7.0.6 via ESLint) corrigée par `overrides` dans `pnpm-workspace.yaml` (7.1.2).
+- Trivy `fs` (0.77.0) : 0 vulnérabilité, 0 secret, 0 mauvaise configuration HIGH/CRITICAL.
+- k6 en local (une instance de l'API, base partagée) : push de 50 paiements ≈ 1,65 s (≈ 33 ms par élément),
+  p95 ≈ 4,5 s à 3 appareils ; console p95 < 100 ms. **L'objectif « p95 push < 800 ms » n'est pas acquis** : la
+  campagne sur staging doit le confirmer ou l'infirmer (piste : traitement par élément en transaction séparée,
+  docs/05 §11).

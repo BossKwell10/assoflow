@@ -1,0 +1,58 @@
+name: Sécurité
+
+# E10-02 (docs/09 §1) : audit des dépendances de production et scan Trivy du dépôt (dépendances, fichiers de
+# configuration / IaC, secrets). Mêmes déclencheurs que la CI, plus un passage hebdomadaire pour les nouvelles
+# vulnérabilités publiées sans changement de code. Les images Docker sont scannées par le job `images` de ci.yml.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  schedule:
+    - cron: '30 4 * * 1' # lundi 04:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: securite-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dependances:
+    name: Audit des dépendances (pnpm)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      # Lit le lockfile, sans installation. Dépendances de production uniquement ; bloquant à partir de « high ».
+      - name: pnpm audit (production, high et critical bloquants)
+        run: pnpm audit --prod --audit-level high
+      # Dépendances de développement (outillage, jamais déployées) : affichées pour information, non bloquantes.
+      - name: pnpm audit (toutes dépendances, informatif)
+        if: always()
+        continue-on-error: true
+        run: pnpm audit --audit-level high
+
+  trivy:
+    name: Trivy (dépendances, configuration, secrets)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Scan du système de fichiers
+        # Même action et même épinglage que le scan d'images de ci.yml (commit de v0.36.0).
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+          skip-dirs: node_modules,apps/api/dist,apps/console/dist,packages/contracts/dist,packages/db/dist

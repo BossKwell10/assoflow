@@ -35,10 +35,10 @@ describe('A26 — Journal d’audit (RF-ADM-040 à 044)', () => {
     await waitFor(() => expect(requetesVers('POST', '/v1/rapports')).toHaveLength(1));
     expect(requetesVers('POST', '/v1/rapports')[0]!.corps).toEqual({
       type: 'export_audit',
-      format: 'xlsx',
+      format: 'csv',
       parametres: { debut: '2027-03-01' },
     });
-    expect(await screen.findByRole('link', { name: 'Télécharger export_audit.xlsx' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'Télécharger export_audit.csv' })).toBeInTheDocument();
   });
 
   it('sans audit.exporter, pas d’export ; sans audit.lire, accès refusé', async () => {

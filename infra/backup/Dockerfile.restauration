@@ -1,0 +1,14 @@
+# Image jetable du test de restauration (E10-03, infra/backup/test-restauration.sh) : PostgreSQL 17 + pgBackRest.
+# Même version majeure de PostgreSQL que la production (docs/01 §2). Dans l'environnement de restauration, épingler
+# l'image de base par digest : --build-arg IMAGE_POSTGRES=postgres:17-bookworm@sha256:…
+ARG IMAGE_POSTGRES=postgres:17-bookworm
+FROM ${IMAGE_POSTGRES}
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends pgbackrest ca-certificates \
+ && rm -rf /var/lib/apt/lists/* \
+ && install -d -o postgres -g postgres -m 0750 /var/log/pgbackrest /var/lib/pgbackrest /var/spool/pgbackrest
+
+USER postgres
+HEALTHCHECK NONE
+CMD ["sleep", "infinity"]

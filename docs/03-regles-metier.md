@@ -194,3 +194,18 @@ charges ; elles sont à confirmer avec les associations pilotes.
 | Notifications envoyées | 13 mois | Suppression du contenu, compteurs conservés |
 | Exports et rapports générés | 7 jours | Suppression du fichier |
 | Sauvegardes | 90 jours (RNF-011) | Rotation |
+
+### Précisions d'implémentation (sprint 8, E10-04)
+
+| Donnée | Implémentation |
+| --- | --- |
+| Paramètres | Durées réglables lues à chaque exécution dans `parametres_plateforme` (P11), défaut tant qu'aucune valeur n'est enregistrée : `conservation.notifications_jours` (396 j ≈ 13 mois), `conservation.sessions_jours` (90), `conservation.exports_jours` (7), `conservation.demandes_rejetees_jours` (365). Fixes : OTP 24 h, clés d'idempotence 7 j, membres 5 ans. |
+| Exécution | Job `purge.donnees` (04:00 GMT, file `maintenance`), aussi appelable à la demande (`PurgesService.executer()`). Idempotent. Tables hors tenant dans une transaction plateforme ; puis **chaque association, quel que soit son statut** (active, suspendue, archivée) dans sa propre transaction et son contexte RLS ; l'échec d'une association n'arrête pas les autres. Compteurs journalisés et résumé tracé dans l'audit plateforme (`conservation.purge_executee`, acteur `systeme`). |
+| Codes OTP | Lignes `otp_codes` créées depuis plus de 24 h supprimées. |
+| Sessions | Session terminée (`coalesce(revoque_at, expire_at)`) depuis plus de `conservation.sessions_jours` supprimée ; le lien `remplace_par` d'une session conservée vers une session supprimée est effacé. |
+| Notifications | Statut autre que `en_attente`, créées depuis plus de `conservation.notifications_jours` : `contenu`, `destinataire` et `derniere_erreur` effacés, `contenu_efface_at` posé ; statut, canal, modèle, unités, dates et `consommation_sms` conservés. |
+| Idempotence | `idempotence` (par tenant) et `idempotence_plateforme` : clés de plus de 7 jours supprimées. |
+| Membres désactivés | Date de désactivation `membres.desactive_at` tenue par trigger (migration 0012 ; reprise de l'existant depuis l'audit `membre.desactive`). Au-delà de 5 ans : anonymisation RG-MBR-009 (même code que l'anonymisation manuelle), audit `membre.anonymise` acteur `systeme` dans la chaîne du tenant, photo supprimée après le commit. Un membre ayant encore un accès actif à l'application est laissé en l'état (compteur `membresIgnores`, avertissement) : l'accès doit d'abord être révoqué. |
+| Demandes d'association | Demandes `rejetee` traitées depuis plus de `conservation.demandes_rejetees_jours` supprimées, pièces jointes stockées comprises. |
+| Exports | Inchangé : `exports.purger` (03:40 GMT) supprime les fichiers après `conservation.exports_jours` (associations actives). |
+| Hors périmètre | Écritures financières, reçus, audit : jamais modifiés ni supprimés par la purge (archivage froid à 10 ans non livré). Sauvegardes : rotation par l'outillage d'infrastructure. |

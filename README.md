@@ -14,7 +14,8 @@ L'application mobile offline-first viendra dans `apps/mobile`.
 | `packages/contracts` | Schémas Zod, permissions, codes d'erreur partagés                                                |
 | `packages/db`        | Migrations SQL (PostgreSQL 17, RLS) et script de migration                                       |
 | `docs/`              | Dossier de développement : architecture, données, règles, API (`openapi.yaml`), console, backlog |
-| `infra/`             | Infrastructure locale (production : Ansible + Docker Swarm, à venir)                             |
+| `infra/`             | Infrastructure locale, test de restauration pgBackRest (production : Ansible + Swarm, à venir)   |
+| `load/`              | Tests de charge k6 (synchronisation, saisie console) et préparation des données fictives         |
 
 ## Démarrer en local
 

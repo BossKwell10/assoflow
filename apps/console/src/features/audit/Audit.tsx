@@ -43,7 +43,7 @@ export function Audit() {
             libelle={t('audit.exporter')}
             demande={() => ({
               type: 'export_audit',
-              format: 'xlsx',
+              format: 'csv',
               parametres: sansVides({ debut: recherche.du, fin: recherche.au }),
             })}
           />

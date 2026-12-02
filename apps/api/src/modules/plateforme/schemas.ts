@@ -114,9 +114,10 @@ export const PARAMETRES_PLATEFORME = {
       .refine((v) => v.includes('fr'), 'Le français reste disponible'),
     defaut: ['fr'],
   },
+  /** Contenu des notifications envoyées effacé après ce délai (docs/03 §10 : 13 mois ≈ 396 jours). */
   'conservation.notifications_jours': {
     schema: z.number().int().min(30).max(3650),
-    defaut: 365,
+    defaut: 396,
   },
   'conservation.sessions_jours': {
     schema: z.number().int().min(7).max(3650),
