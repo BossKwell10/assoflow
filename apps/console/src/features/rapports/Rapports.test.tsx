@@ -137,7 +137,7 @@ describe('A24 — Rapports et exports (RF-071 à 075, RF-039)', () => {
     });
     await u.click(within(exports).getByRole('button', { name: 'Exporter le journal d’audit' }));
     await waitFor(() => expect(requetesVers('POST', '/v1/rapports')).toHaveLength(2));
-    expect(requetesVers('POST', '/v1/rapports')[1]!.corps).toEqual({ type: 'export_audit', format: 'xlsx' });
+    expect(requetesVers('POST', '/v1/rapports')[1]!.corps).toEqual({ type: 'export_audit', format: 'csv' });
 
     const taches = screen.getByRole('table', { name: 'Dernières demandes' });
     await waitFor(() => expect(within(taches).getAllByRole('row').length).toBeGreaterThanOrEqual(3));
