@@ -55,7 +55,9 @@ jobs:
           psql "$DATABASE_URL" -c "ALTER ROLE assoflow_app PASSWORD 'assoflow'"
       # Une tâche à la fois : les tests d'intégration de l'API (PostgreSQL, argon2) et ceux de la console se
       # disputaient la machine et dépassaient leurs délais.
-      - run: pnpm turbo run lint typecheck test build --concurrency=1
+      # Sans préfixe de journal : les commandes « ::error » des reporters de test deviennent des annotations
+      # (fichier et nom du test en échec visibles sans accès aux journaux).
+      - run: pnpm turbo run lint typecheck test build --concurrency=1 --log-prefix=none
 
   images:
     name: Images Docker
