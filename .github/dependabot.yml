@@ -7,6 +7,13 @@ updates:
     groups:
       mineures:
         update-types: [minor, patch]
+    ignore:
+      # Types alignés sur Node 24 (images et .nvmrc) : pas de @types/node d'une version supérieure.
+      - dependency-name: '@types/node'
+        versions: ['>=25']
+      # Vitest 5 casse la suite de tests : migration à planifier à la main.
+      - dependency-name: vitest
+        versions: ['>=5']
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
