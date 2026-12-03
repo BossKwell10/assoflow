@@ -37,7 +37,7 @@
   },
   "devDependencies": {
     "@swc/core": "^1.13.0",
-    "@types/node": "^22.18.0",
+    "@types/node": "^26.6.11",
     "@types/pdfmake": "^0.3.5",
     "@types/pg": "^8.15.0",
     "unplugin-swc": "^1.5.7",
