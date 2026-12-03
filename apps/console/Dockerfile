@@ -12,7 +12,9 @@ RUN pnpm turbo run build --filter=@assoflow/console...
 FROM nginxinc/nginx-unprivileged:1.31-alpine
 # Correctifs Alpine publiés après l'image de base (le scan Trivy bloque sur HIGH/CRITICAL corrigeables).
 USER root
-RUN apk upgrade --no-cache
+# Valeur changée à chaque run de CI : la couche n'est jamais reprise du cache.
+ARG APK_RAFRAICHIR=local
+RUN echo "apk : $APK_RAFRAICHIR" && apk upgrade --no-cache
 USER 101
 COPY apps/console/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /repo/apps/console/dist /usr/share/nginx/html
