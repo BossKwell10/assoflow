@@ -90,6 +90,8 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          # Force la ré-exécution de « apk upgrade » malgré le cache GHA (nouveaux correctifs Alpine).
+          build-args: APK_RAFRAICHIR=${{ github.run_id }}-${{ github.run_attempt }}
           cache-from: type=gha,scope=${{ matrix.app }}
           cache-to: type=gha,mode=max,scope=${{ matrix.app }}
       - name: Scan de vulnérabilités

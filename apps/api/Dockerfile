@@ -17,7 +17,10 @@ ENV NODE_ENV=production
 WORKDIR /app
 # Correctifs Alpine publiés après l'image de base (le scan Trivy bloque sur HIGH/CRITICAL corrigeables) ;
 # npm et corepack, inutiles à l'exécution (node lancé directement), sont retirés avec leurs dépendances.
-RUN apk upgrade --no-cache && apk add --no-cache tini \
+# Valeur changée à chaque run de CI : la couche n'est jamais reprise du cache, sinon les correctifs
+# publiés depuis le premier build ne seraient jamais installés.
+ARG APK_RAFRAICHIR=local
+RUN echo "apk : $APK_RAFRAICHIR" && apk upgrade --no-cache && apk add --no-cache tini \
  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
            /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 COPY --from=build --chown=node:node /out ./
