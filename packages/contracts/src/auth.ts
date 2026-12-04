@@ -53,6 +53,7 @@ export const refreshSchema = z.object({
   refreshToken: z.string().min(1).optional(),
 });
 
+/** `null` : retour à l'espace plateforme (agent plateforme qui a aussi un accès association). */
 export const contexteSchema = z.object({
-  associationId: z.uuid(),
+  associationId: z.uuid().nullable(),
 });

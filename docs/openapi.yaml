@@ -389,7 +389,9 @@ paths:
       operationId: post_auth_contexte
       description: 'Renvoie un nouvel access token portant `aid` (le refresh token n''est pas renouvelé). 403
         ACCES_REVOQUE sans accès actif au mandat en cours. À la connexion, l''association est choisie d''office si
-        l''utilisateur n''en a qu''une.'
+        l''utilisateur n''en a qu''une. Un agent plateforme qui a aussi un accès association y entre avec un jeton
+        sans `pf` ; `associationId: null` le ramène à l''espace plateforme (jeton `pf` sans `aid`, 403
+        PERMISSION_REFUSEE sans rôle plateforme). Un jeton ne porte jamais `aid` et `pf` ensemble.'
       requestBody:
         required: true
         content:
@@ -398,7 +400,9 @@ paths:
               type: object
               properties:
                 associationId:
-                  type: string
+                  type:
+                  - string
+                  - 'null'
                   format: uuid
               required:
               - associationId
