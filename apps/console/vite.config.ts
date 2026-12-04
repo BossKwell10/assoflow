@@ -9,7 +9,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],
     css: false,
-    testTimeout: 20_000,
+    testTimeout: 60_000,
     // Sur GitHub Actions : annotations nommant le test en échec.
     reporters: process.env.GITHUB_ACTIONS ? ['default', 'github-actions'] : ['default'],
   },

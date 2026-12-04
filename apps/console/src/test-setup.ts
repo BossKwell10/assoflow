@@ -40,7 +40,9 @@ window.scrollTo = (() => {}) as typeof window.scrollTo;
 
 // Écrans chargés à la demande (import dynamique) : le premier rendu d'un fichier de test peut dépasser
 // 1 s quand la CI construit et teste en parallèle.
-configure({ asyncUtilTimeout: 10_000 });
+// Marge pour les machines chargées (CI, fichiers jsdom en parallèle) : les échecs aléatoires observés étaient
+// des dépassements de délai, pas des assertions fausses.
+configure({ asyncUtilTimeout: 30_000 });
 
 beforeAll(() => serveur.listen({ onUnhandledFrame: 'error' }));
 beforeEach(() => reinitialiserServeur());
