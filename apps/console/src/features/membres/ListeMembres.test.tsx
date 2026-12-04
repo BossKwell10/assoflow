@@ -25,7 +25,10 @@ describe('A2 — Liste des membres', () => {
     const { routeur, utilisateur: u } = rendreConsole('/membres', { session: session() });
     await screen.findByRole('link', { name: 'Kouassi Jean' });
 
-    await u.type(screen.getByLabelText('Rechercher un membre', { exact: false }), 'diab');
+    // Collage plutôt que frappe touche par touche : sur une machine chargée, l'écart entre deux frappes
+    // dépassait le délai de debounce et déclenchait des requêtes intermédiaires.
+    await u.click(screen.getByLabelText('Rechercher un membre', { exact: false }));
+    await u.paste('diab');
     await waitFor(() => expect(routeur.state.location.search).toMatchObject({ q: 'diab' }));
     expect(await screen.findByRole('link', { name: 'Diabaté Fanta' })).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByRole('link', { name: 'Kouassi Jean' })).not.toBeInTheDocument());
