@@ -7,5 +7,6 @@
  */
 
 export type PostAuthContexteBody = {
-  associationId: string;
+  /** @nullable */
+  associationId: string | null;
 };
