@@ -525,11 +525,14 @@ export class AuthService {
     return this.versMoi(user, await this.mesAcces(userId));
   }
 
-  /** Choix de l'association active (E1-07) : refus si aucun accès actif au mandat en cours. */
-  async choisirContexte(auth: AuthRequete, associationId: string): Promise<SessionEmise> {
-    if (auth.rolePlateforme) {
-      throw new ErreurMetier('PERMISSION_REFUSEE', "L'espace plateforme n'a pas d'association active");
-    }
+  /**
+   * Choix de l'association active (E1-07) : refus si aucun accès actif au mandat en cours. Un agent plateforme
+   * qui a aussi un accès association y entre avec un jeton sans `pf`, et revient à l'espace plateforme avec
+   * `associationId: null` (jeton `pf` sans `aid`) : les deux claims ne coexistent jamais (le rôle plateforme
+   * élargit les politiques RLS).
+   */
+  async choisirContexte(auth: AuthRequete, associationId: string | null): Promise<SessionEmise> {
+    if (associationId === null) return this.revenirEspacePlateforme(auth);
     const acces = await this.mesAcces(auth.userId);
     const cible = acces.find((a) => a.association_id === associationId && a.en_cours);
     if (!cible) throw new ErreurMetier('ACCES_REVOQUE', "Vous n'avez pas d'accès actif à cette association");
@@ -559,6 +562,39 @@ export class AuthService {
       dev: auth.appareilId,
     });
     return { accessToken: jeton, expireDans, canal: auth.canal, utilisateur: this.versMoi(user!, acces) };
+  }
+
+  private async revenirEspacePlateforme(auth: AuthRequete): Promise<SessionEmise> {
+    const ctx: ContexteRequete = {
+      ...auth.contexte,
+      associationId: undefined,
+      userId: auth.userId,
+      rolePlateforme: undefined,
+    };
+    const user = await this.db.tx((tx) => this.chargerUser(tx, auth.userId), ctx);
+    if (!user?.role_plateforme) {
+      throw new ErreurMetier('PERMISSION_REFUSEE', "Vous n'avez pas de rôle plateforme");
+    }
+    await this.db.tx(async (tx) => {
+      await this.sessions.definirAssociation(tx, auth.sessionId!, null);
+      await this.audit.tracer(tx, {
+        associationId: null,
+        acteurId: auth.userId,
+        action: 'session.contexte_plateforme',
+        entiteType: 'session',
+        entiteId: auth.sessionId!,
+        apres: { canal: auth.canal, role: user.role_plateforme },
+      });
+    }, ctx);
+    const { jeton, expireDans } = await this.jetons.signerAcces({
+      sub: auth.userId,
+      sid: auth.sessionId!,
+      can: auth.canal,
+      dev: auth.appareilId,
+      pf: user.role_plateforme,
+    });
+    const acces = await this.mesAcces(auth.userId);
+    return { accessToken: jeton, expireDans, canal: auth.canal, utilisateur: this.versMoi(user, acces) };
   }
 
   // ---------------------------------------------------------------------------
@@ -614,7 +650,9 @@ export class AuthService {
       aid,
       can: canal,
       dev: appareilId,
-      pf: user.role_plateforme ?? undefined,
+      // Jamais `pf` avec `aid` : une session ouverte sur une association reste un contexte d'association,
+      // même si l'utilisateur a reçu entre-temps un rôle plateforme.
+      pf: aid ? undefined : (user.role_plateforme ?? undefined),
     });
     return {
       accessToken: jeton,

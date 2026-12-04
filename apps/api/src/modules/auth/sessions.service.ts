@@ -195,7 +195,7 @@ export class SessionsService {
     return r.rowCount ?? 0;
   }
 
-  async definirAssociation(tx: Tx, sessionId: string, associationId: string): Promise<void> {
+  async definirAssociation(tx: Tx, sessionId: string, associationId: string | null): Promise<void> {
     await tx.query(`UPDATE sessions SET association_id = $2 WHERE id = $1`, [sessionId, associationId]);
   }
 

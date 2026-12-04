@@ -876,7 +876,7 @@ export const getPostAuthContexteUrl = () => {
 }
 
 /**
- * Renvoie un nouvel access token portant `aid` (le refresh token n'est pas renouvelé). 403 ACCES_REVOQUE sans accès actif au mandat en cours. À la connexion, l'association est choisie d'office si l'utilisateur n'en a qu'une.
+ * Renvoie un nouvel access token portant `aid` (le refresh token n'est pas renouvelé). 403 ACCES_REVOQUE sans accès actif au mandat en cours. À la connexion, l'association est choisie d'office si l'utilisateur n'en a qu'une. Un agent plateforme qui a aussi un accès association y entre avec un jeton sans `pf` ; `associationId: null` le ramène à l'espace plateforme (jeton `pf` sans `aid`, 403 PERMISSION_REFUSEE sans rôle plateforme). Un jeton ne porte jamais `aid` et `pf` ensemble.
  * @summary Choisir l'association active
  */
 export const postAuthContexte = async (postAuthContexteBody: PostAuthContexteBody, options?: Parameters<typeof clientApi>[1]): Promise<Session> => {
@@ -929,7 +929,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type PostAuthContexteMutationVariables = {data: PostAuthContexteBody}
 
     /**
- * Renvoie un nouvel access token portant `aid` (le refresh token n'est pas renouvelé). 403 ACCES_REVOQUE sans accès actif au mandat en cours. À la connexion, l'association est choisie d'office si l'utilisateur n'en a qu'une.
+ * Renvoie un nouvel access token portant `aid` (le refresh token n'est pas renouvelé). 403 ACCES_REVOQUE sans accès actif au mandat en cours. À la connexion, l'association est choisie d'office si l'utilisateur n'en a qu'une. Un agent plateforme qui a aussi un accès association y entre avec un jeton sans `pf` ; `associationId: null` le ramène à l'espace plateforme (jeton `pf` sans `aid`, 403 PERMISSION_REFUSEE sans rôle plateforme). Un jeton ne porte jamais `aid` et `pf` ensemble.
  * @summary Choisir l'association active
  */
 export const usePostAuthContexte = <TError = ErrorType<NonAuthentifieResponse | InterditResponse | InvalideResponse | ErreurResponse>,

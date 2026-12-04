@@ -59,6 +59,9 @@ Une demande de création d'association (RF-SUP-013) suit un parcours public sép
 
 Claims de l'access token : `sub` (user), `sid` (session), `aid` (association active, absente en espace plateforme),
 `can` (`console` | `mobile`), `dev` (appareil), `imp` (identifiant `acces_support` si impersonation), `pf` (rôle plateforme).
+Un jeton porte `aid` ou `pf`, jamais les deux : le rôle plateforme élargit les politiques RLS. Un agent plateforme
+qui a aussi un accès association y entre par `POST /auth/contexte` (jeton sans `pf`) et revient à l'espace
+plateforme avec `associationId: null` ; le refresh conserve le contexte de la session.
 
 **Les permissions ne sont pas dans le jeton.** Elles sont chargées à chaque requête depuis Redis
 (clé `perm:<aid>:<sub>`, TTL 60 s), invalidées immédiatement à toute modification de rôle, d'accès ou de délégation.
