@@ -1,8 +1,9 @@
 import { screen, waitFor, within } from '@testing-library/react';
+import { http } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { ASSO_A, session, utilisateur } from '../../test/donnees';
 import { rendreConsole } from '../../test/rendu';
-import { requetesVers } from '../../test/serveur';
+import { probleme, requetesVers, serveur } from '../../test/serveur';
 import { DEMANDE_ID, session_plateforme } from '../../test/serveurSprint7';
 
 const navigation = () => screen.getByRole('navigation', { name: 'Navigation principale' });
@@ -39,12 +40,48 @@ describe('Espace plateforme — accès (docs/08 §4.2)', () => {
 
   it('un agent ayant aussi un accès association passe d’un espace à l’autre par le menu utilisateur', async () => {
     const mixte = { ...utilisateur(), rolePlateforme: 'super_admin' as const };
+    // Session ouverte sur l'association (jeton `aid`, sans `pf`).
     const { utilisateur: u } = rendreConsole('/', { session: session(mixte) });
     await u.click(await screen.findByRole('button', { name: 'Menu utilisateur' }));
     await u.click(await screen.findByRole('menuitem', { name: 'Espace plateforme' }));
     expect(await screen.findByRole('heading', { name: 'Tableau de bord plateforme' })).toBeInTheDocument();
+    // Le jeton d'association est d'abord échangé contre un jeton plateforme, puis seulement les écrans P* appellent l'API.
+    expect(requetesVers('POST', '/v1/auth/contexte').map((r) => r.corps)).toEqual([{ associationId: null }]);
+    expect(await screen.findByText('5210')).toBeInTheDocument();
+
+    // Retour : l'agent choisit son association (pas de choix automatique pour un agent plateforme).
     await u.click(screen.getByRole('button', { name: 'Menu utilisateur' }));
-    expect(await screen.findByRole('menuitem', { name: 'Espace association' })).toBeInTheDocument();
+    await u.click(await screen.findByRole('menuitem', { name: 'Espace association' }));
+    await u.click(await screen.findByRole('button', { name: /Mutuelle de Bécédi/ }));
+    expect(await screen.findByRole('heading', { name: 'Tableau de bord' })).toBeInTheDocument();
+    expect(requetesVers('POST', '/v1/auth/contexte').map((r) => r.corps)).toEqual([
+      { associationId: null },
+      { associationId: ASSO_A },
+    ]);
+  });
+
+  it('un agent connecté sans association active choisit entre son association et l’espace plateforme', async () => {
+    const mixte = { ...utilisateur(), rolePlateforme: 'support' as const };
+    const { utilisateur: u, routeur } = rendreConsole('/', { session: session(mixte, null) });
+    expect(await screen.findByRole('button', { name: /Mutuelle de Bécédi/ })).toBeInTheDocument();
+    expect(routeur.state.location.pathname).toBe('/choix-association');
+    expect(requetesVers('POST', '/v1/auth/contexte')).toHaveLength(0);
+    await u.click(screen.getByRole('link', { name: 'Espace plateforme' }));
+    expect(await screen.findByRole('heading', { name: 'Tableau de bord plateforme' })).toBeInTheDocument();
+    expect(requetesVers('POST', '/v1/auth/contexte').map((r) => r.corps)).toEqual([{ associationId: null }]);
+  });
+
+  it('un échec de bascule vers l’espace plateforme s’affiche et peut être retenté', async () => {
+    const mixte = { ...utilisateur(), rolePlateforme: 'super_admin' as const };
+    let echecs = 1;
+    serveur.use(
+      http.post('*/v1/auth/contexte', () => (echecs-- > 0 ? probleme(500, 'ERREUR_INTERNE') : undefined)),
+    );
+    const { utilisateur: u } = rendreConsole('/plateforme', { session: session(mixte) });
+    expect(await screen.findByRole('alert')).toHaveTextContent('Impossible d’ouvrir l’espace plateforme');
+    expect(requetesVers('GET', /\/v1\/plateforme\//)).toHaveLength(0);
+    await u.click(screen.getByRole('button', { name: 'Réessayer' }));
+    expect(await screen.findByRole('heading', { name: 'Tableau de bord plateforme' })).toBeInTheDocument();
   });
 
   it('le rôle support ne voit que ses entrées et n’ouvre pas la gestion des associations', async () => {

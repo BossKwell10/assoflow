@@ -1,7 +1,8 @@
-import { Center, Loader } from '@mantine/core';
+import { Alert, Button, Center, Loader, Stack } from '@mantine/core';
 import { useNavigate, useRouterState } from '@tanstack/react-router';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { t } from '../i18n';
+import { messageErreur } from '../shared/erreurs';
 import { AccesRefuse } from './AccesRefuse';
 import { useSession } from './SessionProvider';
 import { SurveillanceInactivite } from './SurveillanceInactivite';
@@ -81,7 +82,7 @@ export function ExigerEspacePlateforme({ children }: { children: ReactNode }) {
 }
 
 function ExigerRolePlateforme({ children }: { children: ReactNode }) {
-  const { utilisateur } = useSession();
+  const { utilisateur, contextePlateforme } = useSession();
   if (!utilisateur) return <Chargement />;
   if (!utilisateur.rolePlateforme)
     return (
@@ -89,5 +90,34 @@ function ExigerRolePlateforme({ children }: { children: ReactNode }) {
         <AccesRefuse />
       </Center>
     );
+  // Jeton d'association (`aid`) : les routes plateforme le refuseraient, on bascule d'abord de contexte.
+  if (!contextePlateforme) return <BasculerVersPlateforme />;
   return children;
+}
+
+/** Retour à l'espace plateforme (`POST /auth/contexte`, `associationId: null`) avant d'afficher l'écran. */
+function BasculerVersPlateforme() {
+  const { revenirEspacePlateforme } = useSession();
+  const [erreur, setErreur] = useState<string>();
+  const lance = useRef(false);
+  const basculer = () => {
+    setErreur(undefined);
+    revenirEspacePlateforme().catch((e: unknown) => setErreur(messageErreur(e)));
+  };
+  useEffect(() => {
+    if (lance.current) return;
+    lance.current = true;
+    basculer();
+  });
+  if (!erreur) return <Chargement />;
+  return (
+    <Center mih="100vh" p="lg">
+      <Stack maw={420}>
+        <Alert color="red" role="alert" title={t('entete.basculeImpossible')}>
+          {erreur}
+        </Alert>
+        <Button onClick={basculer}>{t('commun.reessayer')}</Button>
+      </Stack>
+    </Center>
+  );
 }

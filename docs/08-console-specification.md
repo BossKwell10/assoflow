@@ -74,6 +74,11 @@ cloche de notifications (dépenses à valider, demandes d'accès support, tâche
 | Paramètres | P11 Passerelles et paramètres, P12 Modèles globaux | `pf.parametres.gerer` |
 | Audit | P13 | `pf.audit.lire` |
 
+Un agent de la plateforme qui a aussi un accès association passe d'un espace à l'autre par le menu utilisateur
+(« Espace plateforme », « Espace association »). Le jeton porte `aid` ou `pf`, jamais les deux (docs/04 §3) : ouvrir un
+écran plateforme avec un jeton d'association appelle d'abord `POST /auth/contexte` avec `associationId: null`, et
+l'espace association passe par A0, sans choix automatique même avec un seul accès.
+
 En session support (claim `imp`) : bandeau rouge fixe « Session support — <association> — lecture seule / impersonation —
 fin à 16:40 » avec bouton « Clore ».
 

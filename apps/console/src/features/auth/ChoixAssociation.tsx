@@ -29,8 +29,8 @@ export function ChoixAssociation() {
     }
   };
 
-  // Un seul accès : pas de choix à faire.
-  const unique = acces.length === 1 ? acces[0]?.associationId : undefined;
+  // Un seul accès : pas de choix à faire, sauf pour un agent plateforme (son association ou l'espace plateforme).
+  const unique = acces.length === 1 && !utilisateur?.rolePlateforme ? acces[0]?.associationId : undefined;
   useEffect(() => {
     if (unique && !autoChoisi.current) {
       autoChoisi.current = true;

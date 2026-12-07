@@ -34,7 +34,11 @@ export interface ContexteSession {
   utilisateur?: UtilisateurMoi;
   associationActive?: AccesResume;
   permissions: ReadonlySet<string>;
+  /** Le jeton courant est celui de l'espace plateforme (`pf`), et non d'une association (`aid`). */
+  contextePlateforme: boolean;
   choisirAssociation: (associationId: string) => Promise<void>;
+  /** Quitte l'association active pour l'espace plateforme (`POST /auth/contexte` avec `associationId: null`). */
+  revenirEspacePlateforme: () => Promise<void>;
   deconnecter: (motif?: MotifDeconnexion) => Promise<void>;
 }
 
@@ -74,16 +78,22 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const utilisateur = etat.statut === 'connecte' ? (moi.data ?? etat.utilisateur) : undefined;
   const associationActive = utilisateur?.acces.find((a) => a.associationId === etat.associationActiveId);
 
-  const choisirAssociation = useCallback(
-    async (associationId: string) => {
+  const changerContexte = useCallback(
+    async (associationId: string | null) => {
       const session = await postAuthContexte({ associationId });
-      // Les données de l'association précédente ne doivent pas survivre au changement de contexte.
+      // Les données du contexte précédent ne doivent pas survivre au changement de contexte.
       client.removeQueries({ predicate: (q) => q.queryKey[0] !== getGetAuthMoiQueryKey()[0] });
       ouvrirSession(session);
-      if (lireEtatSession().associationActiveId !== associationId) definirAssociationActive(associationId);
+      if (associationId && lireEtatSession().associationActiveId !== associationId)
+        definirAssociationActive(associationId);
     },
     [client],
   );
+  const choisirAssociation = useCallback(
+    (associationId: string) => changerContexte(associationId),
+    [changerContexte],
+  );
+  const revenirEspacePlateforme = useCallback(() => changerContexte(null), [changerContexte]);
 
   const deconnecter = useCallback(async (motif: MotifDeconnexion = 'volontaire') => {
     annoncerMotifDeconnexion(motif);
@@ -102,10 +112,21 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       utilisateur,
       associationActive,
       permissions: new Set(associationActive?.permissions ?? []),
+      contextePlateforme: etat.statut === 'connecte' && !!etat.contextePlateforme,
       choisirAssociation,
+      revenirEspacePlateforme,
       deconnecter,
     }),
-    [etat.statut, etat.motif, utilisateur, associationActive, choisirAssociation, deconnecter],
+    [
+      etat.statut,
+      etat.motif,
+      etat.contextePlateforme,
+      utilisateur,
+      associationActive,
+      choisirAssociation,
+      revenirEspacePlateforme,
+      deconnecter,
+    ],
   );
 
   return <Contexte.Provider value={valeur}>{children}</Contexte.Provider>;
