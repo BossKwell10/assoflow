@@ -17,9 +17,12 @@
 
 ### Jeux de données
 
-- `seed:demo` : 2 associations réalistes (noms fictifs), 300 membres, 2 campagnes, 6 mois d'historique.
+- `seed:demo` : 2 associations réalistes (noms fictifs) et 1 association suspendue, environ 300 membres,
+  campagnes mensuelle, exceptionnelle et annuelle, 6 mois d'historique ; un compte par rôle, voir README
+  (« Jeu de démonstration »). Données créées par les services de l'API (RLS, audit chaîné intact).
 - `seed:charge` : 100 associations, 20 000 membres, 400 000 paiements (staging, tests de charge).
-- Aucune donnée réelle hors production (D-002). Générateur de noms et de téléphones fictifs (`+225 01 00 xx xx xx`).
+- Aucune donnée réelle hors production (D-002). Générateur de noms et de téléphones fictifs (`+225 01 00 00 00 xx` pour les comptes,
+  `+225 01 98/99 xx xx xx` pour les membres du jeu de démo).
 
 ## 2. Règles de code
 
