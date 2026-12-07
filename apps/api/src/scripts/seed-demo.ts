@@ -15,6 +15,7 @@ import { CategoriesService } from '../modules/associations/categories.service.js
 import { ExercicesService } from '../modules/associations/exercices.service.js';
 import { ComptesService } from '../modules/auth/comptes.service.js';
 import { chiffrer } from '../modules/auth/domain/chiffrement.js';
+import { hmacPoivre } from '../modules/auth/domain/hachage.js';
 import { encoderBase32 } from '../modules/auth/domain/totp.js';
 import { CampagnesService } from '../modules/cotisations/campagnes.service.js';
 import { DepensesService } from '../modules/depenses/depenses.service.js';
@@ -45,6 +46,22 @@ import { NOMS, PRENOMS_F, PRENOMS_H, VILLAGES } from './demo/noms.js';
 const MOT_DE_PASSE = process.env.SEED_MOT_DE_PASSE ?? 'Demo-AssoFlow-2026';
 /** Secret TOTP commun à tous les comptes de démo (20 octets) : une seule entrée dans l'application. */
 const SECRET_TOTP = Buffer.from('AssoFlow-Demo-TOTP!!', 'utf8');
+/**
+ * Codes de secours communs à tous les comptes de démo (usage unique par compte ; relancer le seed les restaure).
+ * Alphabet de genererCodesSecours : sans i, l, o, 0 ni 1.
+ */
+const CODES_SECOURS = [
+  'secur-aaaaa',
+  'secur-bbbbb',
+  'secur-ccccc',
+  'secur-ddddd',
+  'secur-eeeee',
+  'secur-fffff',
+  'secur-ggggg',
+  'secur-hhhhh',
+  'secur-jjjjj',
+  'secur-kkkkk',
+];
 const MOIS_HISTORIQUE = 6;
 
 /** Numéros fictifs réservés au jeu de démo : +225 01 00 00 00 NN (comptes), +225 01 98/99 NN NN NN (membres). */
@@ -303,9 +320,14 @@ try {
     await db.tx(
       (tx) =>
         tx.query(
-          `UPDATE users SET totp_secret_chiffre = $1, totp_actif = true, totp_dernier_pas = NULL
+          `UPDATE users SET totp_secret_chiffre = $1, totp_actif = true, totp_dernier_pas = NULL,
+                            codes_secours_hash = $3
             WHERE telephone = ANY($2)`,
-          [chiffre, Object.values(COMPTES).map((x) => x.telephone)],
+          [
+            chiffre,
+            Object.values(COMPTES).map((x) => x.telephone),
+            CODES_SECOURS.map((c) => hmacPoivre(c, app.get(SecretsService).poivreOtp)),
+          ],
         ),
       { requestId: 'seed-demo' },
     );
@@ -317,7 +339,8 @@ try {
       'Jeu de démonstration prêt.',
       `Mot de passe de tous les comptes : ${MOT_DE_PASSE}`,
       totpPrepare
-        ? `Secret TOTP commun à tous les comptes : ${encoderBase32(SECRET_TOTP)}`
+        ? `Secret TOTP commun à tous les comptes : ${encoderBase32(SECRET_TOTP)}\n` +
+          `Codes de secours (usage unique par compte) : ${CODES_SECOURS.join(', ')}`
         : 'TOTP : FIELD_ENCRYPTION_KEY et OTP_PEPPER absents du .env ; chaque compte activera le sien à la 1re connexion.',
       ...Object.entries(COMPTES).map(([cle, x]) => `  ${x.telephone}  ${cle}`),
       '',

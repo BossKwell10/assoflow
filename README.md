@@ -50,6 +50,9 @@ pnpm --filter @assoflow/api seed:demo
   `FIELD_ENCRYPTION_KEY=$(openssl rand -base64 32)`), tous les comptes partagent le secret
   `IFZXG32GNRXXOLKEMVWW6LKUJ5KFAIJB`, à saisir une fois dans l'application d'authentification. Sans ces clés, l'API en
   génère de nouvelles à chaque démarrage et chaque compte active son TOTP à la première connexion.
+- Codes de secours (avec ces mêmes clés), communs à tous les comptes : `secur-aaaaa`, `secur-bbbbb`, `secur-ccccc`,
+  `secur-ddddd`, `secur-eeeee`, `secur-fffff`, `secur-ggggg`, `secur-hhhhh`, `secur-jjjjj`, `secur-kkkkk`. Chacun ne
+  sert qu'une fois par compte ; relancer `pnpm --filter @assoflow/api seed:demo` les restaure tous.
 
 | Téléphone           | Compte                                    | À tester                                                                           |
 | ------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------- |
