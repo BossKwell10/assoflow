@@ -34,8 +34,24 @@ window.scrollTo = (() => {}) as typeof window.scrollTo;
 // par MSW) ne sait pas sérialiser. On rétablit les classes de Node : FormData lue depuis une Response de Node.
 {
   const { Blob: BlobNode, File: FileNode } = await import('node:buffer');
-  const FormDataNode = (await new Response(new URLSearchParams('a=1')).formData()).constructor;
-  Object.assign(globalThis, { FormData: FormDataNode, File: FileNode, Blob: BlobNode });
+  const FormDataNode = (await new Response(new URLSearchParams('a=1')).formData())
+    .constructor as typeof FormData;
+  const FormDataJsdom = globalThis.FormData;
+  /**
+   * Le FormData de Node refuse un élément <form>. React en construit un (`new FormData(form, submitter)`) quand un
+   * formulaire est soumis pendant une transition, ce qui arrive sur une machine lente : erreur non gérée en CI.
+   * On recopie alors les champs texte lus par jsdom (React ne s'en sert que pour son état « en attente »).
+   */
+  class FormDataTests extends FormDataNode {
+    constructor(formulaire?: HTMLFormElement, emetteur?: HTMLElement | null) {
+      super();
+      if (!formulaire) return;
+      for (const [cle, valeur] of new FormDataJsdom(formulaire, emetteur)) {
+        if (typeof valeur === 'string') this.append(cle, valeur);
+      }
+    }
+  }
+  Object.assign(globalThis, { FormData: FormDataTests, File: FileNode, Blob: BlobNode });
 }
 
 // Écrans chargés à la demande (import dynamique) : le premier rendu d'un fichier de test peut dépasser

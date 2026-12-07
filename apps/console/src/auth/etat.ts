@@ -9,6 +9,8 @@ export interface EtatSession {
   utilisateur?: UtilisateurMoi;
   /** Association active : claim `aid` du jeton, ou choix explicite via `POST /auth/contexte`. */
   associationActiveId?: string;
+  /** Jeton de l'espace plateforme (claim `pf`, jamais avec `aid`) : les routes `/plateforme/*` sont ouvertes. */
+  contextePlateforme?: boolean;
   /** Pourquoi la dernière session s'est fermée (message sur /connexion). */
   motif?: MotifDeconnexion;
 }
@@ -48,6 +50,7 @@ ecouterSession((evenement) => {
       statut: 'connecte',
       utilisateur: session.utilisateur,
       associationActiveId: lireClaim(session.accessToken, 'aid'),
+      contextePlateforme: lireClaim(session.accessToken, 'pf') !== undefined,
     });
   } else {
     const motif = motifAttendu ?? (etat.statut === 'connecte' ? 'expiree' : etat.motif);

@@ -17,7 +17,8 @@
     "enregistrer": "Enregistrer",
     "conflitVersion": "Cette fiche a été modifiée par quelqu’un d’autre, rechargez-la avant de recommencer.",
     "rechargerFiche": "Recharger la fiche",
-    "modifier": "Modifier"
+    "modifier": "Modifier",
+    "reessayer": "Réessayer"
   },
   "app": {
     "nom": "AssoFlow"
@@ -51,7 +52,8 @@
     "seDeconnecter": "Se déconnecter",
     "exerciceIndisponible": "Exercice : information indisponible",
     "aucunExercice": "Aucun exercice ouvert",
-    "espacePlateforme": "Espace plateforme"
+    "espacePlateforme": "Espace plateforme",
+    "basculeImpossible": "Impossible d’ouvrir l’espace plateforme"
   },
   "connexion": {
     "titre": "Connexion",

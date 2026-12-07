@@ -1,5 +1,6 @@
 import { http, HttpResponse, type JsonBodyType } from 'msw';
 import { setupServer } from 'msw/node';
+import { lireClaim } from '../api/jeton';
 import type {
   Acces,
   MembreCreation,
@@ -177,6 +178,12 @@ function tracer(request: Request) {
 
 /** Handlers par défaut, alignés sur docs/openapi.yaml (tags Authentification, Accès et rôles, Association). */
 export const handlers = [
+  // Comme l'AuthGuard : les routes plateforme exigent la claim `pf` (absente d'un jeton d'association).
+  http.all(`${API}/plateforme/*`, ({ request }) =>
+    lireClaim(request.headers.get('Authorization')?.slice('Bearer '.length), 'pf')
+      ? undefined
+      : probleme(403, 'PERMISSION_REFUSEE'),
+  ),
   http.get('*/health/ready', () => json({ statut: 'ok', dependances: { postgres: 'ok' } })),
 
   http.post(`${API}/auth/refresh`, ({ request }) => {
@@ -194,11 +201,17 @@ export const handlers = [
     return new HttpResponse(null, { status: 204 });
   }),
   http.post(`${API}/auth/contexte`, async ({ request }) => {
-    const { associationId } = (await request.json()) as { associationId: string };
+    const { associationId } = (await request.json()) as { associationId: string | null };
     const s = etatServeur.sessionCookie;
     if (!s) return probleme(401, 'NON_AUTHENTIFIE');
+    const role = s.utilisateur.rolePlateforme;
+    // `null` : retour à l'espace plateforme ; un jeton porte `aid` ou `pf`, jamais les deux (docs/04 §3).
+    if (associationId === null && !role) return probleme(403, 'PERMISSION_REFUSEE');
     const { jetonFactice } = await import('./donnees');
-    const nouvelle = { ...s, accessToken: jetonFactice({ aid: associationId }) };
+    const nouvelle = {
+      ...s,
+      accessToken: jetonFactice(associationId === null ? { pf: role! } : { aid: associationId }),
+    };
     etatServeur.sessionCookie = nouvelle;
     return json(nouvelle);
   }),
