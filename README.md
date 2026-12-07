@@ -33,6 +33,39 @@ pnpm dev                          # API sur :3000, console sur :5173
 - Santé : `GET http://localhost:3000/health/ready`
 - Console : http://localhost:5173
 
+### Jeu de démonstration
+
+Pour tester la console à la main avec des données réalistes et fictives (docs/09 §1) :
+
+```bash
+pnpm --filter @assoflow/api seed:demo
+```
+
+- Environ 1 minute : 3 associations, 295 membres, 6 mois de cotisations et de paiements, trésorerie, dépenses à
+  chaque étape de validation, réunions, documents, tickets et une demande d'association en attente.
+- Relançable : une association déjà peuplée n'est pas modifiée. Pour repartir de zéro, recréer la base puis
+  `pnpm db:migrate`. Refusé si `NODE_ENV=production`.
+- Mot de passe de tous les comptes : `Demo-AssoFlow-2026` (ou `SEED_MOT_DE_PASSE`).
+- TOTP : si `FIELD_ENCRYPTION_KEY` et `OTP_PEPPER` sont définis dans `.env` (par exemple
+  `FIELD_ENCRYPTION_KEY=$(openssl rand -base64 32)`), tous les comptes partagent le secret
+  `IFZXG32GNRXXOLKEMVWW6LKUJ5KFAIJB`, à saisir une fois dans l'application d'authentification. Sans ces clés, l'API en
+  génère de nouvelles à chaque démarrage et chaque compte active son TOTP à la première connexion.
+
+| Téléphone           | Compte                                    | À tester                                                                           |
+| ------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------- |
+| +225 01 00 00 00 01 | Président, Mutuelle de Kossou (A)         | Association riche : membres, familles, cotisations, retards, dépenses à valider    |
+| +225 01 00 00 00 02 | Trésorière (A)                            | Encaissements, dépenses ; pas de décision sur ses propres dépenses                 |
+| +225 01 00 00 00 03 | Secrétaire (A)                            | Permissions réduites                                                               |
+| +225 01 00 00 00 04 | Commissaire (A)                           | Compte verrouillé 30 jours (423), déverrouillage par le président ou la plateforme |
+| +225 01 00 00 00 11 | Présidente de Gbolou (B) et agent support | Bascule entre l'espace plateforme et l'association                                 |
+| +225 01 00 00 00 12 | Trésorier (B)                             | Petite association, cotisation annuelle                                            |
+| +225 01 00 00 00 21 | Super administrateur                      | Espace plateforme complet, association suspendue (C), demande en attente           |
+| +225 01 00 00 00 22 | Agent support                             | Espace plateforme restreint, tickets                                               |
+
+Les dates métier (paiements, dépenses, adhésions, réunions) couvrent les 6 derniers mois, mais les horodatages
+d'enregistrement et l'audit sont ceux du jour du seed : les indicateurs « 30 derniers jours » de la plateforme et le
+compteur de SMS du mois comptent donc tout l'historique.
+
 ## Vérifications
 
 ```bash
