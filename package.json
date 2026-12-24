@@ -20,11 +20,11 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",
-    "eslint": "^10.16.0",
-    "globals": "^17.14.0",
-    "prettier": "^3.6.0",
-    "turbo": "^2.6.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.46.0"
+    "typescript-eslint": "^8.76.0"
   }
 }
